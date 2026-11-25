@@ -1,0 +1,218 @@
+"""샘플 응답 제공자 — 화면·흐름 확인 전용.
+
+중요: 이 파일의 문장은 모두 '화면 확인용 자리표시자'입니다.
+실제 조사 결과, 인터뷰 응답, 페르소나 발언이 아닙니다.
+페르소나 정의서 v2는 초안이며, 지식베이스 반영 승인 전이므로 실제 내용을 넣지 않았습니다.
+"""
+import uuid
+from typing import Optional
+
+from .schemas import (
+    Analysis,
+    Answer,
+    AppConfig,
+    CardSummary,
+    EvidenceMix,
+    Gaps,
+    ResearchGuide,
+    Scenario,
+    Sentence,
+    Source,
+)
+
+PERSONA_NAME = "Ethan"
+SAMPLE_NOTICE = "샘플 모드: 이 내용은 화면 확인용 예시이며 실제 조사 결과나 페르소나 발언이 아닙니다."
+FIXED_NOTICE = (
+    "이 분석은 조사 근거를 바탕으로 구성한 가상 반응의 근거 표시입니다. "
+    "실제 고객 조사나 시장 검증을 대체하지 않습니다."
+)
+DISCLAIMER = "AI가 생성한 가상 고객 반응입니다. 실제 고객의 발언이 아닙니다."
+
+SCENARIOS = [
+    Scenario(
+        id="concept",
+        label="제품 콘셉트·사양",
+        questions=[
+            "[샘플 질문] 새 콘셉트의 무게가 1.5kg이라면 어떻게 느끼시나요?",
+            "[샘플 질문] 디자인이 얇고 심플한 제품은 어떤가요?",
+        ],
+    ),
+    Scenario(
+        id="price",
+        label="가격·구매 조건",
+        questions=[
+            "[샘플 질문] 이 제품이 $1,700이라면 구매를 고려하시겠어요?",
+            "[샘플 질문] 무엇이 있어야 구매를 결정하시나요?",
+        ],
+    ),
+    Scenario(
+        id="message",
+        label="마케팅 메시지",
+        questions=[
+            "[샘플 질문] '게임도 업무도 한 대로'라는 문구를 보면 어떤 생각이 드세요?",
+        ],
+    ),
+    Scenario(
+        id="unknown",
+        label="근거 부족 확인",
+        questions=[
+            "[샘플 질문] 캐나다에서 구매할 때 보증은 어떻게 생각하세요?",
+        ],
+    ),
+]
+
+# 샘플 모드에서 '근거 부족' 흐름을 보여주기 위한 데모용 키워드
+UNKNOWN_KEYWORDS = ("캐나다", "보증", "수리", "AS", "구독")
+
+
+def _sample_source(sid: str, quote: str, group: str, grade: str) -> Source:
+    return Source(
+        id=sid,
+        title="샘플 자료 (실제 조사 아님)",
+        kind="샘플",
+        nature="화면 확인용 자리표시자",
+        quote=quote,
+        source_meta="샘플 · 조사 기간 없음 · 표본 없음",
+        summary="이 항목은 근거 표시 화면의 구성을 확인하기 위한 예시입니다. 실제 자료가 연결되면 원문 요약이 표시됩니다.",
+        original_url=None,
+        customer_group=group,
+        grade=grade,
+    )
+
+
+class SampleProvider:
+    name = "sample"
+
+    def config(self) -> AppConfig:
+        return AppConfig(
+            mode=self.name,
+            mode_label="샘플 응답 모드",
+            banner_strong="AI가 만든 가상 고객 반응입니다.",
+            banner_rest=" 실제 고객의 발언이 아니며, 실제 조사와 시장 검증을 대체하지 않습니다.",
+            demo_note_title="샘플 응답 모드",
+            demo_note_body=(
+                "현재 화면과 서버 뼈대 확인용입니다. 답변은 고정된 예시 문장이며 "
+                "실제 조사 근거나 AI 생성 결과가 아닙니다. "
+                "'캐나다·보증·수리·AS·구독'이 들어간 질문은 '근거 부족' 흐름을 보여줍니다."
+            ),
+            persona_caption="페르소나 정의서 v2 (초안) 기준 · 확정 전",
+            scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
+            default_questions=[q for s in SCENARIOS[:2] for q in s.questions][:3],
+            scenarios=SCENARIOS,
+        )
+
+    def answer(self, message: str, scenario_id: Optional[str]) -> Answer:
+        if any(k in message for k in UNKNOWN_KEYWORDS):
+            return self._unknown(message)
+        return self._answered(message)
+
+    # ---- 근거가 있는 것처럼 보이는 샘플 ----
+    def _answered(self, message: str) -> Answer:
+        s1 = Sentence(
+            id="c1",
+            text="[샘플] 이 문장은 결론 문장의 표시 위치를 확인하기 위한 예시입니다.",
+            label="research",
+            source_ids=["S-1"],
+        )
+        r1 = Sentence(
+            id="r1",
+            text="[샘플] 조사 근거와 연결된 이유 문장은 이렇게 표시됩니다.",
+            label="research",
+            source_ids=["S-1", "S-2"],
+        )
+        r2 = Sentence(
+            id="r2",
+            text="[샘플] 조사로 확인되지 않아 AI가 추정한 문장은 다른 라벨로 구분됩니다.",
+            label="ai_estimate",
+            source_ids=[],
+        )
+        p1 = Sentence(
+            id="p1",
+            text="[샘플] 구매 조건 문장도 같은 방식으로 라벨과 근거를 가집니다.",
+            label="ai_estimate",
+            source_ids=["S-2"],
+        )
+        analysis = Analysis(
+            question=message,
+            reading_guide="문장을 누르면 연결된 근거 자료가 강조됩니다. 라벨은 '조사 / AI 추정 / 근거 부족'입니다.",
+            why_reaction="[샘플] 실제 모드에서는 페르소나의 설정과 조사 근거가 이 반응으로 이어진 이유가 표시됩니다.",
+            sources=[
+                _sample_source("S-1", r1.text, "other_brand_buyer", "A"),
+                _sample_source("S-2", p1.text, "general", "C"),
+            ],
+            gaps=Gaps(
+                unconfirmed="[샘플] 확인되지 않은 부분이 이 영역에 표시됩니다.",
+                mix=EvidenceMix(lg_buyer=0, other_brand_buyer=1, general=1),
+                bias_notice=None,
+            ),
+            card_summary=CardSummary(
+                source_count=2,
+                answered_topics=["[샘플] 답변한 주제"],
+                unanswered_topics=["[샘플] 답하지 못한 주제"],
+                minority_opinion=None,
+            ),
+            followups=["[샘플] 후속 조사 질문 후보는 AI 추정이며 담당자 확인이 필요합니다."],
+            fixed_notice=FIXED_NOTICE,
+        )
+        return Answer(
+            id=uuid.uuid4().hex[:8],
+            kind="answered",
+            is_sample=True,
+            persona_name=PERSONA_NAME,
+            tags=["샘플 모드", "근거 표시 예시"],
+            conclusion=s1,
+            reasons=[r1, r2],
+            purchase_conditions=[p1],
+            analysis=analysis,
+            guide=None,
+            disclaimer=DISCLAIMER + " " + SAMPLE_NOTICE,
+        )
+
+    # ---- 근거 부족 샘플 ----
+    def _unknown(self, message: str) -> Answer:
+        s1 = Sentence(
+            id="c1",
+            text="[샘플] 이 주제는 제가 조사에서 확인된 내용이 없어 잘 모르겠어요.",
+            label="insufficient",
+            source_ids=[],
+        )
+        analysis = Analysis(
+            question=message,
+            reading_guide="이 답변은 근거 부족으로 분류되었습니다. 연결된 자료가 없습니다.",
+            why_reaction="[샘플] 조사 근거가 없는 질문에는 페르소나가 아는 척하지 않고 모른다고 답합니다.",
+            sources=[],
+            gaps=Gaps(
+                unconfirmed="[샘플] 이 질문에 대한 조사 근거가 없습니다.",
+                mix=EvidenceMix(),
+                bias_notice=None,
+            ),
+            card_summary=CardSummary(
+                source_count=0,
+                answered_topics=[],
+                unanswered_topics=["[샘플] 답하지 못한 주제"],
+                minority_opinion=None,
+            ),
+            followups=["[샘플] 후속 조사 질문 후보는 AI 추정이며 담당자 확인이 필요합니다."],
+            fixed_notice=FIXED_NOTICE,
+        )
+        guide = ResearchGuide(
+            topic="[샘플] 근거가 없는 주제",
+            why_no_evidence="[샘플] 현재 조사 자료에서 이 주제를 다룬 내용을 찾지 못했습니다. 이 안내는 Bot의 안내이며 페르소나의 발언이 아닙니다.",
+            supplements=["[샘플] 보완이 필요한 정보 1", "[샘플] 보완이 필요한 정보 2"],
+            interview_questions=["[샘플] 인터뷰 질문 예시"],
+            survey_questions=["[샘플] 설문 문항 예시"],
+            existing_materials=["[샘플] 기존 자료 확인 후보"],
+        )
+        return Answer(
+            id=uuid.uuid4().hex[:8],
+            kind="unknown",
+            is_sample=True,
+            persona_name=PERSONA_NAME,
+            tags=["샘플 모드", "근거 부족"],
+            conclusion=s1,
+            reasons=[],
+            purchase_conditions=[],
+            analysis=analysis,
+            guide=guide,
+            disclaimer=DISCLAIMER + " " + SAMPLE_NOTICE,
+        )

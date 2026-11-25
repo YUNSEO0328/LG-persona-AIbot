@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>페르소나 롤플레잉 Bot</title>
+<style>
+:root{
+  --bg:#eef1f6; --card:#fff; --ink:#1d2433; --sub:#5d6678; --line:#dfe4ec;
+  --primary:#2b4a9e; --primary-ink:#fff; --banner:#e6ebf7;
+  --amber-bg:#fdf0d8; --amber-ink:#8a4b00;
+  --green-bg:#dff3e6; --green-ink:#17663a;
+  --gray-bg:#e9ecf1; --gray-ink:#4a5263;
+  --violet-bg:#eceafc; --violet-ink:#3a3499; --violet-line:#6b63d6;
+  --panel-w:420px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.6}
+button{font:inherit;cursor:pointer}
+.app{height:100%;display:flex;flex-direction:column}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 22px;display:flex;align-items:center;gap:10px;flex:none}
+header h1{margin:0;font-size:18px;font-weight:700}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;line-height:1.7;white-space:nowrap}
+.chip.mode{background:var(--amber-bg);color:var(--amber-ink)}
+.banner{flex:none;background:var(--banner);padding:8px 22px;font-size:13px;color:#3c4660;text-align:center}
+.banner strong{color:var(--ink)}
+.stage{flex:1;min-height:0;display:flex}
+.chatcol{flex:1;min-width:0;display:flex;flex-direction:column}
+.scroll{flex:1;overflow-y:auto;padding:22px 20px 8px;scroll-behavior:smooth}
+.inner{max-width:760px;margin:0 auto}
+.persona{position:relative;background:var(--card);border-radius:18px;box-shadow:0 4px 18px rgba(30,40,70,.08);height:170px;overflow:hidden;display:flex;justify-content:center}
+.persona svg{height:100%;width:auto}
+.status{position:absolute;left:14px;bottom:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:2px 12px;font-size:12.5px;color:var(--sub);display:flex;align-items:center;gap:6px}
+.status b{color:var(--ink);font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#9aa3b5}
+.dot.busy{background:var(--primary);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.demo{margin:14px 0;border:1px dashed #b9c1d1;border-radius:12px;padding:10px 16px;font-size:13px;color:var(--sub);text-align:center}
+.demo b{color:var(--ink)}
+.msg-user{display:flex;justify-content:flex-end;margin:18px 0 12px}
+.msg-user div{background:var(--primary);color:#fff;border-radius:18px;padding:10px 18px;max-width:80%;white-space:pre-wrap;word-break:break-word}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:8px 0 16px}
+.card-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.card-head b{font-size:14px}
+.chip.gray{background:var(--gray-bg);color:var(--gray-ink)}
+.concl{font-size:17.5px;font-weight:700;line-height:1.5;margin:4px 0 8px}
+.row{display:flex;gap:10px;margin:6px 0;align-items:baseline}
+.row .k{flex:none;font-size:12.5px;color:var(--sub);width:56px}
+.row .v{flex:1}
+.sent{cursor:pointer}
+.sent.has-src{border-bottom:1.5px dotted var(--primary)}
+.sent.hl{background:#fff3b8;border-radius:3px}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:0 7px;border-radius:5px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.tag.research{background:var(--green-bg);color:var(--green-ink)}
+.tag.ai_estimate{background:var(--amber-bg);color:var(--amber-ink)}
+.tag.insufficient{background:var(--gray-bg);color:var(--gray-ink)}
+.srcpill{display:inline-block;font-size:11.5px;border:1px solid var(--primary);color:var(--primary);border-radius:5px;padding:0 6px;margin-left:5px;background:#fff;cursor:pointer}
+.actions{display:flex;gap:8px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 14px;font-size:14px}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600}
+.btn:hover{filter:brightness(.97)}
+.foot{font-size:12px;color:var(--sub);margin-top:8px}
+.errbox{border:1px solid #e3b4b4;background:#fdf1f1;color:#8a2a2a;border-radius:12px;padding:10px 16px;margin:8px 0 16px;font-size:14px}
+.typing{color:var(--sub);font-size:14px;padding:8px 4px}
+.dock{flex:none;padding:6px 20px 16px;background:linear-gradient(to bottom,rgba(238,241,246,0),var(--bg) 18%)}
+.dock .inner{max-width:760px}
+.dockrow{display:flex;align-items:center;gap:10px;margin:6px 0}
+.dockrow .lbl{flex:none;width:76px;font-size:12px;font-weight:600;color:var(--sub);line-height:1.3}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.sc{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 16px;font-size:14px}
+.sc.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.qs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;flex:1}
+.q{flex:none;width:240px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13.5px;line-height:1.45;color:var(--ink)}
+.q:hover{border-color:var(--primary)}
+.inputbox{display:flex;gap:10px;align-items:flex-end;background:#fff;border-radius:16px;box-shadow:0 4px 18px rgba(30,40,70,.1);padding:10px 12px 10px 18px;margin-top:8px}
+.inputbox textarea{flex:1;border:0;outline:0;resize:none;font:inherit;max-height:140px;padding:6px 0;background:transparent}
+.send{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:10px 22px;font-weight:700}
+.send:disabled{opacity:.5;cursor:not-allowed}
+.cnt{font-size:11.5px;color:var(--sub);text-align:right;margin-top:2px}
+/* 분석 패널 */
+.panel{flex:none;width:0;overflow:hidden;background:#fff;border-left:1px solid var(--line);transition:width .25s ease}
+.stage.open .panel{width:var(--panel-w)}
+.panel-in{width:var(--panel-w);height:100%;overflow-y:auto;display:flex;flex-direction:column}
+.p-head{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:16px 20px 12px;display:flex;justify-content:space-between;gap:10px;z-index:2}
+.p-head h2{margin:0;font-size:17px}
+.p-head p{margin:2px 0 0;font-size:13px;color:var(--sub)}
+.x{flex:none;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:18px;line-height:1}
+.p-body{padding:6px 20px 30px}
+.sec{margin-top:18px}
+.sec h3{margin:0 0 8px;font-size:13.5px;font-weight:700}
+.sec h3 .tag{margin-left:6px}
+.dashed{border:1px dashed #b9c1d1;border-radius:10px;padding:10px 14px;font-size:13.5px;color:var(--sub);background:#f8f9fc}
+.sbox{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:14px;cursor:pointer}
+.sbox.hl{border-color:var(--primary);background:#f3f6ff}
+.sbox .tag{margin:0 6px 0 0}
+.src{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:10px;font-size:13.5px}
+.src.hl{border-color:var(--primary);box-shadow:0 0 0 2px #cdd8f5}
+.src h4{margin:0 0 6px;font-size:14.5px}
+.src dt{font-size:12px;color:var(--sub);margin-top:8px}
+.src dd{margin:2px 0 0}
+.pill{display:inline-block;border:1px solid var(--violet-line);color:var(--violet-ink);border-radius:999px;font-size:12px;padding:0 10px;margin:0 4px 4px 0;background:#fff}
+.pill.k{border-color:#aab1c2;color:var(--sub)}
+.bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#e3e6ee;margin:10px 0 8px}
+.bar i{display:block;height:100%}
+.bar .lg{background:#4a42b5}.bar .ot{background:#9d96ec}.bar .ge{background:#cfcaf7}
+.notice{border:1px solid var(--violet-line);background:var(--violet-bg);color:var(--violet-ink);border-radius:10px;padding:8px 12px;font-size:13px;margin-top:6px}
+.fixed{background:#f1f3f8;border-radius:10px;padding:10px 14px;font-size:13.5px}
+.fixed b{display:block;margin-bottom:2px}
+ul.l{margin:4px 0;padding-left:18px}
+a.lnk{color:var(--primary)}
+.muted{color:var(--sub)}
+/* 조사 방법 안내 */
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,92vw);max-height:86vh;box-shadow:0 10px 40px rgba(20,30,60,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(20,30,60,.35)}
+.d-head{display:flex;justify-content:space-between;align-items:flex-start;padding:16px 22px 10px;border-bottom:1px solid var(--line)}
+.d-head h2{margin:6px 0 0;font-size:18px}
+.d-body{padding:4px 22px 22px;overflow-y:auto;max-height:calc(86vh - 90px)}
+.d-body h3{margin:16px 0 4px;font-size:12.5px;color:var(--sub)}
+.d-body h4{margin:10px 0 2px;font-size:12.5px;color:var(--sub);font-weight:600}
+.chip.blue{background:#e3e9fb;color:var(--primary)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1d2433;color:#fff;border-radius:10px;padding:8px 18px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media (max-width:900px){
+  .panel{position:fixed;right:0;top:0;bottom:0;z-index:20;box-shadow:-8px 0 30px rgba(20,30,60,.2)}
+  .stage.open .panel{width:min(var(--panel-w),100vw)}
+  .panel-in{width:min(var(--panel-w),100vw)}
+  .banner{text-align:left}
+  .dockrow .lbl{display:none}
+  .q{width:200px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>페르소나 롤플레잉 Bot</h1>
+    <span class="chip mode" id="modeChip">불러오는 중</span>
+  </header>
+  <div class="banner" id="banner"></div>
+
+  <div class="stage" id="stage">
+    <div class="chatcol">
+      <div class="scroll" id="scroll">
+        <div class="inner">
+          <div class="persona" aria-label="가상 페르소나 임시 일러스트">
+            <svg viewBox="0 0 360 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="임시 일러스트">
+              <ellipse cx="180" cy="95" rx="105" ry="92" fill="#dfe3f5"/>
+              <path d="M95 175c8-34 38-44 85-44s77 10 85 44z" fill="#2c4aa0"/>
+              <rect x="164" y="112" width="32" height="26" rx="10" fill="#d9ae96"/>
+              <ellipse cx="180" cy="78" rx="42" ry="46" fill="#e8c3ac"/>
+              <path d="M136 76c-4-36 18-52 44-52s48 16 44 52c-6-18-14-26-44-26s-38 8-44 26z" fill="#1f2230"/>
+              <path d="M132 80a48 50 0 0 1 96 0" fill="none" stroke="#3a3f52" stroke-width="7" stroke-linecap="round"/>
+              <rect x="124" y="72" width="14" height="28" rx="6" fill="#3a3f52"/>
+              <rect x="222" y="72" width="14" height="28" rx="6" fill="#3a3f52"/>
+              <ellipse cx="166" cy="82" rx="8" ry="7" fill="#fff"/><circle cx="168" cy="82" r="3.4" fill="#222"/>
+              <ellipse cx="194" cy="82" rx="8" ry="7" fill="#fff"/><circle cx="196" cy="82" r="3.4" fill="#222"/>
+              <circle cx="152" cy="98" r="5" fill="#e9a5a0" opacity=".6"/><circle cx="208" cy="98" r="5" fill="#e9a5a0" opacity=".6"/>
+              <path d="M172 104q8 5 16 0" fill="none" stroke="#7a4a3a" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <div class="status"><span class="dot" id="dot"></span><b id="statusText">대기 중</b><span id="personaCaption"></span></div>
+          </div>
+          <div class="demo" id="demo"></div>
+          <div id="log"></div>
+        </div>
+      </div>
+
+      <div class="dock">
+        <div class="inner">
+          <div class="dockrow"><div class="lbl" id="scLabel">업무 시나리오</div><div class="chips" id="scenarios"></div></div>
+          <div class="dockrow"><div class="lbl">추천 질문</div><div class="qs" id="qs"></div></div>
+          <div class="inputbox">
+            <textarea id="input" rows="1" maxlength="2000" placeholder="페르소나에게 질문하세요 (Enter 전송 · Shift+Enter 줄바꿈)" aria-label="질문 입력"></textarea>
+            <button class="send" id="send">보내기</button>
+          </div>
+          <div class="cnt"><span id="cnt">0</span> / 2000</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel" id="panel" aria-label="답변 분석" aria-hidden="true">
+      <div class="panel-in">
+        <div class="p-head">
+          <div><h2>답변 분석</h2><p id="pq"></p></div>
+          <button class="x" id="closePanel" aria-label="분석 닫기">×</button>
+        </div>
+        <div class="p-body" id="pbody"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<dialog id="guide" aria-labelledby="gtitle">
+  <div class="d-head">
+    <div><span class="chip blue">Bot 안내 · 페르소나 발언 아님</span><h2 id="gtitle">조사 방법 안내</h2></div>
+    <button class="x" id="closeGuide" aria-label="안내 닫기">×</button>
+  </div>
+  <div class="d-body" id="gbody"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const LABEL = { research: "조사", ai_estimate: "AI 추정", insufficient: "근거 부족" };
+const GROUP = { lg_buyer: "LG 구매자", other_brand_buyer: "타사 구매자", general: "제품 무관·일반" };
+const state = { config: null, answers: new Map(), busy: false, activeAnswer: null, lastFocus: null };
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+const sid = (id) => id.replace("-", "");
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function setStatus(text, busy) {
+  $("statusText").textContent = text;
+  $("dot").classList.toggle("busy", !!busy);
+}
+function labelTag(label, sample) {
+  const t = el("span", "tag " + label, LABEL[label] + (label === "research" && sample ? " · 샘플" : ""));
+  return t;
+}
+
+/* ---------- 초기화 ---------- */
+async function init() {
+  try {
+    const r = await fetch("/api/config");
+    if (!r.ok) throw new Error(r.status);
+    state.config = await r.json();
+  } catch (e) {
+    $("modeChip").textContent = "서버 연결 실패";
+    $("banner").textContent = "서버에 연결하지 못했습니다. 터미널에서 서버가 실행 중인지 확인해 주세요.";
+    return;
+  }
+  const c = state.config;
+  $("modeChip").textContent = c.mode_label;
+  const b = $("banner"); b.textContent = "";
+  b.append(el("strong", "", c.banner_strong), document.createTextNode(c.banner_rest));
+  const d = $("demo"); d.textContent = "";
+  d.append(el("b", "", c.demo_note_title + " — "), document.createTextNode(c.demo_note_body));
+  $("personaCaption").textContent = "· " + c.persona_caption;
+  $("scLabel").textContent = "업무 시나리오";
+  const sc = $("scenarios");
+  c.scenarios.forEach((s) => {
+    const b = el("button", "sc", s.label);
+    b.type = "button";
+    b.addEventListener("click", () => {
+      const on = !b.classList.contains("on");
+      document.querySelectorAll(".sc").forEach((x) => x.classList.remove("on"));
+      if (on) { b.classList.add("on"); renderQuestions(s.questions, s.id); }
+      else renderQuestions(c.default_questions, null);
+    });
+    sc.append(b);
+  });
+  renderQuestions(c.default_questions, null);
+}
+let currentScenario = null;
+function renderQuestions(list, scenarioId) {
+  currentScenario = scenarioId;
+  const box = $("qs"); box.textContent = "";
+  list.forEach((q) => {
+    const b = el("button", "q", q); b.type = "button";
+    b.addEventListener("click", () => send(q));
+    box.append(b);
+  });
+}
+
+/* ---------- 대화 ---------- */
+function scrollDown() { const s = $("scroll"); s.scrollTop = s.scrollHeight; }
+
+async function send(text) {
+  text = (text ?? $("input").value).trim();
+  if (!text || state.busy) return;
+  state.busy = true; $("send").disabled = true;
+  $("input").value = ""; autosize(); $("cnt").textContent = "0";
+  const log = $("log");
+  const u = el("div", "msg-user"); u.append(el("div", "", text)); log.append(u);
+  const typing = el("div", "typing", "페르소나가 답변을 작성하는 중…"); log.append(typing);
+  setStatus("답변 작성 중", true); scrollDown();
+  try {
+    const r = await fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: text, scenario_id: currentScenario }),
+    });
+    if (!r.ok) throw new Error(r.status === 422 ? "질문을 확인해 주세요. (빈 질문이거나 너무 깁니다)" : "서버 오류 (" + r.status + ")");
+    const ans = await r.json();
+    typing.remove();
+    state.answers.set(ans.id, ans);
+    log.append(renderAnswer(ans));
+    setStatus("근거 확인 중", false);
+  } catch (e) {
+    typing.remove();
+    const box = el("div", "errbox", "답변을 가져오지 못했습니다. " + (e.message || ""));
+    const retry = el("button", "btn", "다시 시도"); retry.type = "button"; retry.style.marginLeft = "10px";
+    retry.addEventListener("click", () => { box.remove(); u.remove(); send(text); });
+    box.append(retry); log.append(box);
+    setStatus("대기 중", false);
+  } finally {
+    state.busy = false; $("send").disabled = false; scrollDown(); $("input").focus();
+  }
+}
+
+function sentenceNode(s, sample, ansId) {
+  const wrap = document.createElement("span");
+  const t = el("span", "sent" + (s.source_ids.length ? " has-src" : ""), s.text);
+  t.dataset.sid = s.id;
+  t.addEventListener("click", () => openPanel(ansId, s.id));
+  wrap.append(t, labelTag(s.label, sample));
+  s.source_ids.forEach((id) => {
+    const p = el("span", "srcpill", sid(id));
+    p.addEventListener("click", () => openPanel(ansId, s.id, id));
+    wrap.append(p);
+  });
+  wrap.append(document.createTextNode(" "));
+  return wrap;
+}
+
+function renderAnswer(a) {
+  const card = el("div", "card");
+  const head = el("div", "card-head");
+  head.append(el("b", "", "가상 페르소나"), el("span", "chip gray", "AI 생성" + (a.is_sample ? " · 샘플" : "")));
+  card.append(head);
+  const concl = el("div", "concl"); concl.append(sentenceNode(a.conclusion, a.is_sample, a.id)); card.append(concl);
+  const addRow = (k, arr) => {
+    if (!arr.length) return;
+    const row = el("div", "row"); row.append(el("span", "k", k));
+    const v = el("span", "v"); arr.forEach((s) => v.append(sentenceNode(s, a.is_sample, a.id)));
+    row.append(v); card.append(row);
+  };
+  addRow("이유", a.reasons); addRow("구매 조건", a.purchase_conditions);
+  const act = el("div", "actions");
+  const n = a.analysis.sources.length;
+  const bAn = el("button", "btn primary", "근거·분석 보기" + (n ? " · 자료 " + n + "건" : " · 연결 자료 없음")); bAn.type = "button";
+  bAn.addEventListener("click", () => openPanel(a.id));
+  const bCp = el("button", "btn", "답변 복사"); bCp.type = "button";
+  bCp.addEventListener("click", () => copyAnswer(a));
+  act.append(bAn, bCp);
+  if (a.guide) {
+    const bg = el("button", "btn", "조사 방법 안내 보기"); bg.type = "button";
+    bg.addEventListener("click", () => openGuide(a.guide, bg));
+    act.append(bg);
+  }
+  card.append(act);
+  card.append(el("div", "foot", "※ " + a.disclaimer));
+  return card;
+}
+
+function plainText(a) {
+  const parts = [a.conclusion.text, ...a.reasons.map((s) => s.text), ...a.purchase_conditions.map((s) => s.text)];
+  return parts.join("\n") + "\n\n※ " + a.disclaimer;
+}
+async function copyAnswer(a) {
+  const text = plainText(a);
+  try { await navigator.clipboard.writeText(text); toast("답변을 복사했습니다"); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select();
+    try { document.execCommand("copy"); toast("답변을 복사했습니다"); } catch (_) { toast("복사하지 못했습니다"); }
+    ta.remove();
+  }
+}
+
+/* ---------- 분석 패널 ---------- */
+function openPanel(ansId, sentenceId, sourceId) {
+  const a = state.answers.get(ansId); if (!a) return;
+  if (!$("stage").classList.contains("open")) state.lastFocus = document.activeElement;
+  state.activeAnswer = ansId;
+  renderPanel(a);
+  $("stage").classList.add("open"); $("panel").setAttribute("aria-hidden", "false");
+  const body = $("pbody");
+  body.querySelectorAll(".hl").forEach((x) => x.classList.remove("hl"));
+  document.querySelectorAll(".sent.hl").forEach((x) => x.classList.remove("hl"));
+  if (sentenceId) {
+    const sb = body.querySelector('[data-sid="' + sentenceId + '"]'); if (sb) sb.classList.add("hl");
+    const ms = document.querySelector('.sent[data-sid="' + sentenceId + '"]'); if (ms) ms.classList.add("hl");
+    const s = [a.conclusion, ...a.reasons, ...a.purchase_conditions].find((x) => x.id === sentenceId);
+    (sourceId ? [sourceId] : s ? s.source_ids : []).forEach((id) => {
+      const c = body.querySelector('[data-src="' + id + '"]'); if (c) { c.classList.add("hl"); }
+    });
+    const first = body.querySelector(".src.hl"); if (first) first.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  $("closePanel").focus({ preventScroll: true });
+}
+function closePanel() {
+  $("stage").classList.remove("open"); $("panel").setAttribute("aria-hidden", "true");
+  document.querySelectorAll(".sent.hl").forEach((x) => x.classList.remove("hl"));
+  if (state.lastFocus && document.contains(state.lastFocus)) state.lastFocus.focus({ preventScroll: true });
+}
+
+function sec(title, extra) {
+  const s = el("div", "sec"); const h = el("h3", "", title);
+  if (extra) h.append(extra); s.append(h); return s;
+}
+function renderPanel(a) {
+  const an = a.analysis;
+  $("pq").textContent = "Q. " + an.question;
+  const body = $("pbody"); body.textContent = "";
+
+  let s = sec("이 분석을 읽는 방법"); s.append(el("div", "dashed", an.reading_guide)); body.append(s);
+
+  s = sec("문장별 근거 구분");
+  [a.conclusion, ...a.reasons, ...a.purchase_conditions].forEach((x) => {
+    const b = el("div", "sbox"); b.dataset.sid = x.id;
+    b.append(labelTag(x.label, a.is_sample), document.createTextNode(x.text + " "));
+    x.source_ids.forEach((id) => {
+      const p = el("span", "srcpill", sid(id));
+      p.addEventListener("click", (ev) => { ev.stopPropagation(); openPanel(a.id, x.id, id); });
+      b.append(p);
+    });
+    if (!x.source_ids.length) b.append(el("span", "muted", "(연결 자료 없음)"));
+    b.addEventListener("click", () => openPanel(a.id, x.id));
+    s.append(b);
+  });
+  body.append(s);
+
+  s = sec("반응이 나온 이유"); s.append(el("div", "", an.why_reaction)); body.append(s);
+
+  s = sec("연결되는 조사 근거");
+  if (!an.sources.length) s.append(el("div", "muted", "연결된 조사 근거가 없습니다."));
+  an.sources.forEach((src) => {
+    const c = el("div", "src"); c.dataset.src = src.id;
+    c.append(el("h4", "", "[" + sid(src.id) + "] " + src.title));
+    const pills = el("div");
+    pills.append(el("span", "pill k", src.kind), el("span", "pill", "고객군: " + GROUP[src.customer_group]), el("span", "pill", "등급 " + src.grade));
+    c.append(pills);
+    const dl = el("dl");
+    const add = (k, v) => { dl.append(el("dt", "", k), el("dd", "", v)); };
+    add("자료 성격", src.nature);
+    add("이 자료와 연결된 문장", "“" + src.quote + "”");
+    add("출처 유형 · 조사 기간 · 표본", src.source_meta);
+    add("원문 요약", src.summary);
+    const dt = el("dt", "", "원문"); const dd = el("dd");
+    if (src.original_url && /^https?:\/\//.test(src.original_url)) {
+      const l = el("a", "lnk", "원문 열기"); l.href = src.original_url; l.target = "_blank"; l.rel = "noopener noreferrer"; dd.append(l);
+    } else dd.append(el("span", "muted", "원문 열기 (링크 미등록)"));
+    dl.append(dt, dd); c.append(dl); s.append(c);
+  });
+  body.append(s);
+
+  s = sec("근거가 부족한 추정 · 근거 구성");
+  s.append(el("div", "", an.gaps.unconfirmed));
+  const m = an.gaps.mix, tot = m.lg_buyer + m.other_brand_buyer + m.general;
+  const bar = el("div", "bar");
+  if (tot) [["lg", m.lg_buyer], ["ot", m.other_brand_buyer], ["ge", m.general]].forEach(([c, v]) => {
+    if (v) { const i = el("i", c); i.style.width = (v / tot * 100) + "%"; bar.append(i); }
+  });
+  s.append(bar);
+  const pl = el("div");
+  pl.append(el("span", "pill", "LG 구매자 " + m.lg_buyer), el("span", "pill", "타사 구매자 " + m.other_brand_buyer), el("span", "pill", "제품 무관·일반 " + m.general));
+  s.append(pl);
+  if (an.gaps.bias_notice) s.append(el("div", "notice", "※ " + an.gaps.bias_notice));
+  body.append(s);
+
+  const cs = an.card_summary;
+  s = sec("근거 카드 요약");
+  s.append(el("div", "", "연결된 자료 " + cs.source_count + "건"));
+  const ul = el("ul", "l");
+  ul.append(el("li", "", "응답한 주제: " + (cs.answered_topics.join(", ") || "없음")));
+  ul.append(el("li", "", "다루지 못한 주제: " + (cs.unanswered_topics.join(", ") || "없음")));
+  ul.append(el("li", "", "소수 의견: " + (cs.minority_opinion || "없음")));
+  s.append(ul); body.append(s);
+
+  s = sec("후속 조사 질문 후보", labelTag("ai_estimate"));
+  const fu = el("ul", "l"); an.followups.forEach((f) => fu.append(el("li", "", f))); s.append(fu);
+  s.append(el("div", "muted", "담당자 확인 필요")); body.append(s);
+
+  s = el("div", "sec"); const f = el("div", "fixed"); f.append(el("b", "", "고정 안내"), document.createTextNode(an.fixed_notice)); s.append(f); body.append(s);
+  body.parentElement.scrollTop = 0;
+}
+
+/* ---------- 조사 방법 안내 ---------- */
+function openGuide(g, trigger) {
+  const b = $("gbody"); b.textContent = "";
+  const add = (title, node) => { b.append(el("h3", "", title)); b.append(node); };
+  add("질문 주제", el("div", "", g.topic));
+  add("근거가 없는 이유", el("div", "", g.why_no_evidence));
+  const list = (arr) => { const u = el("ul", "l"); arr.forEach((x) => u.append(el("li", "", x))); return u; };
+  add("질문 보완 사항", list(g.supplements));
+  const h = el("h3", "", "조사 방법 후보 "); h.append(labelTag("ai_estimate")); b.append(h);
+  b.append(el("h4", "", "인터뷰로 확인"), list(g.interview_questions));
+  b.append(el("h4", "", "설문으로 확인"), list(g.survey_questions));
+  b.append(el("h4", "", "기존 자료로 확인"), list(g.existing_materials));
+  $("guide")._trigger = trigger;
+  $("guide").showModal();
+}
+$("closeGuide").addEventListener("click", () => $("guide").close());
+$("guide").addEventListener("close", () => { const t = $("guide")._trigger; if (t) t.focus(); });
+$("guide").addEventListener("click", (e) => { if (e.target === $("guide")) $("guide").close(); });
+
+/* ---------- 입력 ---------- */
+function autosize() { const t = $("input"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; }
+$("input").addEventListener("input", () => { autosize(); $("cnt").textContent = $("input").value.length; });
+$("input").addEventListener("keydown", (e) => {
+  // 한글 입력 중(IME 조합) Enter는 전송하지 않음
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); send(); }
+});
+$("send").addEventListener("click", () => send());
+$("closePanel").addEventListener("click", closePanel);
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open) closePanel();
+});
+init();
+</script>
+</body>
+</html>
