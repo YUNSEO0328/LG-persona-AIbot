@@ -30,8 +30,15 @@ DISCLAIMER = "AI가 생성한 가상 고객 반응입니다. 실제 고객의 �
 
 SCENARIOS = [
     Scenario(
+        id="target",
+        label="타겟 검증",
+        questions=[
+            "[샘플 질문] 이 제품은 어떤 사용자를 위한 제품이라고 생각하시나요?",
+        ],
+    ),
+    Scenario(
         id="concept",
-        label="제품 콘셉트·사양",
+        label="컨셉 검토",
         questions=[
             "[샘플 질문] 새 콘셉트의 무게가 1.5kg이라면 어떻게 느끼시나요?",
             "[샘플 질문] 디자인이 얇고 심플한 제품은 어떤가요?",
@@ -39,23 +46,17 @@ SCENARIOS = [
     ),
     Scenario(
         id="price",
-        label="가격·구매 조건",
+        label="가격 확인",
         questions=[
             "[샘플 질문] 이 제품이 $1,700이라면 구매를 고려하시겠어요?",
             "[샘플 질문] 무엇이 있어야 구매를 결정하시나요?",
         ],
     ),
     Scenario(
-        id="message",
-        label="마케팅 메시지",
+        id="understanding",
+        label="고객 이해",
         questions=[
             "[샘플 질문] '게임도 업무도 한 대로'라는 문구를 보면 어떤 생각이 드세요?",
-        ],
-    ),
-    Scenario(
-        id="unknown",
-        label="근거 부족 확인",
-        questions=[
             "[샘플 질문] 캐나다에서 구매할 때 보증은 어떻게 생각하세요?",
         ],
     ),
@@ -86,6 +87,7 @@ class SampleProvider:
     def config(self) -> AppConfig:
         return AppConfig(
             mode=self.name,
+            persona_name=PERSONA_NAME,
             mode_label="샘플 응답 모드",
             banner_strong="AI가 만든 가상 고객 반응입니다.",
             banner_rest=" 실제 고객의 발언이 아니며, 실제 조사와 시장 검증을 대체하지 않습니다.",

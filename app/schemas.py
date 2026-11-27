@@ -113,6 +113,7 @@ class Scenario(BaseModel):
 
 class AppConfig(BaseModel):
     mode: str
+    persona_name: str
     mode_label: str
     banner_strong: str
     banner_rest: str

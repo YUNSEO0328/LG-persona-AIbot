@@ -1,0 +1,227 @@
+"""OpenAI 응답 제공자 (뼈대).
+
+RESPONSE_MODE=openai 일 때만 사용됩니다. 기본값(sample)에서는 import도 되지 않습니다.
+
+핵심 안전장치(guard):
+  모델이 '조사' 라벨을 붙여도, 서버의 근거 자료 목록(sources.json)에 있는 id를 인용하지 않으면
+  'AI 추정'으로 낮춥니다. 지식베이스가 비어 있으면 '조사' 문장은 절대 나오지 않습니다.
+"""
+import os
+import threading
+import uuid
+from datetime import date
+from typing import Optional
+
+import openai
+from openai import OpenAI
+
+from .errors import ProviderError
+from .knowledge_base import KnowledgeBase, load_knowledge_base
+from .llm_schema import LLMOutput, LLMSentence
+from .prompts import build_system_prompt
+from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
+from .schemas import (
+    Analysis,
+    Answer,
+    AppConfig,
+    CardSummary,
+    EvidenceMix,
+    Gaps,
+    ResearchGuide,
+    Sentence,
+)
+
+
+class DailyCallCap:
+    """하루 호출 횟수 제한 (서버 프로세스 단위, 서버를 다시 켜면 초기화됩니다)."""
+
+    def __init__(self, limit: int):
+        self.limit = limit
+        self._day = date.today()
+        self._count = 0
+        self._lock = threading.Lock()
+
+    def take(self) -> bool:
+        with self._lock:
+            today = date.today()
+            if today != self._day:
+                self._day, self._count = today, 0
+            if self._count >= self.limit:
+                return False
+            self._count += 1
+            return True
+
+
+class OpenAIProvider:
+    name = "openai"
+
+    def __init__(self, client: Optional[OpenAI] = None, kb: Optional[KnowledgeBase] = None):
+        self.model = os.getenv("OPENAI_MODEL", "").strip()
+        if not self.model:
+            raise RuntimeError("OPENAI_MODEL이 .env에 없습니다. (예: OPENAI_MODEL=gpt-6-luna)")
+        if client is None:
+            key = os.getenv("OPENAI_API_KEY", "").strip()
+            if not key or key.startswith("여기에"):
+                raise RuntimeError("OPENAI_API_KEY가 .env에 없거나 예시 값 그대로입니다.")
+            client = OpenAI(api_key=key)
+        self.client = client
+        self.kb = kb if kb is not None else load_knowledge_base()
+        self.system_prompt = build_system_prompt(self.kb)
+        self.max_output_tokens = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000"))
+        self.timeout = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "60"))
+        self.cap = DailyCallCap(int(os.getenv("MAX_CALLS_PER_DAY", "200")))
+
+    # ---- 화면 설정 ----
+    def config(self) -> AppConfig:
+        ready = self.kb.persona_ready
+        body = (
+            "OpenAI에 실제로 호출합니다(크레딧 사용). "
+            + (
+                "페르소나 지식베이스가 연결되어 있습니다."
+                if ready
+                else "페르소나 지식베이스가 연결되지 않아 조사 근거가 없고, 모든 답변이 'AI 추정'으로 표시됩니다."
+            )
+        )
+        return AppConfig(
+            mode=self.name,
+            persona_name=PERSONA_NAME,
+            mode_label="OpenAI 연결 모드" + ("" if ready else " · 지식베이스 미연결"),
+            banner_strong="AI가 만든 가상 고객 반응입니다.",
+            banner_rest=" 실제 고객의 발언이 아니며, 실제 조사와 시장 검증을 대체하지 않습니다.",
+            demo_note_title="OpenAI 연결 모드",
+            demo_note_body=body,
+            persona_caption="페르소나 지식베이스 " + ("연결됨" if ready else "미연결"),
+            scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
+            default_questions=[q for s in SCENARIOS[:2] for q in s.questions][:3],
+            scenarios=SCENARIOS,
+        )
+
+    # ---- 답변 ----
+    def answer(self, message: str, scenario_id: Optional[str]) -> Answer:
+        if not self.cap.take():
+            raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
+        out = self._call_model(message)
+        return self._build_answer(message, out)
+
+    def _call_model(self, message: str) -> LLMOutput:
+        try:
+            resp = self.client.responses.parse(
+                model=self.model,
+                instructions=self.system_prompt,
+                input=message,
+                text_format=LLMOutput,
+                max_output_tokens=self.max_output_tokens,
+                store=False,
+                timeout=self.timeout,
+            )
+        except openai.AuthenticationError:
+            raise ProviderError(502, "OpenAI 인증에 실패했습니다. .env의 API 키를 확인해 주세요.")
+        except openai.RateLimitError:
+            raise ProviderError(429, "OpenAI 요청 한도 초과이거나 크레딧이 부족합니다. 잠시 후 다시 시도하거나 결제 상태를 확인해 주세요.")
+        except openai.NotFoundError:
+            raise ProviderError(502, "OPENAI_MODEL에 적은 모델 이름을 찾을 수 없습니다. .env를 확인해 주세요.")
+        except openai.APITimeoutError:
+            raise ProviderError(504, "OpenAI 응답 시간이 초과되었습니다. 다시 시도해 주세요.")
+        except openai.APIConnectionError:
+            raise ProviderError(502, "OpenAI에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.")
+        except openai.OpenAIError:
+            raise ProviderError(502, "OpenAI 호출 중 오류가 발생했습니다.")
+        out = getattr(resp, "output_parsed", None)
+        if out is None:
+            raise ProviderError(502, "모델 응답을 해석하지 못했습니다. 다시 시도해 주세요.")
+        return out
+
+    # ---- 검증(guard) 후 화면용 Answer로 변환 ----
+    def _build_answer(self, message: str, out: LLMOutput) -> Answer:
+        downgraded = 0
+        used_ids: list[str] = []
+        counter = {"n": 0}
+
+        def convert(s: LLMSentence, prefix: str) -> Sentence:
+            nonlocal downgraded
+            counter["n"] += 1
+            valid = [i for i in dict.fromkeys(s.source_ids) if i in self.kb.sources]
+            label = s.label
+            if label == "research" and not valid:
+                label = "ai_estimate"
+                downgraded += 1
+            if label != "research" and label != "ai_estimate":
+                valid = []  # 근거 부족 문장에는 자료를 붙이지 않음
+            for i in valid:
+                if i not in used_ids:
+                    used_ids.append(i)
+            return Sentence(id=f"{prefix}{counter['n']}", text=s.text, label=label, source_ids=valid)
+
+        conclusion = convert(out.conclusion, "c")
+        reasons = [convert(s, "r") for s in out.reasons]
+        conditions = [convert(s, "p") for s in out.purchase_conditions]
+
+        sources = [self.kb.sources[i] for i in used_ids]
+        mix = EvidenceMix(
+            lg_buyer=sum(s.customer_group == "lg_buyer" for s in sources),
+            other_brand_buyer=sum(s.customer_group == "other_brand_buyer" for s in sources),
+            general=sum(s.customer_group == "general" for s in sources),
+        )
+        total = len(sources)
+        bias = None
+        if total and mix.lg_buyer * 2 >= total:
+            bias = "근거 중 LG 구매자 자료가 절반 이상입니다. 이 답변을 LG 구매자의 특성으로 읽으세요."
+
+        unconfirmed = out.unconfirmed.strip()
+        if total == 0:
+            unconfirmed = "연결된 조사 근거가 없습니다. " + unconfirmed
+        if downgraded:
+            unconfirmed += f" (모델이 '조사'로 표시한 문장 {downgraded}개는 연결 자료가 확인되지 않아 'AI 추정'으로 낮췄습니다.)"
+
+        is_unknown = out.kind == "unknown"
+        guide = None
+        if is_unknown:
+            g = out.guide
+            guide = (
+                ResearchGuide(**g.model_dump())
+                if g
+                else ResearchGuide(
+                    topic=message,
+                    why_no_evidence="현재 연결된 조사 자료에서 이 주제를 다룬 내용을 찾지 못했습니다.",
+                    supplements=[],
+                    interview_questions=[],
+                    survey_questions=[],
+                    existing_materials=[],
+                )
+            )
+
+        analysis = Analysis(
+            question=message,
+            reading_guide="문장을 누르면 연결된 근거 자료가 강조됩니다. 라벨은 '조사 / AI 추정 / 근거 부족'입니다.",
+            why_reaction=out.why_reaction,
+            sources=sources,
+            gaps=Gaps(unconfirmed=unconfirmed, mix=mix, bias_notice=bias),
+            card_summary=CardSummary(
+                source_count=total,
+                answered_topics=[],  # 아직 구현하지 않음 (지식베이스 연결 후 설계)
+                unanswered_topics=[],
+                minority_opinion=None,
+            ),
+            followups=out.followups,
+            fixed_notice=FIXED_NOTICE,
+        )
+        tags = ["OpenAI 연결 모드"]
+        disclaimer = DISCLAIMER
+        if not self.kb.persona_ready:
+            tags.append("지식베이스 미연결")
+            disclaimer += " 현재 페르소나 지식베이스가 연결되지 않아 조사 근거가 없는 추정입니다."
+        if is_unknown:
+            tags.append("근거 부족")
+        return Answer(
+            id=uuid.uuid4().hex[:8],
+            kind="unknown" if is_unknown else "answered",
+            is_sample=False,
+            persona_name=PERSONA_NAME,
+            tags=tags,
+            conclusion=conclusion,
+            reasons=reasons,
+            purchase_conditions=conditions,
+            analysis=analysis,
+            guide=guide,
+            disclaimer=disclaimer,
+        )
