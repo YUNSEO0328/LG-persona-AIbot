@@ -91,6 +91,24 @@ class ResearchGuide(BaseModel):
     existing_materials: list[str]
 
 
+class ExternalSource(BaseModel):
+    """웹 검색으로 찾은 외부 자료. 지식베이스(조사 근거)가 아니며 원문 확인 전 상태입니다."""
+
+    id: str  # E-1, E-2 ...
+    title: str
+    url: str
+    domain: str
+    snippet: str  # 이 출처가 뒷받침하는 AI 요약 문장 (원문 인용이 아님)
+
+
+class ExternalSearch(BaseModel):
+    status: Literal["ok", "failed"]
+    summary: str = ""  # AI가 웹 검색 결과를 요약한 내용 (원문 확인 전)
+    queries: list[str] = []
+    sources: list[ExternalSource] = []
+    error: Optional[str] = None
+
+
 class Answer(BaseModel):
     id: str
     kind: Literal["answered", "unknown"]
@@ -102,6 +120,7 @@ class Answer(BaseModel):
     purchase_conditions: list[Sentence]
     analysis: Analysis
     guide: Optional[ResearchGuide] = None
+    external: Optional[ExternalSearch] = None
     disclaimer: str
 
 
@@ -113,6 +132,7 @@ class Scenario(BaseModel):
 
 class AppConfig(BaseModel):
     mode: str
+    external_search: bool = False
     persona_name: str
     mode_label: str
     banner_strong: str

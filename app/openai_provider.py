@@ -8,6 +8,7 @@ RESPONSE_MODE=openai 일 때만 사용됩니다. 기본값(sample)에서는 impo
 """
 import os
 import threading
+from concurrent.futures import ThreadPoolExecutor
 import uuid
 from datetime import date
 from typing import Optional
@@ -18,7 +19,8 @@ from openai import OpenAI
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
 from .llm_schema import LLMOutput, LLMSentence
-from .prompts import build_system_prompt
+from .prompts import SEARCH_RULES, build_system_prompt
+from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
     Analysis,
@@ -26,6 +28,7 @@ from .schemas import (
     AppConfig,
     CardSummary,
     EvidenceMix,
+    ExternalSearch,
     Gaps,
     ResearchGuide,
     Sentence,
@@ -70,12 +73,21 @@ class OpenAIProvider:
         self.max_output_tokens = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000"))
         self.timeout = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "60"))
         self.cap = DailyCallCap(int(os.getenv("MAX_CALLS_PER_DAY", "200")))
+        # 웹 검색(외부 리소스 탐색): 기본 켜짐. ENABLE_WEB_SEARCH=false 로 끌 수 있음. 질문당 검색 횟수는 제한하지 않음.
+        self.web_search = os.getenv("ENABLE_WEB_SEARCH", "true").strip().lower() not in ("0", "false", "off", "no")
+        self.search_max_output_tokens = int(os.getenv("OPENAI_SEARCH_MAX_OUTPUT_TOKENS", "3000"))
+        self.search_timeout = float(os.getenv("OPENAI_SEARCH_TIMEOUT_SECONDS", "120"))
 
     # ---- 화면 설정 ----
     def config(self) -> AppConfig:
         ready = self.kb.persona_ready
         body = (
             "OpenAI에 실제로 호출합니다(크레딧 사용). "
+            + (
+                "웹 검색이 켜져 있어 질문마다 검색 비용이 추가되며, 찾은 외부 자료는 '근거·분석' 패널의 '외부 탐색' 탭에만 표시됩니다(페르소나 답변에는 반영되지 않음). "
+                if self.web_search
+                else ""
+            )
             + (
                 "페르소나 지식베이스가 연결되어 있습니다."
                 if ready
@@ -85,6 +97,7 @@ class OpenAIProvider:
         return AppConfig(
             mode=self.name,
             persona_name=PERSONA_NAME,
+            external_search=self.web_search,
             mode_label="OpenAI 연결 모드" + ("" if ready else " · 지식베이스 미연결"),
             banner_strong="AI가 만든 가상 고객 반응입니다.",
             banner_rest=" 실제 고객의 발언이 아니며, 실제 조사와 시장 검증을 대체하지 않습니다.",
@@ -100,8 +113,17 @@ class OpenAIProvider:
     def answer(self, message: str, scenario_id: Optional[str]) -> Answer:
         if not self.cap.take():
             raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
-        out = self._call_model(message)
-        return self._build_answer(message, out)
+        if not self.web_search:
+            return self._build_answer(message, self._call_model(message), None)
+        # 페르소나 답변과 웹 검색은 서로 독립이라 동시에 실행합니다.
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            f_persona = pool.submit(self._call_model, message)
+            f_search = pool.submit(
+                run_search, self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout
+            )
+            out = f_persona.result()  # 페르소나 답변 실패는 오류로 전달
+            external = f_search.result()  # 검색 실패는 failed 상태로만 표시
+        return self._build_answer(message, out, external)
 
     def _call_model(self, message: str) -> LLMOutput:
         try:
@@ -132,7 +154,7 @@ class OpenAIProvider:
         return out
 
     # ---- 검증(guard) 후 화면용 Answer로 변환 ----
-    def _build_answer(self, message: str, out: LLMOutput) -> Answer:
+    def _build_answer(self, message: str, out: LLMOutput, external: Optional[ExternalSearch] = None) -> Answer:
         downgraded = 0
         used_ids: list[str] = []
         counter = {"n": 0}
@@ -212,6 +234,8 @@ class OpenAIProvider:
             disclaimer += " 현재 페르소나 지식베이스가 연결되지 않아 조사 근거가 없는 추정입니다."
         if is_unknown:
             tags.append("근거 부족")
+        if external is not None:
+            tags.append("외부 탐색 " + ("완료" if external.status == "ok" else "실패"))
         return Answer(
             id=uuid.uuid4().hex[:8],
             kind="unknown" if is_unknown else "answered",
@@ -223,5 +247,6 @@ class OpenAIProvider:
             purchase_conditions=conditions,
             analysis=analysis,
             guide=guide,
+            external=external,
             disclaimer=disclaimer,
         )

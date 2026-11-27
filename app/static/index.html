@@ -9,7 +9,7 @@
   --side:#1c1f33; --side-ink:#eceefa; --side-sub:#9aa0bd; --side-active:#353b73; --side-hover:#2a2e4b; --side-line:#32365a;
   --bg:#f0f1f8; --surface:#fff; --ink:#171c2c; --sub:#5a6278; --faint:#8b92a8; --line:#e2e5f0; --line-strong:#ced3e3;
   --primary:#4a3fd9; --primary-hover:#3d33c2; --primary-soft:#ebe9fb; --primary-ink:#3a31b8;
-  --c-research:#4a3fd9; --c-ai:#8b93a6; --c-none:#e3a02b;
+  --c-research:#4a3fd9; --c-ai:#8b93a6; --c-none:#e3a02b; --c-ext:#2f8fe0;
   --g-lg:#c0529a; --g-other:#18808a; --g-general:#7b869b;
   --warn-bg:#fff6e5; --warn-line:#f0d49a; --warn-ink:#6d4300;
   --panel-w:420px; --side-w:248px;
@@ -117,6 +117,7 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tag{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:5px;margin:0 2px 0 5px;vertical-align:1px;white-space:nowrap;line-height:1.7}
 .tag.research{background:var(--primary-soft);color:var(--primary-ink)}
 .tag.ai_estimate{background:#eceef3;color:#4a5263}
+.tag.external{background:#e3f0fb;color:#1f6fb8}
 .tag.insufficient{background:#fdf0d8;color:#8a4b00}
 .srcpill{display:inline-block;font-size:11px;font-weight:600;border:1px solid var(--primary);color:var(--primary);border-radius:5px;padding:0 6px;margin-left:3px;background:#fff;cursor:pointer;line-height:1.6}
 .srcpill:hover{background:var(--primary-soft)}
@@ -125,7 +126,11 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .dchip .sw{width:9px;height:9px;border-radius:50%}
 .dchip.link{color:var(--primary);border-color:#cfcaf6;cursor:pointer}
 .dchip.link:hover{background:var(--primary-soft)}
+.dchip.ext{color:#1f6fb8;border-color:#b9d8f3;cursor:pointer}
+.dchip.ext:hover{background:#eaf4fd}
+.dchip.ext.fail{color:#8a2a2a;border-color:#e8b9b9}
 .sw.research{background:var(--c-research)}.sw.ai_estimate{background:var(--c-ai)}.sw.insufficient{background:var(--c-none)}
+.sw.external{background:var(--c-ext)}
 .sw.lg{background:var(--g-lg)}.sw.ot{background:var(--g-other)}.sw.ge{background:var(--g-general)}
 .foot{font-size:11.5px;color:var(--faint);margin-top:10px;line-height:1.5}
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
@@ -192,6 +197,18 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .item h4{margin:6px 0 4px;font-size:15px;line-height:1.4}
 .item .desc{margin:0;font-size:13.5px;color:var(--sub);line-height:1.55}
 .thumb{flex:none;width:60px;height:60px;border-radius:10px;background:#eef0f9;color:#6a6fa5;display:grid;place-items:center}
+.thumb.external{background:#e3f0fb;color:#2f8fe0}
+.itype.external{color:#1f6fb8}
+.pill.ext{border-color:#b9d8f3;color:#1f6fb8;background:#f2f8fe}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.qchip{font-size:12.5px;border:1px solid #b9d8f3;background:#f2f8fe;color:#174f80;border-radius:999px;padding:0 11px;line-height:1.7}
+.em{font-weight:700;color:var(--primary-ink)}
+.extsum .em,.qbox .em,blockquote .em{color:#1f6fb8}
+.extsum ul{margin:4px 0 8px;padding-left:18px}.extsum li{margin:4px 0}
+.extsum .lim{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);color:var(--sub);font-size:13px}
+.extsum .lim .lab2{font-weight:700;color:var(--warn-ink);margin-right:4px}
+.extsum{font-size:13.5px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:12px}
+.extsum .lab{display:inline-block;font-size:11.5px;font-weight:700;color:#1f6fb8;margin-bottom:4px}
 .thumb.ai_estimate{background:#eceef3;color:#7b8294}.thumb.insufficient{background:#fdf0d8;color:#b9792a}
 .thumb svg{width:26px;height:26px}
 .pills{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 2px}
@@ -218,6 +235,8 @@ dd{margin:1px 0 0;font-size:13.5px}
 .callout svg{margin-top:2px}
 .callout.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
 .callout.ok{background:#eaf6ef;border:1px solid #bfe3cd;color:#14552f}
+.callout.ext{background:#eaf4fd;border:1px solid #b9d8f3;color:#174f80}
+.callout.fail{background:#fdf1f1;border:1px solid #e8b9b9;color:#8a2a2a}
 .callout.bias{background:#f9e9f3;border:1px solid #ecc3de;color:#7a2a62}
 .empty{text-align:center;color:var(--faint);font-size:13.5px;padding:26px 0}
 details.gk{margin:4px 0 10px}
@@ -449,6 +468,15 @@ const state = { config: null, answers: new Map(), busy: false, lastFocus: null, 
 /* ---------- 도우미 ---------- */
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 const SVGNS = "http://www.w3.org/2000/svg";
+/* 마크다운 강조(**굵게**)를 굵은 글씨+색으로 표시. innerHTML 미사용. 짝이 맞지 않는 **는 표시만 제거 */
+function rich(text) {
+  const f = document.createDocumentFragment(), parts = String(text).split("**");
+  if (parts.length % 2 === 0) { f.append(document.createTextNode(parts.join(""))); return f; }
+  parts.forEach((p, i) => { if (!p) return; if (i % 2) { const b = document.createElement("strong"); b.className = "em"; b.textContent = p; f.append(b); } else f.append(document.createTextNode(p)); });
+  return f;
+}
+function richEl(tag, cls, text) { const e = el(tag, cls); e.append(rich(text)); return e; }
+const stripMd = (t) => String(t).replace(/\*\*/g, "");
 function icon(id, cls) {
   const s = document.createElementNS(SVGNS, "svg"); s.setAttribute("class", "i" + (cls ? " " + cls : ""));
   const u = document.createElementNS(SVGNS, "use"); u.setAttribute("href", "#" + id); s.append(u); return s;
@@ -567,7 +595,7 @@ async function send(text) {
   const ut = el("div", "time time-r", nowTime()); ut.style.cssText = "text-align:right;margin:0 48px 6px 0";
   log.append(u, ut);
   const typing = el("div", "typing"); const tl = el("div", "left"); tl.append(personaAvatar("md"));
-  const bub = el("div", "bub"); bub.append(el("i"), el("i"), el("i"), el("span", "", " 답변 작성 중")); typing.append(tl, bub); log.append(typing);
+  const bub = el("div", "bub"); bub.append(el("i"), el("i"), el("i"), el("span", "", state.config && state.config.external_search ? " 답변 작성 중 · 외부 자료 탐색 중 (최대 1~2분)" : " 답변 작성 중")); typing.append(tl, bub); log.append(typing);
   setStatus("답변 작성 중", true); scrollDown();
   try {
     const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario }) });
@@ -588,7 +616,7 @@ async function send(text) {
 
 function sentenceNode(s, a) {
   const wrap = document.createElement("span");
-  const t = el("span", "sent" + (s.source_ids.length ? " has-src" : ""), s.text); t.dataset.sid = s.id;
+  const t = richEl("span", "sent" + (s.source_ids.length ? " has-src" : ""), s.text); t.dataset.sid = s.id;
   t.addEventListener("click", () => openPanel(a.id, s.id));
   wrap.append(t, labelTag(s.label, a.is_sample));
   s.source_ids.forEach((id) => {
@@ -615,6 +643,12 @@ function renderAnswer(a) {
   const n = a.analysis.sources.length;
   const lk = el("button", "dchip link", n ? "자료 " + n + "건 보기" : "근거 보기"); lk.type = "button"; lk.append(icon("i-ext", "")); lk.lastChild.style.cssText = "width:13px;height:13px";
   lk.addEventListener("click", () => openPanel(a.id)); cr.append(lk);
+  if (a.external) {
+    const ex = a.external, ok = ex.status === "ok";
+    const ec = el("button", "dchip ext" + (ok ? "" : " fail")); ec.type = "button";
+    ec.append(el("i", "sw external"), document.createTextNode(ok ? "외부 탐색 " + ex.sources.length + "건" : "외부 탐색 실패"));
+    ec.addEventListener("click", () => openPanel(a.id, undefined, undefined, "external")); cr.append(ec);
+  }
   bubble.append(cr);
   bubble.append(el("div", "foot", "※ " + a.disclaimer));
   right.append(bubble);
@@ -627,7 +661,7 @@ function renderAnswer(a) {
   right.append(act); row.append(left, right); return row;
 }
 function plainText(a) {
-  return [a.conclusion.text, ...a.reasons.map((s) => s.text), ...a.purchase_conditions.map((s) => s.text)].join("\n") + "\n\n※ " + a.disclaimer;
+  return stripMd([a.conclusion.text, ...a.reasons.map((s) => s.text), ...a.purchase_conditions.map((s) => s.text)].join("\n")) + "\n\n※ " + a.disclaimer;
 }
 async function copyAnswer(a) {
   const text = plainText(a);
@@ -641,10 +675,10 @@ async function copyAnswer(a) {
 
 /* ---------- 근거·분석 패널 ---------- */
 const isNarrow = () => window.matchMedia("(max-width:900px)").matches;
-function openPanel(ansId, sentenceId, sourceId) {
+function openPanel(ansId, sentenceId, sourceId, tab) {
   const a = state.answers.get(ansId); if (!a) return;
   if (!$("stage").classList.contains("open")) state.lastFocus = document.activeElement;
-  renderPanel(a); setTab("all");
+  renderPanel(a); setTab(tab || "all");
   $("stage").classList.add("open"); $("panel").setAttribute("aria-hidden", "false");
   document.querySelectorAll(".sent.hl").forEach((x) => x.classList.remove("hl"));
   const body = $("pbody");
@@ -669,9 +703,9 @@ function closePanel() {
 }
 function setTab(tab) {
   state.tab = tab;
-  $("tabs").querySelectorAll("button").forEach((b) => { const on = b.dataset.t === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
-  const list = $("pl"), ana = $("pa"); if (!list) return;
-  list.hidden = tab === "analysis"; ana.hidden = tab !== "analysis";
+  $("tabs").querySelectorAll("button").forEach((b) => { const on = b.dataset.t === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); if (on) b.scrollIntoView({ inline: "nearest", block: "nearest" }); });
+  const list = $("pl"), ana = $("pa"), ext = $("pe"); if (!list) return;
+  list.hidden = tab === "analysis" || tab === "external"; ana.hidden = tab !== "analysis"; if (ext) ext.hidden = tab !== "external";
   let shown = 0;
   list.querySelectorAll(".item").forEach((i) => { const v = tab === "all" || i.dataset.type === tab; i.hidden = !v; if (v) shown++; });
   $("pempty").hidden = shown > 0;
@@ -683,7 +717,7 @@ function sentenceItem(a, s) {
   const main = el("div", "item-main"), txt = el("div", "item-text");
   const t = el("div", "itype " + s.label); t.append(el("i", "sw " + s.label), document.createTextNode(LABEL[s.label])); txt.append(t);
   txt.append(el("h4", "", whereLabel(a, s) + " 문장"));
-  txt.append(el("p", "desc", s.text));
+  txt.append(richEl("p", "desc", s.text));
   const note = s.label === "ai_estimate"
     ? (s.source_ids.length ? "조사 자료는 참고로만 연결되어 있고, 이 문장은 AI가 추정했습니다." : "연결된 조사 근거가 없습니다. 페르소나 성향에서 AI가 추정한 문장입니다.")
     : "이 주제는 연결된 조사 근거가 없어 모른다고 답한 문장입니다.";
@@ -728,6 +762,46 @@ function sourceItem(a, src) {
 }
 function callout(kind, iconId, text) { const c = el("div", "callout " + kind); c.append(icon(iconId), el("div", "", text)); return c; }
 
+/* 외부 탐색 요약: '- ' 줄은 목록, '한계:' 줄은 별도 표시, 나머지는 문단 */
+function renderSummary(box, text) {
+  let ul = null;
+  String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
+    const m = l.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);
+    if (m) { if (!ul) { ul = el("ul"); box.append(ul); } const li = el("li"); li.append(rich(m[1])); ul.append(li); return; }
+    ul = null;
+    const lim = l.match(/^(?:\*\*)?(한계|제한|한계점)\s*[:：](?:\*\*)?\s*(.*)$/);
+    if (lim) { const d = el("div", "lim"); d.append(el("span", "lab2", "한계"), rich(lim[2])); box.append(d); }
+    else { const p = el("p"); p.style.margin = "6px 0"; p.append(rich(l)); box.append(p); }
+  });
+}
+function labelExt() { return el("span", "tag external", "외부 탐색"); }
+function renderExternal(ex) {
+  const pe = el("div"); pe.id = "pe"; pe.hidden = true;
+  pe.append(callout("ext", "i-info", "외부 탐색은 웹 검색 결과를 AI가 요약한 것으로, 프로젝트 조사 근거(지식베이스)가 아닙니다. 페르소나 답변에는 반영되지 않았고, 원문 확인 전까지 사실로 사용하지 마세요."));
+  if (ex.status !== "ok") { pe.append(callout("fail", "i-warn", "외부 탐색 실패: " + (ex.error || "알 수 없는 오류"))); return pe; }
+  if (ex.queries && ex.queries.length) {
+    pe.append(el("h4", "", "검색한 질의 (" + ex.queries.length + ")"));
+    const q = el("div", "qchips"); ex.queries.forEach((x) => q.append(el("span", "qchip", x))); pe.append(q);
+  }
+  if (ex.summary) { const sm = el("div", "extsum"); sm.append(el("span", "lab", "AI 요약 · 원문 확인 전")); renderSummary(sm, ex.summary); pe.append(sm); }
+  if (!ex.sources.length) pe.append(callout("warn", "i-warn", "연결된 출처 링크가 없습니다. 요약을 근거로 사용할 수 없습니다."));
+  ex.sources.forEach((s) => {
+    const it = el("div", "item"); it.dataset.type = "external";
+    const main = el("div", "item-main"), txt = el("div", "item-text");
+    const t = el("div", "itype external"); t.append(el("i", "sw external"), document.createTextNode("외부 탐색 · " + s.domain)); txt.append(t);
+    const h = el("h4"); h.append(el("span", "srcpill", s.id), document.createTextNode(" " + s.title)); h.firstChild.style.marginLeft = "0"; txt.append(h);
+    const pills = el("div", "pills");
+    const gp = el("span", "pill"); gp.append(el("i", "sw ge"), document.createTextNode("고객군: 미분류")); pills.append(gp);
+    pills.append(el("span", "pill ext", "등급: 미확인 · 웹 탐색")); txt.append(pills);
+    if (s.snippet) { txt.append(richEl("blockquote", "", s.snippet)); txt.append(el("div", "gradekey", "※ 원문 인용이 아니라 AI 요약 문장입니다.")); }
+    const bt = el("div", "ibtns");
+    if (/^https?:\/\//.test(s.url)) { const l = el("a", "vbtn"); l.href = s.url; l.target = "_blank"; l.rel = "noopener noreferrer"; l.append(document.createTextNode("원문 열기"), icon("i-ext")); l.lastChild.style.cssText = "width:14px;height:14px"; bt.append(l); }
+    txt.append(bt);
+    const th = el("div", "thumb external"); th.append(icon("i-search"));
+    main.append(txt, th); it.append(main); pe.append(it);
+  });
+  return pe;
+}
 function renderPanel(a) {
   const an = a.analysis;
   $("pq").textContent = "Q. " + an.question;
@@ -738,7 +812,8 @@ function renderPanel(a) {
 
   /* 탭 */
   const tabs = $("tabs"); tabs.textContent = "";
-  [["all", "전체 (" + counts.all + ")"], ["research", "조사 (" + counts.research + ")"], ["ai_estimate", "AI 추정 (" + counts.ai_estimate + ")"], ["insufficient", "근거 부족 (" + counts.insufficient + ")"], ["analysis", "분석"]].forEach(([k, label]) => {
+  [["all", "전체 (" + counts.all + ")"], ["research", "조사 (" + counts.research + ")"], ["ai_estimate", "AI 추정 (" + counts.ai_estimate + ")"], ["insufficient", "근거 부족 (" + counts.insufficient + ")"]]
+    .concat(a.external ? [["external", a.external.status === "ok" ? "외부 탐색 (" + a.external.sources.length + ")" : "외부 탐색 (실패)"]] : [], [["analysis", "분석"]]).forEach(([k, label]) => {
     const b = el("button", "", label); b.type = "button"; b.dataset.t = k; b.setAttribute("role", "tab"); b.addEventListener("click", () => setTab(k)); tabs.append(b);
   });
 
@@ -759,25 +834,35 @@ function renderPanel(a) {
   gk.append(ul, el("div", "gradekey", "등급은 지식베이스에 등록한 시점의 확인 상태이며, 자료가 사실임을 보증하는 점수가 아닙니다.")); list.append(gk);
   body.append(list);
 
+  /* 외부 탐색 */
+  if (a.external) body.append(renderExternal(a.external));
+
   /* 분석 */
   const ana = el("div"); ana.id = "pa"; ana.hidden = true;
   const sec = (title, extra) => { const s = el("div", "sec"); const h = el("h3", "", title); if (extra) h.append(extra); s.append(h); ana.append(s); return s; };
   const c = labelCounts(a), total = c.research + c.ai_estimate + c.insufficient;
   let s = sec("한눈에 보기"); s.append(labelBar(c));
   const lg = el("div", "lg-row"); ["research", "ai_estimate", "insufficient"].forEach((k) => { const sp = el("span"); sp.append(el("i", "sw " + k), document.createTextNode(LABEL[k] + " " + c[k] + "문장")); lg.append(sp); }); s.append(lg);
-  const rg = el("div", "dashed", an.reading_guide); rg.style.marginTop = "10px"; s.append(rg);
+  const rg = richEl("div", "dashed", an.reading_guide); rg.style.marginTop = "10px"; s.append(rg);
   s = sec("문장별 근거 구분");
   sents.forEach((x) => {
     const b = el("div", "sbox"); b.dataset.sid = x.id; b.tabIndex = 0;
-    b.append(el("span", "where", whereLabel(a, x)), labelTag(x.label, a.is_sample), document.createTextNode(x.text + " "));
+    b.append(el("span", "where", whereLabel(a, x)), labelTag(x.label, a.is_sample), rich(x.text), document.createTextNode(" "));
     x.source_ids.forEach((id) => { const p = el("span", "srcpill", sid(id)); p.addEventListener("click", (ev) => { ev.stopPropagation(); openPanel(a.id, x.id, id); }); b.append(p); });
     if (!x.source_ids.length) b.append(el("span", "muted", "(연결 자료 없음)"));
     b.addEventListener("click", () => openPanel(a.id, x.id));
     b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPanel(a.id, x.id); } });
     s.append(b);
   });
-  s = sec("반응이 나온 이유"); s.append(el("div", "", an.why_reaction));
-  s = sec("근거가 부족한 추정 · 근거 구성"); s.append(el("div", "", an.gaps.unconfirmed));
+  if (a.external) {
+    s = sec("외부 탐색", labelExt());
+    const ex = a.external;
+    s.append(el("div", "", ex.status === "ok" ? "웹 검색으로 자료 " + ex.sources.length + "건을 찾았습니다. 페르소나 답변과 별개로 수행한 결과이며, 답변 문장·근거 구성에는 반영되지 않았습니다." : "웹 검색이 완료되지 않았습니다. 페르소나 답변은 그대로 표시됩니다."));
+    const eb = el("button", "vbtn"); eb.type = "button"; eb.style.marginTop = "8px"; eb.append(document.createTextNode("외부 탐색 탭 보기"), icon("i-ext")); eb.lastChild.style.cssText = "width:14px;height:14px";
+    eb.addEventListener("click", () => setTab("external")); s.append(eb);
+  }
+  s = sec("반응이 나온 이유"); s.append(richEl("div", "", an.why_reaction));
+  s = sec("근거가 부족한 추정 · 근거 구성"); s.append(richEl("div", "", an.gaps.unconfirmed));
   const m = an.gaps.mix, tot = m.lg_buyer + m.other_brand_buyer + m.general, gb = el("div", "bar");
   if (tot) [["lg", m.lg_buyer], ["ot", m.other_brand_buyer], ["ge", m.general]].forEach(([cl, v]) => { if (v) { const i = el("i", cl); i.style.width = (v / tot * 100) + "%"; gb.append(i); } });
   s.append(gb);
@@ -797,7 +882,7 @@ function renderPanel(a) {
   cul.append(el("li", "", "다루지 못한 주제: " + (cs.unanswered_topics.join(", ") || "없음")));
   cul.append(el("li", "", "소수 의견: " + (cs.minority_opinion || "없음"))); s.append(cul);
   s = sec("후속 조사 질문 후보", labelTag("ai_estimate"));
-  const fu = el("ul", "l"); an.followups.forEach((f) => fu.append(el("li", "", f))); s.append(fu, el("div", "muted", "담당자 확인 필요"));
+  const fu = el("ul", "l"); an.followups.forEach((f) => fu.append(richEl("li", "", f))); s.append(fu, el("div", "muted", "담당자 확인 필요"));
   body.append(ana);
   $("pfoot").textContent = an.fixed_notice;
 }
