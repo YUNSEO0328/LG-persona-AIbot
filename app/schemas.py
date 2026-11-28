@@ -5,7 +5,7 @@
 """
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 # 문장 라벨: research = 조사, ai_estimate = AI 추정, insufficient = 근거 부족
 Label = Literal["research", "ai_estimate", "insufficient"]
@@ -24,10 +24,114 @@ class HistoryTurn(BaseModel):
     answer: str = Field(max_length=4000)
 
 
+ATTACH_TYPES = {
+    "application/pdf": "pdf",
+    "image/png": "image",
+    "image/jpeg": "image",
+    "image/webp": "image",
+    "text/plain": "text",
+}
+ATTACH_MAX_BYTES = 5 * 1024 * 1024
+
+
+class Attachment(BaseModel):
+    """질문과 함께 보여 주는 참고 자료 1개 (타사 스펙 시트·제품 이미지 등). 근거 카드가 아니다."""
+
+    name: str = Field(max_length=120)
+    mime: str
+    data_b64: str = Field(max_length=7_200_000)  # base64 (원본 5MB 이하)
+    # 사진 속 제품 정보 (이미지일 때만). confirmed = 질문자가 확인·입력, ai_guess = AI 추정(미확인), none = 모름
+    product_name: str = Field(default="", max_length=80)
+    product_status: Literal["confirmed", "ai_guess", "none"] = "none"
+    product_confidence: str = Field(default="", max_length=10)
+    visible: list[str] = Field(default_factory=list, max_length=8)
+
+    @field_validator("product_name")
+    @classmethod
+    def strip_product(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("visible")
+    @classmethod
+    def clip_visible(cls, value: list) -> list:
+        return [str(v).strip()[:60] for v in value if str(v).strip()][:8]
+
+    @field_validator("mime")
+    @classmethod
+    def mime_allowed(cls, value: str) -> str:
+        value = value.strip().lower()
+        if value == "image/jpg":
+            value = "image/jpeg"
+        if value not in ATTACH_TYPES:
+            raise ValueError("PDF, PNG, JPG, WEBP, TXT 파일만 올릴 수 있습니다.")
+        return value
+
+    def raw(self) -> bytes:
+        import base64, binascii
+
+        try:
+            data = base64.b64decode(self.data_b64, validate=True)
+        except (binascii.Error, ValueError):
+            raise ValueError("파일을 읽지 못했습니다. 다시 올려 주세요.")
+        if not data:
+            raise ValueError("빈 파일입니다.")
+        if len(data) > ATTACH_MAX_BYTES:
+            raise ValueError("파일은 5MB 이하만 올릴 수 있습니다.")
+        kind = ATTACH_TYPES[self.mime]
+        sig_ok = {
+            "application/pdf": data[:5] == b"%PDF-",
+            "image/png": data[:8] == b"\x89PNG\r\n\x1a\n",
+            "image/jpeg": data[:3] == b"\xff\xd8\xff",
+            "image/webp": data[:4] == b"RIFF" and data[8:12] == b"WEBP",
+        }.get(self.mime, True)
+        if not sig_ok:
+            raise ValueError("파일 형식이 확장자와 맞지 않습니다.")
+        if kind == "text":
+            try:
+                data.decode("utf-8")
+            except UnicodeDecodeError:
+                raise ValueError("텍스트 파일은 UTF-8 형식만 읽을 수 있습니다.")
+        return data
+
+    @property
+    def kind(self) -> str:
+        return ATTACH_TYPES[self.mime]
+
+
+class IdentifyRequest(BaseModel):
+    """사진 속 제품 식별 요청. 페르소나 답변이 아니라 Bot의 판독 단계다."""
+
+    attachment: Attachment
+
+    @model_validator(mode="after")
+    def check_image(self):
+        self.attachment.raw()
+        if self.attachment.kind != "image":
+            raise ValueError("제품 식별은 이미지(PNG·JPG·WEBP)만 할 수 있습니다.")
+        return self
+
+
+class IdentifyResponse(BaseModel):
+    is_product: bool
+    guess: str  # 가장 가능성 높은 제품명(확실하지 않으면 시리즈 수준)
+    confidence: Literal["높음", "중간", "낮음"]
+    visible: list[str]  # 사진에서 직접 보이는 특징만
+    alternatives: list[str]
+    note: str
+    is_sample: bool = False
+
+
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
     scenario_id: Optional[str] = None
     history: list[HistoryTurn] = Field(default_factory=list, max_length=6)
+    attachment: Optional[Attachment] = None
+
+    @model_validator(mode="after")
+    def check_attachment(self):
+        if self.attachment is not None:
+            self.attachment.raw()  # 크기·서명·인코딩 검증 (실패 시 422)
+        return self
 
     @field_validator("message")
     @classmethod
