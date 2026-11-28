@@ -573,6 +573,60 @@ dialog.wide{width:min(1020px,95vw)}
 .rpt-ok{font-size:13.5px;font-weight:700;margin-right:auto}
 .rpt-paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 34px;box-shadow:var(--shadow-sm)}
 @media (max-width:860px){.rpt-setup{grid-template-columns:1fr}.rpt-paper{padding:18px 16px}.rptbtn span{display:none}}
+
+/* ===== 컨셉 비교 ===== */
+.topbar h2{white-space:nowrap}
+.cmpbtn{display:none}
+@media (max-width:1100px){.cmpbtn{display:inline-flex}}
+@media (max-width:520px){.topbar h2,.top-right .search{display:none}.topbar{gap:8px}.top-right{gap:8px}}
+
+.abtn:disabled{opacity:.45;cursor:not-allowed}
+.abtn:disabled:hover{border-color:var(--line-strong);color:inherit}
+.cmp-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.cmp-lead{margin:0;flex:1;min-width:240px;font-size:13.5px;color:var(--sub)}
+.cmp-tools{display:flex;gap:8px;flex-wrap:wrap}
+.cmp-tools .abtn{padding:6px 12px;font-size:13px}
+.cmp-grid{display:grid;gap:12px;margin-bottom:12px}
+.cmp-grid.cols2{grid-template-columns:1fr 1fr}
+.cmp-grid.cols3{grid-template-columns:1fr 1fr 1fr}
+.cmp-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.cmp-chead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.cmp-no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--primary);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+.cmp-name{flex:1;min-width:0;font:inherit;font-size:15px;font-weight:800;border:1px solid transparent;border-radius:8px;padding:4px 6px}
+.cmp-name:hover{border-color:var(--line)}
+.cmp-name:focus{outline:0;border-color:#9a9da4}
+.cmp-del{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:var(--faint)}
+.cmp-del:hover{background:#f1f1f3;color:var(--ink)}
+.cmp-f{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:8px;margin:6px 0}
+.cmp-f span{font-size:12.5px;color:var(--sub)}
+.cmp-f input,.cmp-f textarea{width:100%;min-width:0;font:inherit;font-size:13.5px;border:1px solid var(--line-strong);border-radius:8px;padding:6px 9px;outline:0;resize:vertical}
+.cmp-f input:focus,.cmp-f textarea:focus{border-color:#9a9da4}
+.cmp-err{background:#fdf1f1;border:1px solid #e8b9b9;color:#8a2a2a;border-radius:10px;padding:8px 12px;font-size:13.5px;margin-bottom:10px}
+.cmp-go{margin-top:2px}
+.cmp-scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.cmp-tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.cmp-tbl th,.cmp-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.cmp-tbl tbody tr:last-child th,.cmp-tbl tbody tr:last-child td{border-bottom:0}
+.cmp-tbl thead th{background:#fafafa;position:relative}
+.cmp-tbl thead th .cn{font-size:15px;font-weight:800}
+.cmp-tbl thead th.chosen{box-shadow:inset 0 3px 0 var(--brand)}
+.cmp-tbl .pick{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:99px;padding:1px 9px}
+.cmp-tbl th.rowh{width:104px;font-size:12.5px;color:var(--sub);font-weight:700;background:#fafafa}
+.cmp-tbl td.chosen{background:#fffafb}
+.cmp-tbl .spec{font-size:12.5px;color:var(--sub);line-height:1.5}
+.cmp-tbl .none{color:var(--faint);font-size:12.5px}
+.cs-line{line-height:1.6;margin:0 0 6px}
+.cs-line:last-child{margin-bottom:0}
+.cs-line .tag{margin-left:2px}
+.intent{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 12px}
+.intent.yes{background:var(--primary);color:#fff}
+.intent.maybe{background:#fdf0d8;color:#7a4a00}
+.intent.no{background:#f1f1f3;color:#5c5f66;border:1px solid var(--line-strong)}
+.cmp-pick{margin-top:12px;background:#fff;border:1px solid #efc8d4;border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px}
+.cmp-pick .ph{display:flex;align-items:center;gap:7px;font-weight:800;font-size:15px;margin-bottom:6px}
+.cmp-pick .ph .i{color:var(--brand);width:17px;height:17px}
+.cmp-unk{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+@media (max-width:860px){.cmp-grid.cols2,.cmp-grid.cols3{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -628,6 +682,8 @@ dialog.wide{width:min(1020px,95vw)}
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h11"/><path d="M20.5 12h-4a2 2 0 0 0 0 4h4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><path d="M5.5 8h2.5M16 8h2.5M5.5 11.5h2.5M16 11.5h2.5"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></symbol>
 </svg>
 
@@ -645,6 +701,7 @@ dialog.wide{width:min(1020px,95vw)}
     </button>
     <nav aria-label="메뉴">
       <button class="nav-item active" type="button" aria-current="page"><svg class="i"><use href="#i-chat"/></svg>대화</button>
+      <button class="nav-item" type="button" id="compareNav"><svg class="i"><use href="#i-columns"/></svg><span class="nv-txt">컨셉 비교<span class="nv-badge">NEW</span></span></button>
       <div class="nav-label">활용 시나리오</div>
       <div id="useCases"></div>
     </nav>
@@ -662,6 +719,7 @@ dialog.wide{width:min(1020px,95vw)}
       <h2>새 대화</h2>
       <span class="chip mode" id="modeChip">불러오는 중</span>
       <div class="top-right">
+        <button class="rptbtn cmpbtn" type="button" id="compareTop" aria-label="컨셉 비교"><svg class="i"><use href="#i-columns"/></svg><span>컨셉 비교</span></button>
         <button class="rptbtn" type="button" id="reportBtn"><svg class="i"><use href="#i-doc"/></svg><span>인사이트 문서</span><b id="turnCount">0</b></button>
         <button class="search soon" type="button" data-soon aria-label="검색 (준비 중)"><svg class="i"><use href="#i-search"/></svg><span>검색 (준비 중)</span><kbd>⌘ K</kbd></button>
         <button class="userbtn soon" type="button" data-soon aria-label="사용자 메뉴 (준비 중)"><span class="u"><svg class="i"><use href="#i-user"/></svg></span><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></button>
@@ -751,6 +809,13 @@ dialog.wide{width:min(1020px,95vw)}
     <button class="x" id="closeCard" type="button" aria-label="근거 카드 닫기"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <div class="d-body" id="cdbody"></div>
+</dialog>
+<dialog id="compare" class="wide" aria-labelledby="cmptitle">
+  <div class="d-head">
+    <div><span class="chip blue">페르소나 Mark의 반응 · AI 가상 고객</span><h2 id="cmptitle">컨셉 비교</h2></div>
+    <button class="x" id="closeCompare" type="button" aria-label="컨셉 비교 닫기"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body rpt" id="cmpbody"></div>
 </dialog>
 <dialog id="report" class="wide" aria-labelledby="rptitle">
   <div class="d-head">
@@ -1473,7 +1538,7 @@ const DOC_CSS = `
 .rd-card.insufficient{border-left-color:#e3a02b}
 .rd-ct{font-size:15px;font-weight:800;margin:0 0 3px}
 .rd-no{color:#A50034;margin-right:2px}
-.rd-lab{display:inline-block;font-size:11px;font-weight:700;padding:0 3px;border-radius:4px;margin-left:0;vertical-align:2px;background:#eceff5;color:#24324c}
+.rd-lab{display:inline-block;font-size:11px;font-weight:700;padding:0 3px;border-radius:4px;margin-left:0;white-space:nowrap;vertical-align:2px;background:#eceff5;color:#24324c}
 .rd-lab.ai_estimate{background:#eceef3;color:#4a5263}
 .rd-lab.insufficient{background:#fdf0d8;color:#8a4b00}
 .rd-card p{margin:0;font-size:14px}
@@ -1484,6 +1549,10 @@ const DOC_CSS = `
 .rd-src li{margin:2px 0}
 .rd-warn{font-size:12.5px;color:#7a4a00;background:#fffaf0;border:1px solid #f0d49a;border-radius:6px;padding:6px 10px;margin:10px 0 0}
 .rd-foot{margin-top:24px;padding-top:10px;border-top:1px solid #e6e6e8;font-size:11.5px;color:#8a8d94}
+/* 페이지 나눔: 제목은 다음 내용과 함께, 카드·목록은 한 덩어리로 (Word·PDF 공통) */
+.rd h2,.rd-top,.rd-goal,.rd-ct,.rd-card p,.rd .kn{page-break-after:avoid;break-after:avoid}
+.rd-card,.rd li,.rd p,.rd-head,.rd-foot{page-break-inside:avoid;break-inside:avoid}
+.rd-sec{page-break-inside:avoid;break-inside:avoid}
 `;
 (function injectDocCss() { const st = document.createElement("style"); st.textContent = DOC_CSS; document.head.append(st); })();
 const LAB_KO = { research: "조사", ai_estimate: "AI 추정", insufficient: "근거 부족" };
@@ -1547,7 +1616,7 @@ function buildDoc(R) {
   d.append(top);
   const g = el("div", "rd-goal"); g.append(el("b", "", "목표"), document.createTextNode("  " + R.goal)); d.append(g);
   d.append(el("div", "rd-head", R.headline));
-  d.append(el("h2", "", "핵심 인사이트"));
+  d.append(el("h2", "", "핵심 인사이트"));  /* h2는 page-break-after:avoid로 첫 카드와 붙음 */
   R.insights.forEach((x, i) => {
     const c = el("div", "rd-card " + x.label);
     const t = el("div", "rd-ct"); t.append(el("span", "rd-no", String(i + 1) + " "), document.createTextNode(x.title + "  "), el("span", "rd-lab " + x.label, " " + LAB_KO[x.label] + " ")); c.append(t);
@@ -1559,12 +1628,15 @@ function buildDoc(R) {
     d.append(c);
   });
   if (R.downgraded) d.append(el("div", "rd-warn", "근거가 확인되지 않은 인사이트 " + R.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다."));
-  if (R.unconfirmed.length) { d.append(el("h2", "", "아직 확인되지 않은 점")); const u = el("ul"); R.unconfirmed.forEach((t) => u.append(el("li", "", t))); d.append(u); }
-  if (R.followups.length) { d.append(el("h2", "", "이어서 조사할 질문")); const o = el("ol"); R.followups.forEach((t) => o.append(el("li", "", t))); d.append(o); }
-  if (R.sources.length) {
-    d.append(el("h2", "", "참고한 근거"));
-    const u = el("ul", "rd-src"); R.sources.forEach((s) => u.append(el("li", "", s.id + "  " + s.title + "  (등급 " + s.grade + ")"))); d.append(u);
-  }
+  const section = (title, tag, items) => {
+    const sec = el("div", "rd-sec"); sec.append(el("h2", "", title));
+    const l = el(tag, tag === "ul" && title === "참고한 근거" ? "rd-src" : "");
+    items.forEach((t, k) => l.append(el("li", k < items.length - 1 ? "kn" : "", t)));
+    sec.append(l); d.append(sec);
+  };
+  if (R.unconfirmed.length) section("아직 확인되지 않은 점", "ul", R.unconfirmed);
+  if (R.followups.length) section("이어서 조사할 질문", "ol", R.followups);
+  if (R.sources.length) section("참고한 근거", "ul", R.sources.map((s) => s.id + "  " + s.title + "  (등급 " + s.grade + ")"));
   d.append(el("div", "rd-foot", R.notice + " 이 문서는 AI가 대화를 정리한 것이며, 라벨이 [조사]인 내용만 근거 카드로 확인된 것입니다."));
   return d;
 }
@@ -1607,6 +1679,240 @@ $("closeReport").addEventListener("click", () => $("report").close());
 $("report").addEventListener("click", (e) => { if (e.target === $("report")) $("report").close(); });
 $("report").addEventListener("close", () => { const t = $("report")._trigger; if (t && document.contains(t)) t.focus(); });
 
+/* ---------- 컨셉 비교 ---------- */
+const CMP_FIELDS = [
+  ["weight_kg", "무게 (kg)", "number", "예) 1.8", "0.1", 0.5, 6],
+  ["price_usd", "가격 ($)", "number", "예) 1900", "1", 200, 8000],
+  ["gpu", "그래픽", "text", "예) RTX 5070"],
+  ["screen", "화면", "text", "예) 16인치"],
+  ["battery", "배터리", "text", "예) 8시간"],
+];
+const CMP_EXAMPLE = [
+  { name: "A안 경량형", weight_kg: 1.8, price_usd: 2200, gpu: "RTX 5070", screen: "16인치", battery: "8시간", notes: "얇은 디자인" },
+  { name: "B안 수납형", weight_kg: 2.1, price_usd: 1900, gpu: "RTX 5070", screen: "16인치", battery: "8시간", notes: "헤드셋·컨트롤러 수납 파우치 포함" },
+];
+const INTENT_CLS = { "살 것 같다": "yes", "고민된다": "maybe", "안 살 것 같다": "no" };
+const blankConcept = (i) => ({ name: (i === 0 ? "A" : i === 1 ? "B" : "C") + "안", weight_kg: "", price_usd: "", gpu: "", screen: "", battery: "", notes: "" });
+function cmpState() { if (!state.cmpForm) state.cmpForm = [blankConcept(0), blankConcept(1)]; return state.cmpForm; }
+
+function openCompare(trigger) {
+  renderCompareForm();
+  if (state.compare) renderCompareResult(state.compare);
+  $("compare")._trigger = trigger; $("compare").showModal();
+}
+function renderCompareForm() {
+  const b = $("cmpbody"); b.textContent = "";
+  const form = cmpState();
+  const top = el("div", "cmp-top");
+  top.append(el("p", "cmp-lead", "제품 컨셉 2~3개를 입력하면 Mark가 각각에 반응하고, 하나를 고른 뒤 구매 조건을 말합니다."));
+  const tb = el("div", "cmp-tools");
+  const ex = el("button", "abtn"); ex.type = "button"; ex.append(icon("i-spark"), document.createTextNode("0.3kg 예시 채우기"));
+  ex.addEventListener("click", () => { state.cmpForm = CMP_EXAMPLE.map((c) => ({ ...c })); renderCompareForm(); });
+  const add = el("button", "abtn"); add.type = "button"; add.append(icon("i-plus"), document.createTextNode("컨셉 추가")); add.disabled = form.length >= 3;
+  add.addEventListener("click", () => { if (form.length < 3) { form.push(blankConcept(form.length)); renderCompareForm(); } });
+  const rs = el("button", "abtn"); rs.type = "button"; rs.append(icon("i-x"), document.createTextNode("비우기"));
+  rs.addEventListener("click", () => { state.cmpForm = [blankConcept(0), blankConcept(1)]; renderCompareForm(); });
+  tb.append(ex, add, rs); top.append(tb); b.append(top);
+
+  const grid = el("div", "cmp-grid cols" + form.length);
+  form.forEach((c, i) => {
+    const card = el("div", "cmp-card");
+    const head = el("div", "cmp-chead");
+    const nm = document.createElement("input"); nm.type = "text"; nm.maxLength = 30; nm.value = c.name; nm.className = "cmp-name"; nm.setAttribute("aria-label", "컨셉 " + (i + 1) + " 이름");
+    nm.addEventListener("input", () => { c.name = nm.value; });
+    head.append(el("span", "cmp-no", String(i + 1)), nm);
+    if (form.length > 2) {
+      const del = el("button", "cmp-del"); del.type = "button"; del.title = "이 컨셉 빼기"; del.setAttribute("aria-label", "컨셉 " + (i + 1) + " 빼기"); del.append(icon("i-x"));
+      del.addEventListener("click", () => { form.splice(i, 1); renderCompareForm(); });
+      head.append(del);
+    }
+    card.append(head);
+    CMP_FIELDS.forEach(([key, label, type, ph, step, min, max]) => {
+      const row = el("label", "cmp-f"); row.append(el("span", "", label));
+      const inp = document.createElement("input"); inp.type = type; inp.placeholder = ph; inp.value = c[key] ?? "";
+      if (type === "number") { inp.step = step; inp.min = min; inp.max = max; inp.inputMode = "decimal"; } else inp.maxLength = 40;
+      inp.addEventListener("input", () => { c[key] = inp.value; });
+      row.append(inp); card.append(row);
+    });
+    const nr = el("label", "cmp-f"); nr.append(el("span", "", "특징"));
+    const ta = document.createElement("textarea"); ta.rows = 2; ta.maxLength = 200; ta.placeholder = "예) 헤드셋·컨트롤러 수납 파우치 포함"; ta.value = c.notes || "";
+    ta.addEventListener("input", () => { c.notes = ta.value; });
+    nr.append(ta); card.append(nr);
+    grid.append(card);
+  });
+  b.append(grid);
+  const err = el("div", "cmp-err"); err.id = "cmpErr"; err.hidden = true; b.append(err);
+  const go = el("button", "rpt-go cmp-go"); go.type = "button"; go.id = "cmpGo"; go.append(icon("i-chart"), document.createTextNode(state.compare ? "다시 비교하기" : "비교하기"));
+  go.addEventListener("click", runCompare); b.append(go);
+  b.append(el("p", "rpt-hint", "Mark는 자신의 우선순위(그래픽 > 디스플레이 > 배터리, 예산 1,600~2,000달러, 장비 휴대)로 판단합니다. 입력한 사양의 실제 성능은 알지 못하며, 지불 의향 금액은 만들지 않습니다."));
+  const out = el("div", "rpt-out"); out.id = "cmpOut"; b.append(out);
+}
+function validateCompare(form) {
+  const names = form.map((c) => (c.name || "").trim());
+  const empty = names.findIndex((n) => !n);
+  if (empty >= 0) return "컨셉 " + (empty + 1) + "의 이름을 입력해 주세요.";
+  const dup = names.find((n, k) => names.indexOf(n) !== k);
+  if (dup) return "컨셉 이름이 서로 달라야 합니다. ('" + dup + "')";
+  for (let i = 0; i < form.length; i++) {
+    const c = form[i], label = "컨셉 " + (i + 1);
+    if (!names[i]) return label + "의 이름을 입력해 주세요.";
+    if (names.indexOf(names[i]) !== i) return "컨셉 이름이 서로 달라야 합니다. ('" + names[i] + "')";
+    const w = String(c.weight_kg).trim(), p = String(c.price_usd).trim();
+    if (w && (isNaN(+w) || +w < 0.5 || +w > 6)) return names[i] + "의 무게는 0.5~6kg 사이 숫자로 입력해 주세요.";
+    if (p && (isNaN(+p) || +p < 200 || +p > 8000 || !Number.isInteger(+p))) return names[i] + "의 가격은 200~8000 사이 정수(달러)로 입력해 주세요.";
+    const any = w || p || ["gpu", "screen", "battery", "notes"].some((k) => (c[k] || "").trim());
+    if (!any) return names[i] + "에 무게·가격·사양·특징 중 하나 이상을 입력해 주세요.";
+  }
+  return "";
+}
+async function runCompare() {
+  const form = cmpState(), err = $("cmpErr");
+  const msg = validateCompare(form);
+  if (msg) { err.textContent = msg; err.hidden = false; return; }
+  err.hidden = true;
+  const go = $("cmpGo"); go.disabled = true; go.lastChild.textContent = "비교 중…";
+  const out = $("cmpOut"); out.textContent = ""; out.append(el("div", "rpt-loading", "Mark가 컨셉 " + form.length + "개를 비교하고 있습니다. (10~30초)"));
+  const body = { concepts: form.map((c) => {
+    const o = { name: c.name.trim() };
+    if (String(c.weight_kg).trim()) o.weight_kg = +c.weight_kg;
+    if (String(c.price_usd).trim()) o.price_usd = Math.round(+c.price_usd);
+    ["gpu", "screen", "battery", "notes"].forEach((k) => { o[k] = (c[k] || "").trim(); });
+    return o;
+  }) };
+  try {
+    const r = await fetch("/api/compare", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) {
+      let d = ""; try { const j = await r.json(); d = typeof j.detail === "string" ? j.detail : (Array.isArray(j.detail) && j.detail[0] ? String(j.detail[0].msg || "") : ""); } catch (_) {}
+      throw new Error(d.replace(/^Value error,\s*/, "") || "서버 오류 (" + r.status + ")");
+    }
+    state.compare = await r.json(); state.compare._date = new Date();
+    renderCompareResult(state.compare);
+  } catch (e) {
+    out.textContent = ""; out.append(callout("fail", "i-warn", "비교하지 못했습니다. " + (e.message || "")));
+  } finally { go.disabled = false; go.lastChild.textContent = "다시 비교하기"; }
+}
+/* 문장 + 라벨 + 근거 번호(화면에서는 누르면 근거 카드) */
+function cmpSentence(s, srcMap, forDoc) {
+  const w = el("div", "cs-line");
+  w.append(document.createTextNode(stripMd(s.text) + " "));
+  w.append(el("span", forDoc ? "rd-lab " + s.label : "tag " + s.label, forDoc ? " " + LAB_KO[s.label] + " " : LABEL[s.label]));
+  s.source_ids.forEach((id) => {
+    if (forDoc) { w.append(el("span", "rd-sid", " " + id)); return; }
+    const p = el("button", "srcpill", id); p.type = "button";
+    if (srcMap[id]) p.addEventListener("click", () => openCard(srcMap[id], p));
+    w.append(p);
+  });
+  return w;
+}
+function buildCompareTable(C, forDoc) {
+  const srcMap = {}; C.sources.forEach((s) => { srcMap[s.id] = s; });
+  const t = el("table", forDoc ? "rd-tbl" : "cmp-tbl");
+  const thead = el("thead"), hr = el("tr"); hr.append(el("th", "rowh", ""));
+  C.evals.forEach((e, i) => {
+    const th = el("th", i === C.choice ? "chosen" : "");
+    th.append(el("div", "cn", e.name));
+    if (i === C.choice) th.append(el("span", forDoc ? "rd-pick" : "pick", forDoc ? " Mark의 선택 " : "Mark의 선택"));
+    hr.append(th);
+  });
+  thead.append(hr); t.append(thead);
+  const tbody = el("tbody");
+  const row = (label, fn) => {
+    const tr = el("tr"); tr.append(el("th", "rowh", label));
+    C.evals.forEach((e, i) => { const td = el("td", i === C.choice ? "chosen" : ""); fn(e, td); tr.append(td); });
+    tbody.append(tr);
+  };
+  row("입력한 사양", (e, td) => td.append(el("div", "spec", e.summary)));
+  row("첫 반응", (e, td) => td.append(cmpSentence(e.first_reaction, srcMap, forDoc)));
+  row("끌리는 점", (e, td) => { if (!e.likes.length) td.append(el("div", "none", "없음")); e.likes.forEach((s) => td.append(cmpSentence(s, srcMap, forDoc))); });
+  row("걸리는 점", (e, td) => { if (!e.concerns.length) td.append(el("div", "none", "없음")); e.concerns.forEach((s) => td.append(cmpSentence(s, srcMap, forDoc))); });
+  row("구매 의향", (e, td) => td.append(el("span", (forDoc ? "rd-intent " : "intent ") + INTENT_CLS[e.intent], forDoc ? " " + e.intent + " " : e.intent)));
+  row("이런 조건이면", (e, td) => { if (!e.conditions.length) td.append(el("div", "none", "없음")); e.conditions.forEach((s) => td.append(cmpSentence(s, srcMap, forDoc))); });
+  t.append(tbody);
+  return t;
+}
+function renderCompareResult(C) {
+  const out = $("cmpOut"); if (!out) return; out.textContent = "";
+  const bar = el("div", "rpt-bar"); bar.append(el("span", "rpt-ok", "비교 결과" + (C.is_sample ? " · 샘플" : "")));
+  const mk = (ic, label, fn) => { const b = el("button", "abtn"); b.type = "button"; b.append(icon(ic), document.createTextNode(label)); b.addEventListener("click", fn); bar.append(b); };
+  mk("i-copy", "복사", () => copyCompare(C)); mk("i-doc", "Word로 저장", () => saveCompareWord(C)); mk("i-ext", "PDF로 저장", () => printCompare(C));
+  out.append(bar);
+  const wrap = el("div", "cmp-scroll"); wrap.append(buildCompareTable(C, false)); out.append(wrap);
+  const srcMap = {}; C.sources.forEach((s) => { srcMap[s.id] = s; });
+  const pick = el("div", "cmp-pick");
+  const ph = el("div", "ph"); ph.append(icon("i-star"), document.createTextNode(C.choice === null || C.choice === undefined ? "Mark는 어느 쪽도 고르지 않았습니다" : "Mark의 선택: " + C.evals[C.choice].name));
+  pick.append(ph); C.choice_reason.forEach((s) => pick.append(cmpSentence(s, srcMap, false)));
+  out.append(pick);
+  if (C.downgraded) out.append(callout("warn", "i-info", "근거가 확인되지 않은 문장 " + C.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다."));
+  if (C.unknowns.length) { const u = el("div", "cmp-unk"); u.append(el("div", "rpt-h", "이 비교로 판단할 수 없는 점")); const ul = el("ul", "pf-unk"); C.unknowns.forEach((x) => ul.append(el("li", "", x))); u.append(ul); out.append(u); }
+  out.append(el("p", "rpt-hint", C.notice));
+  setTimeout(() => out.scrollIntoView({ block: "start", behavior: "smooth" }), 50);
+}
+const CMP_DOC_CSS = `
+.rd-tbl{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:13px;table-layout:fixed}
+.rd-tbl th,.rd-tbl td{border:1px solid #e6e6e8;padding:8px 10px;vertical-align:top;text-align:left}
+.rd-tbl thead th{background:#f5f5f6;font-size:14px}
+.rd-tbl thead th.chosen{border-top:3px solid #A50034}
+.rd-tbl th.rowh{width:92px;background:#fafafa;font-size:12px;color:#5c5f66;font-weight:700}
+.rd-tbl td.chosen{background:#fffafb}
+.rd-tbl tr{page-break-inside:avoid;break-inside:avoid}
+.rd-tbl .cs-line{margin:0 0 5px}
+.rd-tbl .spec{color:#5c5f66;font-size:12px}
+.rd-tbl .none{color:#8a8d94}
+.rd-sid{font-size:11px;color:#3b5ba5;font-weight:700;white-space:nowrap}
+.rd-pick{display:inline-block;font-size:11px;font-weight:700;color:#A50034;background:#fbeef2;border-radius:4px;margin-top:4px}
+.rd-intent{display:inline-block;font-weight:700;font-size:12.5px;border-radius:4px;background:#eef0f5;color:#24324c}
+.rd-intent.maybe{background:#fdf0d8;color:#7a4a00}
+.rd-intent.no{background:#f1f1f3;color:#5c5f66}
+`;
+function buildCompareDoc(C) {
+  const d = el("div", "rd");
+  const dt = C._date || new Date();
+  const top = el("div", "rd-top"); top.append(el("b", "", "컨셉 비교"), document.createTextNode("  |  " + dt.toLocaleDateString("ko-KR") + " · 페르소나 Mark의 반응" + (C.is_sample ? " · 샘플" : ""))); d.append(top);
+  d.append(el("div", "rd-head", C.choice === null || C.choice === undefined ? "Mark는 어느 컨셉도 고르지 않았다." : "Mark의 선택: " + C.evals[C.choice].name));
+  const srcMap = {}; C.sources.forEach((s) => { srcMap[s.id] = s; });
+  if (C.choice_reason.length) { const sec = el("div", "rd-sec"); sec.append(el("h2", "", "고른 이유")); C.choice_reason.forEach((s) => sec.append(cmpSentence(s, srcMap, true))); d.append(sec); }
+  d.append(el("h2", "", "컨셉별 반응"));
+  d.append(buildCompareTable(C, true));
+  if (C.downgraded) d.append(el("div", "rd-warn", "근거가 확인되지 않은 문장 " + C.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다."));
+  const section = (title, items) => { const sec = el("div", "rd-sec"); sec.append(el("h2", "", title)); const l = el("ul", title === "참고한 근거" ? "rd-src" : ""); items.forEach((t, k) => l.append(el("li", k < items.length - 1 ? "kn" : "", t))); sec.append(l); d.append(sec); };
+  if (C.unknowns.length) section("이 비교로 판단할 수 없는 점", C.unknowns);
+  if (C.sources.length) section("참고한 근거", C.sources.map((s) => s.id + "  " + s.title + "  (등급 " + s.grade + ")"));
+  d.append(el("div", "rd-foot", C.notice + " 라벨이 [조사]인 문장만 근거 카드로 확인된 내용입니다."));
+  return d;
+}
+function compareHtml(C) {
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>컨셉 비교</title><style>body{margin:32px}' + DOC_CSS + CMP_DOC_CSS + "</style></head><body>" + buildCompareDoc(C).outerHTML + "</body></html>";
+}
+function saveCompareWord(C) {
+  const blob = new Blob(["﻿", compareHtml(C)], { type: "application/msword" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = docFileName("doc").replace("인사이트문서", "컨셉비교"); document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Word 파일을 저장했습니다");
+}
+function printCompare(C) {
+  const f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0"; document.body.append(f);
+  const w = f.contentWindow; w.document.open(); w.document.write(compareHtml(C).replace("body{margin:32px}", "@page{margin:14mm}body{margin:0}")); w.document.close();
+  setTimeout(() => { w.focus(); w.print(); setTimeout(() => f.remove(), 2000); }, 300);
+}
+async function copyCompare(C) {
+  const L = ["컨셉 비교 (" + (C._date || new Date()).toLocaleDateString("ko-KR") + " · 페르소나 Mark의 반응)", ""];
+  L.push(C.choice === null || C.choice === undefined ? "선택: 없음" : "Mark의 선택: " + C.evals[C.choice].name);
+  C.choice_reason.forEach((s) => L.push("- " + stripMd(s.text) + " [" + LAB_KO[s.label] + "]"));
+  C.evals.forEach((e) => {
+    L.push("", "■ " + e.name + " (" + e.summary + ")", "구매 의향: " + e.intent, "첫 반응: " + stripMd(e.first_reaction.text) + " [" + LAB_KO[e.first_reaction.label] + "]");
+    [["끌리는 점", e.likes], ["걸리는 점", e.concerns], ["이런 조건이면", e.conditions]].forEach(([k, arr]) => arr.forEach((s) => L.push(k + ": " + stripMd(s.text) + " [" + LAB_KO[s.label] + (s.source_ids.length ? " " + s.source_ids.join(",") : "") + "]")));
+  });
+  if (C.unknowns.length) { L.push("", "[판단할 수 없는 점]"); C.unknowns.forEach((t) => L.push("- " + t)); }
+  L.push("", "※ " + C.notice);
+  const text = L.join("\n");
+  try { await navigator.clipboard.writeText(text); toast("비교 결과를 복사했습니다"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("비교 결과를 복사했습니다"); } catch (_) { toast("복사하지 못했습니다"); } ta.remove(); }
+}
+$("compareNav").addEventListener("click", (e) => openCompare(e.currentTarget));
+$("compareTop").addEventListener("click", (e) => openCompare(e.currentTarget));
+$("closeCompare").addEventListener("click", () => $("compare").close());
+$("compare").addEventListener("click", (e) => { if (e.target === $("compare")) $("compare").close(); });
+$("compare").addEventListener("close", () => { const t = $("compare")._trigger; if (t && document.contains(t)) t.focus(); });
+
 /* ---------- 입력 ---------- */
 function autosize() { const t = $("input"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; }
 $("input").addEventListener("input", () => { autosize(); $("cnt").textContent = $("input").value.length; });
@@ -1617,7 +1923,7 @@ $("input").addEventListener("keydown", (e) => {
 $("send").addEventListener("click", () => send());
 $("closePanel").addEventListener("click", closePanel);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open) closePanel();
+  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open && !$("compare").open && !$("report").open) closePanel();
 });
 init();
 </script>

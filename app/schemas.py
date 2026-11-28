@@ -180,6 +180,85 @@ class ReportResponse(BaseModel):
     notice: str
 
 
+IntentLabel = Literal["살 것 같다", "고민된다", "안 살 것 같다"]
+
+
+class ConceptInput(BaseModel):
+    """비교할 제품 컨셉 하나. 이름 외에 최소 한 항목은 있어야 한다."""
+
+    name: str = Field(max_length=30)
+    weight_kg: Optional[float] = Field(default=None, ge=0.5, le=6)
+    price_usd: Optional[int] = Field(default=None, ge=200, le=8000)
+    gpu: str = Field(default="", max_length=40)
+    screen: str = Field(default="", max_length=40)
+    battery: str = Field(default="", max_length=40)
+    notes: str = Field(default="", max_length=200)
+
+    @field_validator("name", "gpu", "screen", "battery", "notes")
+    @classmethod
+    def strip_text(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("name")
+    @classmethod
+    def name_not_blank(cls, value: str) -> str:
+        if not value:
+            raise ValueError("컨셉 이름을 입력해 주세요.")
+        return value
+
+    def has_spec(self) -> bool:
+        return any([self.weight_kg, self.price_usd, self.gpu, self.screen, self.battery, self.notes])
+
+    def describe(self) -> str:
+        parts = []
+        if self.weight_kg:
+            parts.append(f"무게 {self.weight_kg:g}kg")
+        if self.price_usd:
+            parts.append(f"가격 {self.price_usd:,}달러")
+        for k, v in (("그래픽", self.gpu), ("화면", self.screen), ("배터리", self.battery)):
+            if v:
+                parts.append(f"{k} {v}")
+        if self.notes:
+            parts.append(f"특징: {self.notes}")
+        return " / ".join(parts)
+
+
+class CompareRequest(BaseModel):
+    concepts: list[ConceptInput] = Field(min_length=2, max_length=3)
+
+    @field_validator("concepts")
+    @classmethod
+    def check_concepts(cls, value: list) -> list:
+        names = [c.name for c in value]
+        if len(set(names)) != len(names):
+            raise ValueError("컨셉 이름이 서로 달라야 합니다.")
+        for c in value:
+            if not c.has_spec():
+                raise ValueError(f"'{c.name}'에 무게·가격·사양·특징 중 하나 이상을 입력해 주세요.")
+        return value
+
+
+class ConceptEval(BaseModel):
+    name: str
+    summary: str  # 입력한 사양 요약
+    first_reaction: Sentence
+    likes: list[Sentence]
+    concerns: list[Sentence]
+    intent: IntentLabel
+    conditions: list[Sentence]
+
+
+class CompareResponse(BaseModel):
+    evals: list[ConceptEval]
+    choice: Optional[int] = None  # 고른 컨셉 번호(0부터). 고르지 않으면 None
+    choice_reason: list[Sentence]
+    unknowns: list[str]
+    sources: list[Source]
+    downgraded: int = 0
+    is_sample: bool = False
+    notice: str
+
+
 class ProfileResponse(BaseModel):
     """페르소나 프로필 상세 화면용. profile은 knowledge/profile.json 그대로, sources는 프로필이 참조하는 근거 자료."""
 

@@ -18,8 +18,8 @@ from openai import OpenAI
 
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
-from .llm_schema import LLMOutput, LLMReport, LLMSentence
-from .prompts import REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
+from .llm_schema import LLMCompare, LLMOutput, LLMReport, LLMSentence
+from .prompts import COMPARE_NOTICE, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -28,6 +28,9 @@ from .schemas import (
     Answer,
     AppConfig,
     CardSummary,
+    CompareRequest,
+    CompareResponse,
+    ConceptEval,
     EvidenceMix,
     ExternalSearch,
     Gaps,
@@ -196,6 +199,63 @@ class OpenAIProvider:
         if out is None:
             raise ProviderError(502, "모델 응답을 해석하지 못했습니다. 다시 시도해 주세요.")
         return out
+
+    # ---- 컨셉 비교 ----
+    def compare(self, req: CompareRequest) -> CompareResponse:
+        if not self.cap.take():
+            raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
+        n = len(req.concepts)
+        inp = "다음 컨셉들을 비교해서 답해 주세요.\n" + "\n".join(
+            f"[컨셉 {i}] {c.name}: {c.describe()}" for i, c in enumerate(req.concepts, 1)
+        )
+        out: LLMCompare = self._parse(self.system_prompt + COMPARE_RULES, inp, LLMCompare, 3000)
+
+        state = {"n": 0, "down": 0}
+        used: list[str] = []
+
+        def conv(s: LLMSentence) -> Sentence:
+            state["n"] += 1
+            valid = [i for i in dict.fromkeys(s.source_ids) if i in self.kb.sources]
+            label = s.label
+            if label == "research" and not valid:
+                label = "ai_estimate"
+                state["down"] += 1
+            if label == "insufficient":
+                valid = []
+            for i in valid:
+                if i not in used:
+                    used.append(i)
+            return Sentence(id=f"x{state['n']}", text=s.text, label=label, source_ids=valid)
+
+        by_no = {}
+        for e in out.evaluations:
+            if 1 <= e.concept_no <= n and e.concept_no not in by_no:
+                by_no[e.concept_no] = e
+        evals = []
+        for i, c in enumerate(req.concepts, 1):
+            e = by_no.get(i)
+            if e is None:  # 모델이 빠뜨린 컨셉은 지어내지 않고 '근거 부족'으로 둔다
+                missing = Sentence(id=f"m{i}", text="이 컨셉에 대한 반응을 받지 못했습니다. 다시 비교해 주세요.", label="insufficient", source_ids=[])
+                evals.append(ConceptEval(name=c.name, summary=c.describe(), first_reaction=missing, likes=[], concerns=[], intent="고민된다", conditions=[]))
+                continue
+            evals.append(ConceptEval(
+                name=c.name, summary=c.describe(),
+                first_reaction=conv(e.first_reaction),
+                likes=[conv(s) for s in e.likes[:2]],
+                concerns=[conv(s) for s in e.concerns[:2]],
+                intent=e.intent,
+                conditions=[conv(s) for s in e.conditions[:2]],
+            ))
+        choice = out.choice_no - 1 if 1 <= out.choice_no <= n else None
+        return CompareResponse(
+            evals=evals,
+            choice=choice,
+            choice_reason=[conv(s) for s in out.choice_reason[:2]],
+            unknowns=[u for u in out.unknowns[:3] if u.strip()],
+            sources=[self.kb.sources[i] for i in used],
+            downgraded=state["down"],
+            notice=COMPARE_NOTICE,
+        )
 
     # ---- 대화 기록 → 인사이트 문서 ----
     def report(self, req: ReportRequest) -> ReportResponse:

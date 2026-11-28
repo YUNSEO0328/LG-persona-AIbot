@@ -15,7 +15,7 @@ load_dotenv()
 from .errors import ProviderError  # noqa: E402
 from .knowledge_base import load_knowledge_base  # noqa: E402
 from .providers import get_provider  # noqa: E402  (load_dotenv 이후에 불러와야 함)
-from .schemas import Answer, AppConfig, ChatRequest, ProfileResponse, ReportRequest, ReportResponse  # noqa: E402
+from .schemas import Answer, AppConfig, ChatRequest, CompareRequest, CompareResponse, ProfileResponse, ReportRequest, ReportResponse  # noqa: E402
 
 BASE_DIR = Path(__file__).parent
 STATIC_DIR = BASE_DIR / "static"
@@ -83,6 +83,12 @@ def get_profile():
 @app.post("/api/chat", response_model=Answer)
 def chat(req: ChatRequest):
     return provider.answer(req.message, req.scenario_id, req.history)
+
+
+@app.post("/api/compare", response_model=CompareResponse)
+def compare(req: CompareRequest):
+    """제품 컨셉 2~3개에 대한 페르소나의 비교 반응."""
+    return provider.compare(req)
 
 
 @app.post("/api/report", response_model=ReportResponse)

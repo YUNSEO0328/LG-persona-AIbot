@@ -25,6 +25,22 @@ class LLMGuide(BaseModel):
     existing_materials: list[str]
 
 
+class LLMConceptEval(BaseModel):
+    concept_no: int  # 1부터
+    first_reaction: LLMSentence
+    likes: list[LLMSentence]
+    concerns: list[LLMSentence]
+    intent: Literal["살 것 같다", "고민된다", "안 살 것 같다"]
+    conditions: list[LLMSentence]
+
+
+class LLMCompare(BaseModel):
+    evaluations: list[LLMConceptEval]
+    choice_no: int  # 고른 컨셉 번호(1부터). 어느 것도 고르지 않으면 0
+    choice_reason: list[LLMSentence]
+    unknowns: list[str]
+
+
 class LLMReportInsight(BaseModel):
     title: str
     body: str

@@ -14,6 +14,9 @@ from .schemas import (
     AppConfig,
     CardSummary,
     EvidenceMix,
+    CompareRequest,
+    CompareResponse,
+    ConceptEval,
     Gaps,
     ReportInsight,
     ReportRequest,
@@ -111,6 +114,16 @@ class SampleProvider:
         if any(k in message for k in UNKNOWN_KEYWORDS):
             return self._unknown(message)
         return self._answered(message)
+
+    def compare(self, req: CompareRequest) -> CompareResponse:
+        """샘플 모드: 비교 화면 확인용 자리표시자. 실제 페르소나 반응이 아니다."""
+        def S(i, t, lab="ai_estimate"):
+            return Sentence(id=f"s{i}", text="[샘플] " + t, label=lab, source_ids=[])
+        evals = [ConceptEval(name=c.name, summary=c.describe(), first_reaction=S(k, "첫 반응 문장이 이 자리에 표시됩니다."),
+                             likes=[S(k + 10, "끌리는 점이 표시됩니다.")], concerns=[S(k + 20, "걸리는 점이 표시됩니다.")],
+                             intent="고민된다", conditions=[S(k + 30, "구매 조건이 표시됩니다.")]) for k, c in enumerate(req.concepts)]
+        return CompareResponse(evals=evals, choice=0, choice_reason=[S(99, "고른 이유가 표시됩니다.")],
+                               unknowns=["[샘플] 판단할 근거가 없는 점이 표시됩니다."], sources=[], is_sample=True, notice=SAMPLE_NOTICE)
 
     def report(self, req: ReportRequest) -> ReportResponse:
         """샘플 모드: 문서 화면 확인용 자리표시자. 실제 분석이 아니다."""
