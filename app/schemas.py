@@ -17,9 +17,17 @@ CustomerGroup = Literal["lg_buyer", "other_brand_buyer", "general"]
 Grade = Literal["A", "B", "C"]
 
 
+class HistoryTurn(BaseModel):
+    """이전 대화 한 턴(질문과 페르소나 답변 텍스트). 이어지는 질문의 맥락으로만 씁니다."""
+
+    question: str = Field(max_length=2000)
+    answer: str = Field(max_length=4000)
+
+
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
     scenario_id: Optional[str] = None
+    history: list[HistoryTurn] = Field(default_factory=list, max_length=6)
 
     @field_validator("message")
     @classmethod
@@ -123,6 +131,53 @@ class Answer(BaseModel):
     guide: Optional[ResearchGuide] = None
     external: Optional[ExternalSearch] = None
     disclaimer: str
+
+
+class ReportSentence(BaseModel):
+    text: str = Field(max_length=2000)
+    label: Label
+    source_ids: list[str] = Field(default_factory=list, max_length=20)
+
+
+class ReportTurn(BaseModel):
+    question: str = Field(max_length=2000)
+    sentences: list[ReportSentence] = Field(max_length=12)
+
+
+class ReportRequest(BaseModel):
+    """대화 기록을 목표에 맞춰 인사이트 문서로 정리해 달라는 요청."""
+
+    goal: str = Field(max_length=500)
+    turns: list[ReportTurn] = Field(min_length=1, max_length=30)
+
+    @field_validator("goal")
+    @classmethod
+    def goal_not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("분석 목표를 입력해 주세요.")
+        return value
+
+
+class ReportInsight(BaseModel):
+    title: str
+    body: str
+    label: Label
+    source_ids: list[str] = []
+    turn_refs: list[int] = []  # 근거가 된 대화 번호(1부터)
+
+
+class ReportResponse(BaseModel):
+    goal: str
+    headline: str
+    insights: list[ReportInsight]
+    unconfirmed: list[str]
+    followups: list[str]
+    sources: list[Source]
+    turn_count: int
+    downgraded: int = 0
+    is_sample: bool = False
+    notice: str
 
 
 class ProfileResponse(BaseModel):

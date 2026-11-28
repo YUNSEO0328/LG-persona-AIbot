@@ -15,7 +15,7 @@ load_dotenv()
 from .errors import ProviderError  # noqa: E402
 from .knowledge_base import load_knowledge_base  # noqa: E402
 from .providers import get_provider  # noqa: E402  (load_dotenv 이후에 불러와야 함)
-from .schemas import Answer, AppConfig, ChatRequest, ProfileResponse  # noqa: E402
+from .schemas import Answer, AppConfig, ChatRequest, ProfileResponse, ReportRequest, ReportResponse  # noqa: E402
 
 BASE_DIR = Path(__file__).parent
 STATIC_DIR = BASE_DIR / "static"
@@ -82,4 +82,10 @@ def get_profile():
 
 @app.post("/api/chat", response_model=Answer)
 def chat(req: ChatRequest):
-    return provider.answer(req.message, req.scenario_id)
+    return provider.answer(req.message, req.scenario_id, req.history)
+
+
+@app.post("/api/report", response_model=ReportResponse)
+def report(req: ReportRequest):
+    """이번 대화 기록을 분석 목표에 맞춰 인사이트 문서로 정리한다."""
+    return provider.report(req)
