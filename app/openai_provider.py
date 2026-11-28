@@ -18,8 +18,8 @@ from openai import OpenAI
 
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
-from .llm_schema import LLMOutput, LLMSentence
-from .prompts import SEARCH_RULES, build_system_prompt
+from .llm_schema import LLMOutput, LLMReport, LLMSentence
+from .prompts import REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -31,6 +31,9 @@ from .schemas import (
     EvidenceMix,
     ExternalSearch,
     Gaps,
+    ReportInsight,
+    ReportRequest,
+    ReportResponse,
     ResearchGuide,
     Sentence,
 )
@@ -138,14 +141,14 @@ class OpenAIProvider:
         return items, (items[0].questions if items else [])
 
     # ---- 답변 ----
-    def answer(self, message: str, scenario_id: Optional[str]) -> Answer:
+    def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None) -> Answer:
         if not self.cap.take():
             raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
         if not self.web_search:
-            return self._build_answer(message, self._call_model(message), None)
+            return self._build_answer(message, self._call_model(message, history), None)
         # 페르소나 답변과 웹 검색은 서로 독립이라 동시에 실행합니다.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            f_persona = pool.submit(self._call_model, message)
+            f_persona = pool.submit(self._call_model, message, history)
             f_search = pool.submit(
                 run_search, self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout
             )
@@ -153,14 +156,27 @@ class OpenAIProvider:
             external = f_search.result()  # 검색 실패는 failed 상태로만 표시
         return self._build_answer(message, out, external)
 
-    def _call_model(self, message: str) -> LLMOutput:
+    def _call_model(self, message: str, history: Optional[list] = None) -> LLMOutput:
+        # 이전 대화(최근 몇 턴)를 함께 보내 이어지는 질문의 맥락을 알게 한다. 근거 규칙은 그대로 적용된다.
+        if history:
+            msgs = []
+            for h in history[-6:]:
+                msgs.append({"role": "user", "content": h.question})
+                msgs.append({"role": "assistant", "content": h.answer})
+            msgs.append({"role": "user", "content": message})
+            inp = msgs
+        else:
+            inp = message
+        return self._parse(self.system_prompt, inp, LLMOutput, self.max_output_tokens)
+
+    def _parse(self, instructions: str, inp, fmt, max_tokens: int):
         try:
             resp = self.client.responses.parse(
                 model=self.model,
-                instructions=self.system_prompt,
-                input=message,
-                text_format=LLMOutput,
-                max_output_tokens=self.max_output_tokens,
+                instructions=instructions,
+                input=inp,
+                text_format=fmt,
+                max_output_tokens=max_tokens,
                 store=False,
                 timeout=self.timeout,
             )
@@ -180,6 +196,52 @@ class OpenAIProvider:
         if out is None:
             raise ProviderError(502, "모델 응답을 해석하지 못했습니다. 다시 시도해 주세요.")
         return out
+
+    # ---- 대화 기록 → 인사이트 문서 ----
+    def report(self, req: ReportRequest) -> ReportResponse:
+        if not self.cap.take():
+            raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
+        # 대화에서 실제로 인용된 근거 ID만 보고서에서 쓸 수 있다(대화에 없던 근거를 새로 끌어오지 않음).
+        allowed: list[str] = []
+        lines = []
+        for n, t in enumerate(req.turns, 1):
+            lines.append(f"[대화 {n}] 질문: {t.question}")
+            for s in t.sentences:
+                ids = [i for i in s.source_ids if i in self.kb.sources]
+                for i in ids:
+                    if i not in allowed:
+                        allowed.append(i)
+                tag = {"research": "조사", "ai_estimate": "AI 추정", "insufficient": "근거 부족"}[s.label]
+                lines.append(f"  - ({tag}{' ' + ','.join(ids) if ids else ''}) {s.text}")
+        cards = "\n".join(f"- {i}: {self.kb.sources[i].title} — {self.kb.sources[i].summary}" for i in allowed)
+        inp = f"[분석 목표]\n{req.goal}\n\n[대화 기록]\n" + "\n".join(lines) + f"\n\n[대화에서 인용된 근거 카드]\n{cards or '(없음)'}"
+        out: LLMReport = self._parse(REPORT_RULES, inp, LLMReport, 2500)
+
+        n_turns, downgraded, used = len(req.turns), 0, []
+        insights = []
+        for x in out.insights[:5]:
+            ids = [i for i in dict.fromkeys(x.source_ids) if i in allowed]
+            label = x.label
+            if label == "research" and not ids:
+                label, downgraded = "ai_estimate", downgraded + 1
+            if label == "insufficient":
+                ids = []
+            refs = sorted({r for r in x.turn_refs if 1 <= r <= n_turns})
+            for i in ids:
+                if i not in used:
+                    used.append(i)
+            insights.append(ReportInsight(title=x.title, body=x.body, label=label, source_ids=ids, turn_refs=refs))
+        return ReportResponse(
+            goal=req.goal,
+            headline=out.headline,
+            insights=insights,
+            unconfirmed=out.unconfirmed[:5],
+            followups=out.followups[:5],
+            sources=[self.kb.sources[i] for i in used],
+            turn_count=n_turns,
+            downgraded=downgraded,
+            notice=REPORT_NOTICE,
+        )
 
     # ---- 검증(guard) 후 화면용 Answer로 변환 ----
     def _build_answer(self, message: str, out: LLMOutput, external: Optional[ExternalSearch] = None) -> Answer:

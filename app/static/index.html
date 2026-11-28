@@ -6,10 +6,12 @@
 <title>LG AI Persona Bot</title>
 <style>
 :root{
-  --side:#1c1f33; --side-ink:#eceefa; --side-sub:#9aa0bd; --side-active:#353b73; --side-hover:#2a2e4b; --side-line:#32365a;
-  --bg:#f0f1f8; --surface:#fff; --ink:#171c2c; --sub:#5a6278; --faint:#8b92a8; --line:#e2e5f0; --line-strong:#ced3e3;
-  --primary:#4a3fd9; --primary-hover:#3d33c2; --primary-soft:#ebe9fb; --primary-ink:#3a31b8;
-  --c-research:#4a3fd9; --c-ai:#8b93a6; --c-none:#e3a02b; --c-ext:#2f8fe0;
+  /* LG 톤: 흰 바탕 + 무채색, LG 레드는 주요 버튼·선택 표시에만 */
+  --brand:#A50034; --brand-hover:#87002a; --brand-soft:#fbeef2;
+  --side:#ffffff; --side-ink:#1f1f1f; --side-sub:#6b6b6b; --side-active:#fbeef2; --side-hover:#f4f4f5; --side-line:#e8e8ea;
+  --bg:#f5f5f6; --surface:#fff; --ink:#1a1a1a; --sub:#5c5f66; --faint:#8a8d94; --line:#e6e6e8; --line-strong:#d2d3d7;
+  --primary:#2b3a55; --primary-hover:#1f2a3f; --primary-soft:#eceff5; --primary-ink:#24324c;
+  --c-research:#3b5ba5; --c-ai:#8b93a6; --c-none:#e3a02b; --c-ext:#2f8fe0;
   --g-lg:#c0529a; --g-other:#18808a; --g-general:#7b869b;
   --warn-bg:#fff6e5; --warn-line:#f0d49a; --warn-ink:#6d4300;
   --panel-w:420px; --side-w:248px;
@@ -380,12 +382,197 @@ dialog.wide{width:min(1020px,95vw)}
 .pf-mix{display:flex;flex-wrap:wrap;gap:6px}
 .pf-mix span{font-size:12.5px;border:1px solid var(--line-strong);border-radius:999px;padding:0 10px;line-height:1.8;background:#fff}
 .pf-mix span b{margin-left:4px}
+/* --- 프로필 시각화 --- */
+:root{--pf-c1:#3b5ba5;--pf-c2:#0094a8;--pf-c3:#c8720a;--pf-tint:#c9d3ea}
+.pf-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 12px}
+.pf-stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-sm);position:relative}
+.pf-stat .ic{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.pf-stat .ic .i{width:17px;height:17px}
+.pf-stat b{display:block;font-size:26px;line-height:1.15;letter-spacing:-.5px;color:var(--ink)}
+.pf-stat span.l{display:block;font-size:12.5px;color:var(--sub);margin-top:3px;padding-right:34px}
+.pf-stat .pf-src{margin:6px 0 0}
+.pf-icn{flex:none;width:34px;height:34px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center}
+.pf-icn .i{width:18px;height:18px}
+.pf-icn.warm{background:#fff1e3;color:#b35f00}
+.pf-icn.gray{background:#eef0f5;color:#7b8294}
+.pf-ladder{list-style:none;margin:0;padding:0}
+.pf-ladder li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px dashed var(--line)}
+.pf-ladder li:first-child{border-top:0}
+.pf-ladder .rk{flex:none;width:40px;text-align:center;font-weight:800;color:var(--primary)}
+.pf-ladder li:nth-child(1) .rk{font-size:26px}
+.pf-ladder li:nth-child(2) .rk{font-size:21px}
+.pf-ladder li:nth-child(3) .rk{font-size:18px}
+.pf-ladder li.low{opacity:.72}
+.pf-ladder li.low .rk{font-size:12px;color:#7b8294}
+.pf-ladder .f{font-size:14.5px;font-weight:700;line-height:1.35}
+.pf-ladder .n{font-size:12.5px;color:var(--sub);line-height:1.4}
+.pf-range{position:relative;height:44px;margin:26px 6px 4px}
+.pf-range .track{position:absolute;left:0;right:0;top:18px;height:8px;border-radius:99px;background:#eceef5}
+.pf-range .band{position:absolute;top:18px;height:8px;border-radius:99px;background:var(--pf-tint)}
+.pf-range .mark{position:absolute;top:13px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--pf-c1);box-shadow:0 0 0 3px #fff}
+.pf-range .mlab{position:absolute;top:-16px;transform:translateX(-50%);font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.pf-range .tick{position:absolute;top:32px;transform:translateX(-50%);font-size:11px;color:var(--faint)}
+.pf-range .blab{position:absolute;top:-16px;font-size:11.5px;color:var(--sub);white-space:nowrap}
+.pf-place{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+.pf-pl{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:12px 14px;background:#f6f5fe;border:1px solid #dcd8fa}
+.pf-pl.out{background:#fafbfe;border-color:var(--line)}
+.pf-pl b{display:block;font-size:15px}
+.pf-pl p{margin:2px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
+.pf-big .pf-icn{width:44px;height:44px;border-radius:12px}
+.pf-big .pf-icn .i{width:24px;height:24px}
+.pf-devrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pf-dv{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.pf-dv.pfmain{border-color:#cfcaf6;background:#f6f5fe}
+.pf-dv b{display:block;font-size:13.5px}
+.pf-dv .det{font-size:12px;color:var(--primary-ink);font-weight:700}
+.pf-dv p{margin:2px 0 0;font-size:12.5px;color:var(--sub);line-height:1.45}
+.pf-tl{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-top:4px}
+.pf-tl::before{content:"";position:absolute;left:8%;right:8%;top:22px;height:2px;background:var(--pf-tint)}
+.pf-tn{position:relative;text-align:center;padding:0 2px}
+.pf-tn .dot{position:relative;z-index:1;width:38px;height:38px;margin:0 auto 6px;border-radius:50%;background:var(--pf-c1);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;box-shadow:0 0 0 4px #fff}
+.pf-tn b{display:block;font-size:13.5px;margin-bottom:2px}
+.pf-tn p{margin:0;font-size:12px;color:var(--sub);line-height:1.45}
+.pf-tn .pf-src{justify-content:center;margin:4px 0 0}
+.pf-il{list-style:none;margin:0;padding:0}
+.pf-il li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+.pf-il li:first-child{border-top:0}
+.pf-charts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff}
+.pf-chart h4{margin:0;font-size:14px}
+.pf-chart .sub{font-size:12px;color:var(--faint);margin:2px 0 10px}
+.pf-bar{display:grid;grid-template-columns:118px 1fr 40px;align-items:center;gap:8px;padding:3px 0;position:relative}
+.pf-bar .bl{font-size:12.5px;color:var(--ink);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-bar .bt{height:14px;position:relative}
+.pf-bar .bf{position:absolute;left:0;top:0;bottom:0;background:var(--pf-tint);border-radius:0 4px 4px 0;min-width:3px}
+.pf-bar.hl .bf{background:var(--pf-c1)}
+.pf-bar.hl .bl{font-weight:800}
+.pf-bar .bv{font-size:12.5px;font-weight:700;color:var(--sub)}
+.pf-bar.hl .bv{color:var(--ink)}
+.pf-bar:hover .bf{filter:brightness(.92)}
+.pf-take{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--primary-ink);display:flex;gap:6px;align-items:flex-start}
+.pf-chart .foot2{font-size:11.5px;color:var(--faint);margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.pf-donut{display:flex;gap:16px;align-items:center}
+.pf-donut svg{flex:none;width:120px;height:120px}
+.pf-leg{list-style:none;margin:0;padding:0;font-size:13px}
+.pf-leg li{display:flex;align-items:center;gap:8px;padding:3px 0}
+.pf-leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.pf-leg b{margin-left:auto;padding-left:10px}
+.pf-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch;margin-top:4px}
+.pf-vs .pfs{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbfe;text-align:center}
+.pf-vs .pfs b{display:block;font-size:12px;color:var(--faint);margin-bottom:4px}
+.pf-vs .pfs > span{font-size:13.5px;font-weight:700}
+.pf-vs .vs{align-self:center;font-size:12px;font-weight:800;color:var(--faint)}
+.pf-bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pf-bub{position:relative;background:#fff;border:1px solid #dcd8fa;border-radius:14px 14px 14px 4px;padding:11px 13px;font-size:13.5px;line-height:1.5}
+.pf-bub .pf-src{display:flex;margin:6px 0 0}
+@media (max-width:860px){
+  .pf-stats{grid-template-columns:1fr 1fr}
+  .pf-charts,.pf-place,.pf-bubbles,.pf-devrow{grid-template-columns:1fr}
+  .pf-tl{grid-template-columns:1fr 1fr 1fr;row-gap:14px}
+  .pf-tl::before{display:none}
+}
 @media (max-width:860px){
   .pf-grid,.pf-quotes,.pf-div{grid-template-columns:1fr}
   .pf-dev{grid-template-columns:1fr}
   .pf-journey{grid-template-columns:1fr 1fr}
   .pf-head{flex-direction:column;align-items:flex-start}
 }
+
+/* ===== LG 톤 덮어쓰기 ===== */
+.side{border-right:1px solid var(--side-line);padding:20px 14px 16px}
+.logo-slot.has-logo{background:none;border-radius:0;padding:4px 6px;margin:0 0 14px}
+.logo-slot img{max-height:30px}
+.logo-fallback i{background:var(--brand);color:#fff}
+.side-title{padding:0 6px 14px}
+.side-title h1{font-size:18px;color:var(--side-ink)}
+.side-title p{font-size:12.5px;margin-top:3px}
+.pcard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--side-line);background:#fafafa;border-radius:14px;padding:10px 12px;margin:0 0 16px;transition:border-color .15s,background .15s}
+.pcard:hover{border-color:var(--brand);background:#fff}
+.avatar.sm{width:40px;height:40px}
+.pc-txt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.pc-txt b{font-size:15px;color:var(--side-ink)}
+.pc-txt small{font-size:11.5px;color:var(--side-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-go{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--brand)}
+.nav-item{position:relative;font-size:14px;padding:9px 12px;border-radius:10px}
+.nav-item .i{color:#7a7d84}
+.nav-item.active{background:var(--side-active);color:var(--brand);font-weight:700}
+.nav-item.active .i{color:var(--brand)}
+.nav-item.active::before{content:"";position:absolute;left:-14px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--brand)}
+.nv-txt{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.nv-badge{order:-1;font-size:10.5px;font-weight:700;color:var(--brand);letter-spacing:.2px}
+.nav-label{font-size:11.5px;font-weight:700;letter-spacing:.4px;color:var(--side-sub);margin:18px 12px 6px}
+.about{background:#f6f6f7;border:1px solid var(--side-line)}
+.about .h{color:var(--side-ink)}
+.about .h .i{color:var(--brand)}
+.about button{color:var(--side-ink);font-weight:600}
+.topbar{background:#fff;border-bottom:1px solid var(--line)}
+.chatcol{background:var(--bg)}
+.chip.mode{background:#f3f3f4;color:#3a3a3a}
+.chip.mode.live{background:#f3f3f4;color:#1f1f1f}
+.chip.mode.live::before{background:var(--brand)}
+.chip.blue{background:#f1f1f3;color:#333}
+.badge{background:#fff;color:#333;border-color:var(--line-strong)}
+.badge .i{color:var(--brand)}
+.notice{background:#fff;color:#333;border:1px solid var(--line)}
+.notice .ic{background:var(--brand)}
+.notice .x2{color:#666}.notice .x2:hover{background:#f1f1f3}
+.demo{background:#fffaf0}
+.pfbtn{color:var(--brand);border-color:#e9c3cf}
+.pfbtn:hover{border-color:var(--brand);background:var(--brand-soft)}
+.send{background:var(--brand)}
+.send:hover{background:var(--brand-hover)}
+.sc.on{background:var(--brand);border-color:var(--brand)}
+.inputbox:focus-within{border-color:#9a9da4}
+.q{background:#fff;border-color:var(--line)}
+.q:hover{border-color:var(--brand);color:var(--brand)}
+.dot.busy{background:var(--brand)}
+.bubble-user{background:#ececee}
+.uav,.userbtn .u{background:#4a4d55}
+.sent:hover{background:#f1f3f8}
+.sbox.hl{background:#f1f3f8;box-shadow:0 0 0 2px #d6dcea}
+.item.hl{box-shadow:0 0 0 3px #d6dcea}
+.dchip.link{border-color:#cfd6e6}
+.pf-badge{background:var(--brand-soft);color:var(--brand);border-color:#efc8d4}
+.pf-cloud span.top{background:var(--primary)}
+.pf-tn .dot{background:var(--primary)}
+@media (max-width:900px){.pright{flex-wrap:wrap;gap:8px;justify-content:flex-start}.pfbtn,.badge,.status{white-space:nowrap}}
+@media (max-width:520px){.pright .badge{display:none}}
+
+/* ===== 인사이트 문서 ===== */
+.rptbtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 11px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font-size:13.5px;font-weight:600;color:#1f1f1f;transition:all .15s}
+.rptbtn .i{width:16px;height:16px;color:var(--brand)}
+.rptbtn b{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--brand);color:#fff;font-size:11.5px;display:grid;place-items:center}
+.rptbtn:hover{border-color:var(--brand)}
+.d-body.rpt{background:#f7f7f8;padding:16px 22px 26px}
+.rpt-empty{text-align:center;padding:42px 10px;color:var(--sub)}
+.rpt-empty .i{width:34px;height:34px;color:#b0b3ba}
+.rpt-empty b{display:block;font-size:16px;color:var(--ink);margin:8px 0 4px}
+.rpt-empty p{margin:0;font-size:13.5px}
+.rpt-setup{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rpt-col{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.rpt-h{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.rpt-turns{margin:0;padding-left:20px;max-height:230px;overflow-y:auto}
+.rpt-turns li{padding:6px 0;border-top:1px dashed var(--line);font-size:13px}
+.rpt-turns li:first-child{border-top:0}
+.rpt-turns .rq{font-weight:700;line-height:1.45}
+.rpt-turns .ra{color:var(--sub);line-height:1.45;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rpt-turns .tag{margin-left:0}
+.rpt-goal{width:100%;resize:vertical;font:inherit;font-size:14px;border:1px solid var(--line-strong);border-radius:10px;padding:10px 12px;outline:0}
+.rpt-goal:focus{border-color:#9a9da4}
+.rpt-presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 12px}
+.rpt-presets span{font-size:12px;color:var(--faint);margin-right:2px}
+.rpt-preset{font-size:12.5px;border:1px solid var(--line);background:#fafafa;border-radius:99px;padding:3px 11px;color:#333}
+.rpt-preset:hover{border-color:var(--brand);color:var(--brand)}
+.rpt-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:42px;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;font-size:14.5px}
+.rpt-go:hover{background:var(--brand-hover)}
+.rpt-go:disabled{opacity:.6;cursor:wait}
+.rpt-hint{margin:8px 0 0;font-size:12px;color:var(--faint);line-height:1.5}
+.rpt-out{margin-top:16px}
+.rpt-loading{text-align:center;padding:26px;color:var(--sub);font-size:13.5px;background:#fff;border:1px dashed var(--line-strong);border-radius:12px}
+.rpt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.rpt-ok{font-size:13.5px;font-weight:700;margin-right:auto}
+.rpt-paper{background:#fff;border:1px solid var(--line);border-radius:12px;padding:28px 34px;box-shadow:var(--shadow-sm)}
+@media (max-width:860px){.rpt-setup{grid-template-columns:1fr}.rpt-paper{padding:18px 16px}.rptbtn span{display:none}}
 </style>
 </head>
 <body>
@@ -427,6 +614,20 @@ dialog.wide{width:min(1020px,95vw)}
   <symbol id="i-persons" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16.5 5.5a3 3 0 0 1 0 5M18.5 14.3c1.8.8 3 2.6 3 5.7"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3zM19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8L19 17z"/></symbol>
+  <symbol id="i-chipset" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+  <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3M6 10v4M9.5 10v4"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-7 0-13 5-13 12v4M7 16c4 0 9-2 11-7M5 20 9 16"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path d="M2 19h20l-1.5-4h-17z"/></symbol>
+  <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a4.5 4.5 0 0 1 4.4 5.4l-.7 3.6a2.5 2.5 0 0 1-4.2 1.2L14.4 16H9.6l-2.1 2.2a2.5 2.5 0 0 1-4.2-1.2l-.7-3.6A4.5 4.5 0 0 1 7 8z"/><path d="M7.5 11v3M6 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="17.5" y="13.5" width="4" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3.5 21 11M5.5 9v11h13V9"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M3.5 7.5h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2h11"/><path d="M20.5 12h-4a2 2 0 0 0 0 4h4"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></symbol>
 </svg>
 
@@ -434,21 +635,19 @@ dialog.wide{width:min(1020px,95vw)}
   <aside class="side" id="side" aria-label="사이드바">
     <div class="logo-slot" id="logoSlot"></div>
     <div class="side-title">
-      <h1>LG AI Persona Bot</h1>
-      <p>근거와 함께 고객 인사이트를 탐색하세요</p>
+      <h1>AI Persona Bot</h1>
+      <p>근거로 답하는 북미 고객 페르소나</p>
     </div>
+    <button class="pcard" type="button" id="profileNav" aria-label="페르소나 프로필 보기">
+      <span class="avatar sm" id="sideAvatar" aria-hidden="true"></span>
+      <span class="pc-txt"><b id="sideName">Mark</b><small>인터뷰 2명 기반</small></span>
+      <span class="pc-go">프로필 <svg class="i" style="width:13px;height:13px"><use href="#i-arrow"/></svg></span>
+    </button>
     <nav aria-label="메뉴">
       <button class="nav-item active" type="button" aria-current="page"><svg class="i"><use href="#i-chat"/></svg>대화</button>
-      <button class="nav-item" type="button" id="profileNav"><svg class="i"><use href="#i-user"/></svg>페르소나 프로필</button>
       <div class="nav-label">활용 시나리오</div>
       <div id="useCases"></div>
     </nav>
-    <div class="side-sep"></div>
-    <div class="recent">
-      <h3><svg class="i" style="width:16px;height:16px"><use href="#i-clock"/></svg>최근 대화</h3>
-      <div class="soon-box">대화 기록 저장 기능은 준비 중입니다.</div>
-      <button class="view-all" type="button" data-soon>전체 보기 →</button>
-    </div>
     <div class="side-grow"></div>
     <div class="about">
       <div class="h"><svg class="i"><use href="#i-info"/></svg>이 Bot 소개</div>
@@ -463,6 +662,7 @@ dialog.wide{width:min(1020px,95vw)}
       <h2>새 대화</h2>
       <span class="chip mode" id="modeChip">불러오는 중</span>
       <div class="top-right">
+        <button class="rptbtn" type="button" id="reportBtn"><svg class="i"><use href="#i-doc"/></svg><span>인사이트 문서</span><b id="turnCount">0</b></button>
         <button class="search soon" type="button" data-soon aria-label="검색 (준비 중)"><svg class="i"><use href="#i-search"/></svg><span>검색 (준비 중)</span><kbd>⌘ K</kbd></button>
         <button class="userbtn soon" type="button" data-soon aria-label="사용자 메뉴 (준비 중)"><span class="u"><svg class="i"><use href="#i-user"/></svg></span><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></button>
       </div>
@@ -552,6 +752,13 @@ dialog.wide{width:min(1020px,95vw)}
   </div>
   <div class="d-body" id="cdbody"></div>
 </dialog>
+<dialog id="report" class="wide" aria-labelledby="rptitle">
+  <div class="d-head">
+    <div><span class="chip blue">대화 정리 · AI가 작성</span><h2 id="rptitle">인사이트 문서</h2></div>
+    <button class="x" id="closeReport" type="button" aria-label="문서 창 닫기"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body rpt" id="rptbody"></div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -562,7 +769,8 @@ const GROUP = { lg_buyer: "LG 구매자", other_brand_buyer: "타사 구매자",
 const GROUP_CLS = { lg_buyer: "lg", other_brand_buyer: "ot", general: "ge" };
 const GRADE = { A: "원문 확인", B: "원문 미재확인", C: "참고(원문 미확인)" };
 const UC_ICON = ["i-target", "i-bulb", "i-tag", "i-people"];
-const state = { config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null };
+const SC_ICON = { first: "i-briefcase", target: "i-target", concept: "i-bulb", price: "i-wallet", understand: "i-people" };
+const state = { turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null };
 
 /* ---------- 도우미 ---------- */
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -657,10 +865,16 @@ async function init() {
   $("noticeText").textContent = c.banner_strong + c.banner_rest;
   const d = $("demo"); d.textContent = ""; d.append(el("b", "", c.demo_note_title + " — "), document.createTextNode(c.demo_note_body));
   const uc = $("useCases"), sc = $("scenarios");
+  $("sideName").textContent = c.persona_name; fillAvatar($("sideAvatar"));
   c.scenarios.forEach((s, i) => {
-    const b = el("button", "nav-item"); b.type = "button"; b.dataset.sc = s.id; b.append(icon(UC_ICON[i % UC_ICON.length]), document.createTextNode(s.label));
+    const b = el("button", "nav-item"); b.type = "button"; b.dataset.sc = s.id; b.title = s.label;
+    const parts = String(s.label).split(" · ");
+    const short = parts.length > 1 ? parts.slice(1).join(" · ").replace(/^미국 시장에서\s*/, "") : s.label;
+    const txt = el("span", "nv-txt", short);
+    if (parts.length > 1) txt.append(el("span", "nv-badge", parts[0]));
+    b.append(icon(SC_ICON[s.id] || UC_ICON[i % UC_ICON.length]), txt);
     b.addEventListener("click", () => setScenario(state.scenario === s.id ? null : s.id)); uc.append(b);
-    const ch = el("button", "sc", s.label); ch.type = "button"; ch.dataset.sc = s.id;
+    const ch = el("button", "sc", short); ch.type = "button"; ch.dataset.sc = s.id;
     ch.addEventListener("click", () => setScenario(state.scenario === s.id ? null : s.id)); sc.append(ch);
   });
   renderQuestions(c.default_questions);
@@ -697,13 +911,13 @@ async function send(text) {
   const bub = el("div", "bub"); bub.append(el("i"), el("i"), el("i"), el("span", "", state.config && state.config.external_search ? " 답변 작성 중 · 외부 자료 탐색 중 (최대 1~2분)" : " 답변 작성 중")); typing.append(tl, bub); log.append(typing);
   setStatus("답변 작성 중", true); scrollDown();
   try {
-    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario }) });
+    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })) }) });
     if (!r.ok) {
       let detail = ""; try { const j = await r.json(); if (typeof j.detail === "string") detail = j.detail; } catch (_) {}
       throw new Error(r.status === 422 ? "질문을 확인해 주세요. (빈 질문이거나 너무 깁니다)" : (detail || "서버 오류 (" + r.status + ")"));
     }
     const ans = await r.json();
-    typing.remove(); state.answers.set(ans.id, ans); log.append(renderAnswer(ans)); setStatus("근거 확인 중", false);
+    typing.remove(); state.answers.set(ans.id, ans); state.turns.push({ q: text, a: ans }); $("turnCount").textContent = state.turns.length; log.append(renderAnswer(ans)); setStatus("근거 확인 중", false);
   } catch (e) {
     typing.remove();
     const box = el("div", "errbox", "답변을 가져오지 못했습니다. " + (e.message || ""));
@@ -1044,117 +1258,176 @@ async function openProfile(trigger) {
   renderProfile(state.profile);
   $("profile")._trigger = trigger; $("profile").showModal(); $("pfbody").scrollTop = 0;
 }
+const PF_ICON = { chip: "i-chipset", monitor: "i-monitor", battery: "i-battery", clock: "i-clock", feather: "i-feather", briefcase: "i-briefcase", laptop: "i-laptop", gamepad: "i-gamepad", headset: "i-headset", shield: "i-shield", link: "i-link" };
+function pfIcon(name, tone) { const d = el("div", "pf-icn" + (tone ? " " + tone : "")); d.append(icon(PF_ICON[name] || name || "i-info")); return d; }
+function pfBars(ch, P) {
+  const box = el("div", "pf-chart");
+  box.append(el("h4", "", ch.title), el("div", "sub", ch.subtitle));
+  const max = Math.max(...ch.items.map((x) => x[1]));
+  const list = el("div"); list.setAttribute("role", "list");
+  ch.items.forEach(([lab, v]) => {
+    const r = el("div", "pf-bar" + (lab === ch.highlight ? " hl" : "")); r.setAttribute("role", "listitem");
+    r.title = lab + " " + v + "%"; r.setAttribute("aria-label", lab + " " + v + "%");
+    const t = el("div", "bt"), f = el("div", "bf"); f.style.width = (v / max * 100) + "%"; t.append(f);
+    r.append(el("div", "bl", lab), t, el("div", "bv", v + "%")); list.append(r);
+  });
+  box.append(list);
+  const tk = el("div", "pf-take"); const ai = icon("i-arrow"); ai.style.cssText = "width:15px;height:15px;margin-top:2px"; tk.append(ai, document.createTextNode(ch.takeaway)); box.append(tk);
+  const ft = el("div", "foot2", ch.note); ft.append(srcChips(ch.sources, P)); box.append(ft);
+  return box;
+}
+function pfDonut(mix) {
+  const segs = [["인터뷰", mix["인터뷰"] || 0, "var(--pf-c1)"],
+    ["공개 조사·자료", (mix["공개 조사"] || 0) + (mix["공개 자료"] || 0) + (mix["학술"] || 0) + (mix["업계 분석"] || 0), "var(--pf-c2)"],
+    ["전문 리뷰", mix["전문 리뷰"] || 0, "var(--pf-c3)"]];
+  const total = segs.reduce((a, s) => a + s[1], 0), R = 46, C = 2 * Math.PI * R, gap = 2.5;
+  const svg = document.createElementNS(SVGNS, "svg"); svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", "근거 카드 구성: " + segs.map((s) => s[0] + " " + s[1] + "장").join(", "));
+  let off = 0;
+  segs.forEach(([lab, n, col]) => {
+    if (!n) return;
+    const len = n / total * C, draw = Math.max(0, len - gap);
+    const c = document.createElementNS(SVGNS, "circle");
+    c.setAttribute("cx", 60); c.setAttribute("cy", 60); c.setAttribute("r", R); c.setAttribute("fill", "none");
+    c.setAttribute("stroke", col); c.setAttribute("stroke-width", 16);
+    c.setAttribute("stroke-dasharray", draw + " " + (C - draw));
+    c.setAttribute("stroke-dashoffset", -off); c.setAttribute("transform", "rotate(-90 60 60)");
+    const tt = document.createElementNS(SVGNS, "title"); tt.textContent = lab + " " + n + "장"; c.append(tt);
+    svg.append(c); off += len;
+  });
+  const t1 = document.createElementNS(SVGNS, "text"); t1.setAttribute("x", 60); t1.setAttribute("y", 62); t1.setAttribute("text-anchor", "middle");
+  t1.setAttribute("font-size", "24"); t1.setAttribute("font-weight", "800"); t1.setAttribute("fill", "#171c2c"); t1.textContent = total;
+  const t2 = document.createElementNS(SVGNS, "text"); t2.setAttribute("x", 60); t2.setAttribute("y", 79); t2.setAttribute("text-anchor", "middle");
+  t2.setAttribute("font-size", "11"); t2.setAttribute("fill", "#5a6278"); t2.textContent = "근거 카드";
+  svg.append(t1, t2);
+  const wrap = el("div", "pf-donut"); wrap.append(svg);
+  const lg = el("ul", "pf-leg");
+  segs.forEach(([lab, n, col]) => { const li = el("li"); const i = el("i"); i.style.background = col; li.append(i, document.createTextNode(lab), el("b", "", n + "장")); lg.append(li); });
+  wrap.append(lg); return wrap;
+}
 function renderProfile(P) {
   const pr = P.profile, b = $("pfbody"); b.textContent = "";
-  /* 머리 카드 */
+  /* 머리 */
   const head = el("div", "pf-head"); head.append(personaAvatar("pfav"));
   const who = el("div", "who");
   if (pr.badge) who.append(el("span", "pf-badge", pr.badge));
   const nm = el("h3", "pf-name", pr.name); if (pr.age || pr.name_note) nm.append(el("small", "", [pr.age ? pr.age + "세" : "", pr.name_note || ""].filter(Boolean).join(" · ")));
   who.append(nm);
   if (pr.headline) who.append(el("p", "pf-hl", pr.headline));
-  if (pr.summary) who.append(el("p", "pf-sum", pr.summary));
+  if (pr.quotes && pr.quotes[0]) { const q = el("p", "pf-sum", "“" + pr.quotes[0].text + "”"); q.style.fontStyle = "italic"; who.append(q); }
   const tg = el("div", "pf-tags"); (pr.tags || []).forEach((t) => tg.append(el("span", "pf-tag", t))); who.append(tg);
   head.append(who); b.append(head);
+  /* 핵심 숫자 */
+  if (pr.stats) {
+    const st = el("div", "pf-stats"), ics = ["i-user", "i-wallet", "i-gamepad", "i-pin"];
+    pr.stats.forEach((x, i) => { const c = el("div", "pf-stat"); const ic = el("div", "ic"); ic.append(icon(ics[i % ics.length])); c.append(ic, el("b", "", x.value), el("span", "l", x.label), srcChips(x.sources, P)); st.append(c); });
+    b.append(st);
+  }
   /* 범례 */
   const lg = el("div", "pf-legend");
   lg.append(document.createTextNode("근거 표시:"), basisChip("interview"), basisChip("public"), basisChip("setting"));
   const pill = el("span", "srcpill", "W01-3"); pill.style.cursor = "default";
-  lg.append(document.createTextNode("·"), pill, document.createTextNode("같은 번호를 누르면 근거 카드가 열립니다."));
+  lg.append(document.createTextNode("·"), pill, document.createTextNode("번호를 누르면 근거 카드가 열립니다."));
   b.append(lg);
-
   const g = el("div", "pf-grid"); b.append(g);
-  /* 기본 정보 */
-  let c = pfCard("기본 정보", "i-user");
-  (pr.basics || []).forEach((x) => {
-    const r = el("div", "pf-row"), v = el("div", "v", x.value);
-    v.append(basisChip(x.basis), srcChips(x.sources, P)); if (x.note) v.append(el("div", "pf-note", x.note));
-    r.append(el("div", "k", x.label), v); c.append(r);
-  });
-  g.append(c);
   /* 구매 결정 요인 */
-  c = pfCard("구매 결정 요인 (순위)", "i-chart");
-  const kl = el("ul", "pf-kbf");
+  let c = pfCard("구매 결정 요인", "i-chart");
+  const ld = el("ul", "pf-ladder");
   (pr.kbf || []).forEach((x) => {
     const li = el("li", x.low ? "low" : ""), t = el("div");
-    const f = el("div", "f", x.factor); f.append(basisChip(x.basis)); if (x.divergent) f.append(el("span", "bchip diff", "응답자마다 다름")); f.append(srcChips(x.sources, P));
+    const f = el("div", "f", x.factor); if (x.divergent) f.append(el("span", "bchip diff", "응답자마다 다름")); f.append(srcChips(x.sources, P));
     t.append(f); if (x.note) t.append(el("div", "n", x.note));
-    li.append(el("span", "pf-rank", x.rank), t); kl.append(li);
+    li.append(el("span", "rk", x.rank), pfIcon(x.icon, x.low ? "gray" : ""), t); ld.append(li);
   });
-  c.append(kl); if (pr.kbf_note) c.append(el("div", "pf-note", pr.kbf_note));
-  g.append(c);
-  /* 가진 기기 */
-  c = pfCard("가진 기기와 역할", "i-target", "full");
-  const dv = el("div", "pf-dev");
-  (pr.devices || []).forEach((x) => {
-    const d = el("div", "pf-devc" + (x.main ? " main" : "")); const bb = el("b", "", x.name); bb.append(basisChip(x.basis), srcChips(x.sources, P)); d.append(bb);
-    if (x.detail) d.append(el("div", "det", x.detail)); d.append(el("p", "", x.role)); dv.append(d);
-  });
-  c.append(dv); g.append(c);
-  /* 목표·불편 */
-  const listCard = (title, iconId, arr, cls) => {
-    const cc = pfCard(title, iconId); const ul = el("ul", "pf-list" + (cls ? " " + cls : ""));
-    (arr || []).forEach((x) => { const li = el("li", "", x.text); li.append(basisChip(x.basis), srcChips(x.sources, P)); ul.append(li); });
-    cc.append(ul); return cc;
-  };
-  g.append(listCard("목표 · 동기", "i-bulb", pr.goals), listCard("불편 · 고민", "i-warn", pr.pains, "pain"));
-  /* 사용 장면 */
-  c = pfCard("사용 장면", "i-clock");
-  (pr.usage || []).forEach((x) => { const r = el("div", "pf-row"), v = el("div", "v", x.value); v.append(basisChip(x.basis), srcChips(x.sources, P)); r.append(el("div", "k", x.label), v); c.append(r); });
-  g.append(c);
-  /* 게임 · 정보원 */
-  c = pfCard("자주 하는 게임 · 믿는 정보원", "i-search");
-  if (pr.games) {
-    const s = el("div", "pf-sub", "자주 하는 게임"); s.append(srcChips(pr.games.sources, P)); c.append(s);
-    const cl = el("div", "pf-cloud"); pr.games.items.forEach((t) => cl.append(el("span", "", t))); c.append(cl);
+  c.append(ld); if (pr.kbf_note) c.append(el("div", "pf-note", pr.kbf_note)); g.append(c);
+  /* 예산 · 정보원 */
+  c = pfCard("예산과 구매", "i-wallet");
+  if (pr.budget) {
+    const bd = pr.budget, span = bd.axis_max - bd.axis_min, pos = (v) => ((v - bd.axis_min) / span * 100) + "%";
+    const rg = el("div", "pf-range"); rg.setAttribute("role", "img"); rg.setAttribute("aria-label", bd.note);
+    const tr = el("div", "track"), band = el("div", "band"); band.style.left = pos(bd.min); band.style.width = ((bd.max - bd.min) / span * 100) + "%";
+    const mk = el("div", "mark"); mk.style.left = pos(bd.actual); mk.title = "실제 구매가 " + bd.actual.toLocaleString() + "달러";
+    const ml = el("div", "mlab", "실제 $" + bd.actual.toLocaleString()); ml.style.left = pos(bd.actual);
+    rg.append(tr, band, mk, ml);
+    [bd.axis_min, bd.min, bd.max, bd.axis_max].forEach((v) => { const tk = el("div", "tick", "$" + v.toLocaleString()); tk.style.left = pos(v); if (v === bd.min || v === bd.max) { tk.style.color = "#3b5ba5"; tk.style.fontWeight = "700"; } rg.append(tk); });
+    c.append(rg);
+    const nt = el("div", "pf-note", bd.note); nt.style.marginTop = "14px"; nt.append(srcChips(bd.sources, P)); c.append(nt);
   }
   if (pr.info_sources) {
     const s = el("div", "pf-sub", "구매 전에 본 정보원"); s.append(srcChips(pr.info_sources.sources, P)); c.append(s);
-    const cl = el("div", "pf-cloud"); pr.info_sources.items.forEach((t) => cl.append(el("span", t.top ? "top" : "", t.name + (t.note ? " · " + t.note : "")))); c.append(cl);
+    const cl = el("div", "pf-cloud");
+    pr.info_sources.items.forEach((t) => { const sp = el("span", t.top ? "top" : ""); if (t.top) { const st = icon("i-star"); st.style.cssText = "width:13px;height:13px;margin-right:4px;vertical-align:-2px"; sp.append(st); } sp.append(document.createTextNode(t.name + (t.note ? " · " + t.note : ""))); cl.append(sp); });
+    c.append(cl);
   }
   g.append(c);
-  /* 고객 여정 */
-  c = pfCard("고객 여정 (CEJ)", "i-arrow", "full");
-  const jr = el("div", "pf-journey");
-  (pr.journey || []).forEach((x) => { const st = el("div", "pf-step"); st.append(el("b", "", x.stage), document.createTextNode(x.text), srcChips(x.sources, P)); jr.append(st); });
-  c.append(jr); g.append(c);
-  /* 대표 발언 */
-  c = pfCard("대표 발언", "i-chat", "full");
-  const qs = el("div", "pf-quotes");
-  (pr.quotes || []).forEach((x) => { const q = el("blockquote", "pf-q", "“" + x.text + "”"); q.append(srcChips(x.sources, P)); qs.append(q); });
-  c.append(qs, el("div", "pf-note", "인터뷰 원문(영어)을 한국어 구어체로 옮긴 것입니다. 원문은 번호를 눌러 확인하세요."));
-  g.append(c);
-  /* 응답자마다 다른 점 */
-  if ((pr.divergences || []).length) {
-    c = pfCard("응답자마다 다른 점", "i-people");
-    c.append(el("p", "lead", "두 응답자의 의견이 갈린 주제는 한쪽으로 합치지 않고 그대로 보여 줍니다."));
-    pr.divergences.forEach((x) => {
-      c.append(el("div", "pf-sub", x.topic));
-      const dd = el("div", "pf-div");
-      [[x.a, x.a_source], [x.b, x.b_source]].forEach(([t, s]) => { const d = el("div"); d.append(el("span", "who2", s && s.startsWith("W01") ? "Adam" : "Richard"), document.createTextNode(t)); d.append(srcChips([s], P)); dd.append(d); });
-      c.append(dd);
+  /* 사용 장면 · 기기 */
+  c = pfCard("어디서, 무엇으로 쓰나", "i-home", "full");
+  if (pr.place) {
+    const pl = el("div", "pf-place");
+    [["home", "i-home", ""], ["out", "i-pin", " out"]].forEach(([k, ic, cls]) => {
+      const d = el("div", "pf-pl pf-big" + cls); d.append(pfIcon(ic, k === "out" ? "gray" : ""));
+      const t = el("div"); const bb = el("b", "", pr.place[k].label); if (k === "home") bb.append(srcChips(pr.place.sources, P)); t.append(bb, el("p", "", pr.place[k].text)); d.append(t); pl.append(d);
     });
-    g.append(c);
+    c.append(pl);
+  }
+  const dr = el("div", "pf-devrow");
+  (pr.devices || []).forEach((x) => {
+    const d = el("div", "pf-dv" + (x.main ? " pfmain" : "")); d.append(pfIcon(x.icon));
+    const t = el("div"); const bb = el("b", "", x.name); bb.append(srcChips(x.sources, P)); t.append(bb); if (x.detail) t.append(el("div", "det", x.detail)); t.append(el("p", "", x.role)); d.append(t); dr.append(d);
+  });
+  c.append(dr);
+  if (pr.games) { const s = el("div", "pf-sub", "자주 하는 게임"); s.append(srcChips(pr.games.sources, P)); c.append(s); const cl = el("div", "pf-cloud"); pr.games.items.forEach((t) => cl.append(el("span", "", t))); c.append(cl); }
+  g.append(c);
+  /* 고객 여정 */
+  c = pfCard("고객 여정", "i-arrow", "full");
+  const tl = el("div", "pf-tl");
+  (pr.journey || []).forEach((x, i) => { const n = el("div", "pf-tn"); n.append(el("div", "dot", String(i + 1)), el("b", "", x.stage), el("p", "", x.text), srcChips(x.sources, P)); tl.append(n); });
+  c.append(tl); g.append(c);
+  /* 원하는 것 · 불편한 것 */
+  const iconList = (title, ic, arr, tone) => {
+    const cc = pfCard(title, ic); const ul = el("ul", "pf-il");
+    (arr || []).forEach((x) => { const li = el("li"); const t = el("div", "", x.text); t.append(srcChips(x.sources, P)); li.append(pfIcon(x.icon, tone), t); ul.append(li); });
+    cc.append(ul); return cc;
+  };
+  g.append(iconList("원하는 것", "i-bulb", pr.goals, ""), iconList("불편한 것", "i-warn", pr.pains, "warm"));
+  /* 대표 발언 */
+  if ((pr.quotes || []).length) {
+    c = pfCard("대표 발언", "i-chat", "full");
+    const bw = el("div", "pf-bubbles");
+    pr.quotes.forEach((x) => { const q = el("div", "pf-bub", "“" + x.text + "”"); q.append(srcChips(x.sources, P)); bw.append(q); });
+    c.append(bw, el("div", "pf-note", "인터뷰 원문(영어)을 한국어 구어체로 옮긴 것입니다.")); g.append(c);
   }
   /* Mark와 다른 고객 */
   if (pr.others) {
-    c = pfCard(pr.others.title || "다른 고객", "i-persons", (pr.divergences || []).length ? "" : "full"); c.classList.add("pf-others");
+    c = pfCard(pr.others.title || "다른 고객", "i-persons", "full");
     if (pr.others.lead) c.append(el("p", "lead", pr.others.lead));
-    pr.others.items.forEach((x) => { const it = el("div", "it"); const bb = el("b", "", x.label); bb.append(basisChip("public"), srcChips(x.sources, P)); it.append(bb, el("span", "t", x.text)); c.append(it); });
-    if (pr.others.caution) c.append(callout("warn", "i-warn", pr.others.caution));
+    if (pr.market_charts) { const chs = el("div", "pf-charts"); pr.market_charts.forEach((ch) => chs.append(pfBars(ch, P))); c.append(chs); }
+    if (pr.others.caution) { const co = callout("warn", "i-warn", pr.others.caution); co.style.margin = "12px 0 0"; c.append(co); }
     g.append(c);
   }
-  /* 모르는 것 */
-  c = pfCard("이 페르소나가 모르는 것", "i-help");
-  c.append(el("p", "lead", "아래 질문에는 Bot이 [근거 부족]으로 답하고 조사 방법을 안내합니다."));
-  const uk = el("ul", "pf-unk"); (pr.unknowns || []).forEach((t) => uk.append(el("li", "", t))); c.append(uk);
-  g.append(c);
+  /* 응답자 차이 */
+  if ((pr.divergences || []).length) {
+    c = pfCard("응답자마다 다른 점", "i-people");
+    pr.divergences.forEach((x) => {
+      c.append(el("div", "pf-sub", x.topic));
+      const vs = el("div", "pf-vs");
+      const side = (who2, t, s) => { const d = el("div", "pfs"); d.append(el("b", "", who2), el("span", "", t)); const sc = srcChips([s], P); sc.style.cssText = "display:flex;justify-content:center;margin:6px 0 0"; d.append(sc); return d; };
+      vs.append(side("Adam · 신뢰도 높음", x.a, x.a_source), el("div", "vs", "VS"), side("Richard · 신뢰도 낮음", x.b, x.b_source));
+      c.append(vs);
+    });
+    c.append(el("div", "pf-note", "의견이 갈린 주제는 한쪽으로 합치지 않고 그대로 보여 줍니다."));
+    g.append(c);
+  }
   /* 근거 구성 */
   c = pfCard("근거 구성", "i-doc");
-  const mx = el("div", "pf-mix"); let total = 0;
-  Object.entries(P.evidence_mix || {}).forEach(([k, v]) => { total += v; const s = el("span", "", k); s.append(el("b", "", String(v))); mx.append(s); });
-  c.append(el("p", "lead", "깊이는 인터뷰로, 넓이는 공개 자료로 채웠습니다. 근거 카드 " + total + "개"), mx);
-  c.append(el("div", "pf-note", "LG 참고 카드는 페르소나의 경험·선호 근거로 쓰지 않습니다."));
+  c.append(pfDonut(P.evidence_mix || {}));
+  c.append(el("div", "pf-note", "깊이는 인터뷰, 넓이는 공개 자료로 채웠습니다. LG 참고 카드 " + ((P.evidence_mix || {})["LG 참고"] || 0) + "장은 페르소나 근거로 쓰지 않아 제외했습니다."));
+  g.append(c);
+  /* 모르는 것 */
+  c = pfCard("이 페르소나가 모르는 것", "i-help", "full");
+  c.append(el("p", "lead", "아래 질문에는 Bot이 [근거 부족]으로 답하고 조사 방법을 안내합니다."));
+  const uk = el("ul", "pf-unk"); uk.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:16px";
+  (pr.unknowns || []).forEach((t) => uk.append(el("li", "", t))); c.append(uk);
   g.append(c);
 }
 function openCard(src, trigger) {
@@ -1182,6 +1455,157 @@ $("profile").addEventListener("close", () => { const t = $("profile")._trigger; 
 $("closeCard").addEventListener("click", () => $("cardDlg").close());
 $("cardDlg").addEventListener("click", (e) => { if (e.target === $("cardDlg")) $("cardDlg").close(); });
 $("cardDlg").addEventListener("close", () => { const t = $("cardDlg")._trigger; if (t && document.contains(t)) t.focus(); });
+
+/* ---------- 대화 정리 · 인사이트 문서 ---------- */
+function answerText(a) { return stripMd([a.conclusion, ...a.reasons, ...a.purchase_conditions].map((s) => s.text).join(" ")); }
+const GOAL_PRESETS = ["북미 직장인 게이머가 노트북에서 가장 중요하게 보는 것", "미국 시장에서 휴대성(무게)의 가치", "업무·게임 겸용 신제품의 구매 조건"];
+/* 문서 스타일: 화면·Word·PDF가 같은 규칙을 씁니다 (단일 열, 블록 레이아웃이라 Word에서도 깨지지 않음) */
+const DOC_CSS = `
+.rd{font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1a1a1a;max-width:760px;margin:0 auto;line-height:1.6;font-size:14px}
+.rd-top{border-top:4px solid #A50034;padding-top:12px;margin-bottom:6px;font-size:12px;color:#6b6b6b}
+.rd-top b{color:#A50034}
+.rd-goal{font-size:13px;color:#5c5f66;margin:14px 0 4px}
+.rd-goal b{color:#1a1a1a}
+.rd-head{font-size:21px;font-weight:800;line-height:1.4;margin:0 0 18px;letter-spacing:-.3px}
+.rd h2{font-size:13px;font-weight:800;color:#A50034;letter-spacing:.3px;margin:22px 0 8px;padding-bottom:6px;border-bottom:1px solid #e6e6e8}
+.rd-card{border:1px solid #e6e6e8;border-left:4px solid #2b3a55;border-radius:6px;padding:10px 14px;margin:0 0 10px;background:#fff}
+.rd-card.ai_estimate{border-left-color:#8b93a6}
+.rd-card.insufficient{border-left-color:#e3a02b}
+.rd-ct{font-size:15px;font-weight:800;margin:0 0 3px}
+.rd-no{color:#A50034;margin-right:2px}
+.rd-lab{display:inline-block;font-size:11px;font-weight:700;padding:0 3px;border-radius:4px;margin-left:0;vertical-align:2px;background:#eceff5;color:#24324c}
+.rd-lab.ai_estimate{background:#eceef3;color:#4a5263}
+.rd-lab.insufficient{background:#fdf0d8;color:#8a4b00}
+.rd-card p{margin:0;font-size:14px}
+.rd-meta{margin-top:5px;font-size:12px;color:#8a8d94}
+.rd ul,.rd ol{margin:0;padding-left:20px}
+.rd li{margin:3px 0}
+.rd-src{font-size:12.5px;color:#5c5f66}
+.rd-src li{margin:2px 0}
+.rd-warn{font-size:12.5px;color:#7a4a00;background:#fffaf0;border:1px solid #f0d49a;border-radius:6px;padding:6px 10px;margin:10px 0 0}
+.rd-foot{margin-top:24px;padding-top:10px;border-top:1px solid #e6e6e8;font-size:11.5px;color:#8a8d94}
+`;
+(function injectDocCss() { const st = document.createElement("style"); st.textContent = DOC_CSS; document.head.append(st); })();
+const LAB_KO = { research: "조사", ai_estimate: "AI 추정", insufficient: "근거 부족" };
+
+function openReport(trigger) {
+  renderReportSetup();
+  if (state.report) renderDoc(state.report);
+  $("report")._trigger = trigger; $("report").showModal();
+}
+function renderReportSetup() {
+  const b = $("rptbody"); b.textContent = "";
+  if (!state.turns.length) {
+    const e = el("div", "rpt-empty"); e.append(icon("i-chat"), el("b", "", "아직 대화가 없습니다"), el("p", "", "Mark와 대화를 나눈 뒤, 그 대화를 목표에 맞춰 문서로 정리할 수 있습니다."));
+    b.append(e); return;
+  }
+  const setup = el("div", "rpt-setup");
+  /* 이번 대화 */
+  const hist = el("div", "rpt-col");
+  hist.append(el("div", "rpt-h", "이번 대화 " + state.turns.length + "개"));
+  const ul = el("ol", "rpt-turns");
+  state.turns.forEach((t) => {
+    const li = el("li"); li.append(el("div", "rq", t.q));
+    const a = el("div", "ra"); a.append(labelTag(t.a.conclusion.label), document.createTextNode(" " + stripMd(t.a.conclusion.text))); li.append(a); ul.append(li);
+  });
+  hist.append(ul);
+  /* 목표 */
+  const form = el("div", "rpt-col");
+  form.append(el("div", "rpt-h", "분석 목표"));
+  const ta = document.createElement("textarea"); ta.id = "rptGoal"; ta.rows = 3; ta.maxLength = 500; ta.className = "rpt-goal";
+  ta.placeholder = "예) 현재 북미 게이밍 노트북 시장에서 가장 큰 니즈가 무엇인지 알고 싶다"; ta.value = state.reportGoal || "";
+  ta.addEventListener("input", () => { state.reportGoal = ta.value; });
+  form.append(ta);
+  const pr = el("div", "rpt-presets"); pr.append(el("span", "", "예시"));
+  GOAL_PRESETS.forEach((g) => { const c = el("button", "rpt-preset", g); c.type = "button"; c.addEventListener("click", () => { ta.value = g; state.reportGoal = g; ta.focus(); }); pr.append(c); });
+  form.append(pr);
+  const go = el("button", "rpt-go"); go.type = "button"; go.id = "rptGo"; go.append(icon("i-spark"), document.createTextNode("문서 만들기"));
+  go.addEventListener("click", makeReport);
+  form.append(go, el("p", "rpt-hint", "대화에서 나온 내용과 근거만으로 정리합니다. 대화에 없던 사실은 쓰지 않습니다."));
+  setup.append(hist, form); b.append(setup);
+  const out = el("div", "rpt-out"); out.id = "rptOut"; b.append(out);
+}
+async function makeReport() {
+  const goal = ($("rptGoal").value || "").trim();
+  if (!goal) { toast("분석 목표를 입력해 주세요"); $("rptGoal").focus(); return; }
+  const go = $("rptGo"); go.disabled = true; go.lastChild.textContent = "작성 중…";
+  const out = $("rptOut"); out.textContent = ""; out.append(el("div", "rpt-loading", "대화 " + state.turns.length + "개를 목표에 맞춰 정리하고 있습니다. (10~30초)"));
+  const turns = state.turns.slice(-30).map((t) => ({ question: t.q, sentences: [t.a.conclusion, ...t.a.reasons, ...t.a.purchase_conditions].map((s) => ({ text: stripMd(s.text), label: s.label, source_ids: s.source_ids })) }));
+  try {
+    const r = await fetch("/api/report", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ goal, turns }) });
+    if (!r.ok) { let d = ""; try { const j = await r.json(); if (typeof j.detail === "string") d = j.detail; } catch (_) {} throw new Error(d || "서버 오류 (" + r.status + ")"); }
+    state.report = await r.json(); state.report._date = new Date();
+    renderDoc(state.report);
+  } catch (e) {
+    out.textContent = ""; out.append(callout("fail", "i-warn", "문서를 만들지 못했습니다. " + (e.message || "")));
+  } finally { go.disabled = false; go.lastChild.textContent = "문서 다시 만들기"; }
+}
+function buildDoc(R) {
+  const d = el("div", "rd");
+  const dt = R._date || new Date();
+  const top = el("div", "rd-top"); top.append(el("b", "", "인사이트 문서"), document.createTextNode("  |  " + dt.toLocaleDateString("ko-KR") + " · 페르소나 Mark와의 대화 " + R.turn_count + "개 기반" + (R.is_sample ? " · 샘플" : "")));
+  d.append(top);
+  const g = el("div", "rd-goal"); g.append(el("b", "", "목표"), document.createTextNode("  " + R.goal)); d.append(g);
+  d.append(el("div", "rd-head", R.headline));
+  d.append(el("h2", "", "핵심 인사이트"));
+  R.insights.forEach((x, i) => {
+    const c = el("div", "rd-card " + x.label);
+    const t = el("div", "rd-ct"); t.append(el("span", "rd-no", String(i + 1) + " "), document.createTextNode(x.title + "  "), el("span", "rd-lab " + x.label, " " + LAB_KO[x.label] + " ")); c.append(t);
+    c.append(el("p", "", x.body));
+    const meta = [];
+    if (x.source_ids.length) meta.push("근거 " + x.source_ids.join(", "));
+    if (x.turn_refs.length) meta.push("대화 " + x.turn_refs.join(", "));
+    if (meta.length) c.append(el("div", "rd-meta", meta.join("  ·  ")));
+    d.append(c);
+  });
+  if (R.downgraded) d.append(el("div", "rd-warn", "근거가 확인되지 않은 인사이트 " + R.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다."));
+  if (R.unconfirmed.length) { d.append(el("h2", "", "아직 확인되지 않은 점")); const u = el("ul"); R.unconfirmed.forEach((t) => u.append(el("li", "", t))); d.append(u); }
+  if (R.followups.length) { d.append(el("h2", "", "이어서 조사할 질문")); const o = el("ol"); R.followups.forEach((t) => o.append(el("li", "", t))); d.append(o); }
+  if (R.sources.length) {
+    d.append(el("h2", "", "참고한 근거"));
+    const u = el("ul", "rd-src"); R.sources.forEach((s) => u.append(el("li", "", s.id + "  " + s.title + "  (등급 " + s.grade + ")"))); d.append(u);
+  }
+  d.append(el("div", "rd-foot", R.notice + " 이 문서는 AI가 대화를 정리한 것이며, 라벨이 [조사]인 내용만 근거 카드로 확인된 것입니다."));
+  return d;
+}
+function renderDoc(R) {
+  const out = $("rptOut"); if (!out) return; out.textContent = "";
+  const bar = el("div", "rpt-bar");
+  bar.append(el("span", "rpt-ok", "문서가 준비됐습니다"));
+  const mk = (ic, label, fn) => { const b = el("button", "abtn"); b.type = "button"; b.append(icon(ic), document.createTextNode(label)); b.addEventListener("click", fn); bar.append(b); };
+  mk("i-copy", "복사", () => copyDoc(R)); mk("i-doc", "Word로 저장", () => saveWord(R)); mk("i-ext", "PDF로 저장", () => printDoc(R));
+  const paper = el("div", "rpt-paper"); paper.append(buildDoc(R));
+  out.append(bar, paper);
+  setTimeout(() => out.scrollIntoView({ block: "start", behavior: "smooth" }), 50);
+}
+function docHtml(R) {
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>인사이트 문서</title><style>body{margin:32px}' + DOC_CSS + "</style></head><body>" + buildDoc(R).outerHTML + "</body></html>";
+}
+function docFileName(ext) { const d = new Date(); const p = (n) => String(n).padStart(2, "0"); return "인사이트문서_" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes()) + "." + ext; }
+function saveWord(R) {
+  const blob = new Blob(["﻿", docHtml(R)], { type: "application/msword" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = docFileName("doc"); document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Word 파일을 저장했습니다");
+}
+function printDoc(R) {
+  const f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0"; document.body.append(f);
+  const w = f.contentWindow; w.document.open(); w.document.write(docHtml(R).replace("body{margin:32px}", "@page{margin:18mm}body{margin:0}")); w.document.close();
+  setTimeout(() => { w.focus(); w.print(); setTimeout(() => f.remove(), 2000); }, 300);
+}
+async function copyDoc(R) {
+  const L = ["인사이트 문서 (" + (R._date || new Date()).toLocaleDateString("ko-KR") + " · 대화 " + R.turn_count + "개 기반)", "목표: " + R.goal, "", R.headline, "", "[핵심 인사이트]"];
+  R.insights.forEach((x, i) => { L.push((i + 1) + ". " + x.title + " [" + LAB_KO[x.label] + "]", "   " + x.body + (x.source_ids.length ? " (근거 " + x.source_ids.join(", ") + ")" : "")); });
+  if (R.unconfirmed.length) { L.push("", "[아직 확인되지 않은 점]"); R.unconfirmed.forEach((t) => L.push("- " + t)); }
+  if (R.followups.length) { L.push("", "[이어서 조사할 질문]"); R.followups.forEach((t, i) => L.push((i + 1) + ". " + t)); }
+  L.push("", "※ " + R.notice);
+  const text = L.join("\n");
+  try { await navigator.clipboard.writeText(text); toast("문서를 복사했습니다"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("문서를 복사했습니다"); } catch (_) { toast("복사하지 못했습니다"); } ta.remove(); }
+}
+$("reportBtn").addEventListener("click", (e) => openReport(e.currentTarget));
+$("closeReport").addEventListener("click", () => $("report").close());
+$("report").addEventListener("click", (e) => { if (e.target === $("report")) $("report").close(); });
+$("report").addEventListener("close", () => { const t = $("report")._trigger; if (t && document.contains(t)) t.focus(); });
 
 /* ---------- 입력 ---------- */
 function autosize() { const t = $("input"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; }

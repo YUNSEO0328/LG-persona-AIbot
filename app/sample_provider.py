@@ -15,6 +15,9 @@ from .schemas import (
     CardSummary,
     EvidenceMix,
     Gaps,
+    ReportInsight,
+    ReportRequest,
+    ReportResponse,
     ResearchGuide,
     Scenario,
     Sentence,
@@ -104,10 +107,28 @@ class SampleProvider:
             scenarios=SCENARIOS,
         )
 
-    def answer(self, message: str, scenario_id: Optional[str]) -> Answer:
+    def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None) -> Answer:
         if any(k in message for k in UNKNOWN_KEYWORDS):
             return self._unknown(message)
         return self._answered(message)
+
+    def report(self, req: ReportRequest) -> ReportResponse:
+        """샘플 모드: 문서 화면 확인용 자리표시자. 실제 분석이 아니다."""
+        n = len(req.turns)
+        return ReportResponse(
+            goal=req.goal,
+            headline="[샘플] 목표에 대한 한 줄 결론이 이 자리에 표시됩니다.",
+            insights=[
+                ReportInsight(title="[샘플] 인사이트 제목", body="[샘플] 조사 근거로 뒷받침된 인사이트는 이렇게 표시됩니다.", label="research", source_ids=[], turn_refs=[1]),
+                ReportInsight(title="[샘플] 추정 인사이트", body="[샘플] 여러 답을 해석한 내용은 AI 추정으로 표시됩니다.", label="ai_estimate", source_ids=[], turn_refs=list(range(1, min(n, 2) + 1))),
+            ],
+            unconfirmed=["[샘플] 대화로 확인되지 않은 점이 이 자리에 표시됩니다."],
+            followups=["[샘플] 이어서 조사할 질문이 이 자리에 표시됩니다."],
+            sources=[],
+            turn_count=n,
+            is_sample=True,
+            notice=SAMPLE_NOTICE,
+        )
 
     # ---- 근거가 있는 것처럼 보이는 샘플 ----
     def _answered(self, message: str) -> Answer:

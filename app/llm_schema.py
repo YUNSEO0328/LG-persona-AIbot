@@ -25,6 +25,21 @@ class LLMGuide(BaseModel):
     existing_materials: list[str]
 
 
+class LLMReportInsight(BaseModel):
+    title: str
+    body: str
+    label: Label
+    source_ids: list[str]
+    turn_refs: list[int]
+
+
+class LLMReport(BaseModel):
+    headline: str
+    insights: list[LLMReportInsight]
+    unconfirmed: list[str]
+    followups: list[str]
+
+
 class LLMOutput(BaseModel):
     kind: Literal["answered", "unknown"]
     conclusion: LLMSentence
