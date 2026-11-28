@@ -110,7 +110,7 @@ class SampleProvider:
             scenarios=SCENARIOS,
         )
 
-    def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None) -> Answer:
+    def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None, attachment=None) -> Answer:
         if any(k in message for k in UNKNOWN_KEYWORDS):
             return self._unknown(message)
         return self._answered(message)

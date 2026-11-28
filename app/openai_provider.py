@@ -19,7 +19,7 @@ from openai import OpenAI
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
 from .llm_schema import LLMCompare, LLMOutput, LLMReport, LLMSentence
-from .prompts import COMPARE_NOTICE, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
+from .prompts import ATTACH_RULES, COMPARE_NOTICE, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -144,14 +144,14 @@ class OpenAIProvider:
         return items, (items[0].questions if items else [])
 
     # ---- 답변 ----
-    def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None) -> Answer:
+    def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None, attachment=None) -> Answer:
         if not self.cap.take():
             raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
         if not self.web_search:
-            return self._build_answer(message, self._call_model(message, history), None)
+            return self._build_answer(message, self._call_model(message, history, attachment), None)
         # 페르소나 답변과 웹 검색은 서로 독립이라 동시에 실행합니다.
         with ThreadPoolExecutor(max_workers=2) as pool:
-            f_persona = pool.submit(self._call_model, message, history)
+            f_persona = pool.submit(self._call_model, message, history, attachment)
             f_search = pool.submit(
                 run_search, self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout
             )
@@ -159,18 +159,35 @@ class OpenAIProvider:
             external = f_search.result()  # 검색 실패는 failed 상태로만 표시
         return self._build_answer(message, out, external)
 
-    def _call_model(self, message: str, history: Optional[list] = None) -> LLMOutput:
+    def _call_model(self, message: str, history: Optional[list] = None, attachment=None) -> LLMOutput:
         # 이전 대화(최근 몇 턴)를 함께 보내 이어지는 질문의 맥락을 알게 한다. 근거 규칙은 그대로 적용된다.
-        if history:
-            msgs = []
-            for h in history[-6:]:
-                msgs.append({"role": "user", "content": h.question})
-                msgs.append({"role": "assistant", "content": h.answer})
-            msgs.append({"role": "user", "content": message})
-            inp = msgs
+        msgs = []
+        for h in (history or [])[-6:]:
+            msgs.append({"role": "user", "content": h.question})
+            msgs.append({"role": "assistant", "content": h.answer})
+        instructions = self.system_prompt
+        if attachment is not None:
+            # 첨부 자료: PDF는 파일로, 이미지는 이미지로, 텍스트는 본문으로 넘긴다. 근거 카드로 취급하지 않는다.
+            instructions += ATTACH_RULES
+            parts = [{"type": "input_text", "text": message}]
+            data_url = f"data:{attachment.mime};base64,{attachment.data_b64}"
+            if attachment.kind == "pdf":
+                parts.append({"type": "input_file", "filename": attachment.name, "file_data": data_url})
+            elif attachment.kind == "image":
+                parts.append({"type": "input_image", "image_url": data_url})
+            else:
+                text = attachment.raw().decode("utf-8")[:20000]
+                parts.append({"type": "input_text", "text": f"[첨부 텍스트: {attachment.name}]" + chr(10) + text})
+            msgs.append({"role": "user", "content": parts})
         else:
-            inp = message
-        return self._parse(self.system_prompt, inp, LLMOutput, self.max_output_tokens)
+            msgs.append({"role": "user", "content": message})
+        inp = msgs if len(msgs) > 1 or attachment is not None else message
+        try:
+            return self._parse(instructions, inp, LLMOutput, self.max_output_tokens)
+        except ProviderError as e:
+            if attachment is not None and e.status_code == 502 and "인증" not in e.message:
+                raise ProviderError(502, "첨부 파일을 처리하지 못했습니다. 파일을 빼고 다시 묻거나, 다른 형식(PDF·PNG·JPG)으로 올려 주세요.")
+            raise
 
     def _parse(self, instructions: str, inp, fmt, max_tokens: int):
         try:

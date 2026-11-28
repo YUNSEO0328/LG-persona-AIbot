@@ -5,7 +5,7 @@
 """
 from typing import Literal, Optional
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 # 문장 라벨: research = 조사, ai_estimate = AI 추정, insufficient = 근거 부족
 Label = Literal["research", "ai_estimate", "insufficient"]
@@ -24,10 +24,76 @@ class HistoryTurn(BaseModel):
     answer: str = Field(max_length=4000)
 
 
+ATTACH_TYPES = {
+    "application/pdf": "pdf",
+    "image/png": "image",
+    "image/jpeg": "image",
+    "image/webp": "image",
+    "text/plain": "text",
+}
+ATTACH_MAX_BYTES = 5 * 1024 * 1024
+
+
+class Attachment(BaseModel):
+    """질문과 함께 보여 주는 참고 자료 1개 (타사 스펙 시트·제품 이미지 등). 근거 카드가 아니다."""
+
+    name: str = Field(max_length=120)
+    mime: str
+    data_b64: str = Field(max_length=7_200_000)  # base64 (원본 5MB 이하)
+
+    @field_validator("mime")
+    @classmethod
+    def mime_allowed(cls, value: str) -> str:
+        value = value.strip().lower()
+        if value == "image/jpg":
+            value = "image/jpeg"
+        if value not in ATTACH_TYPES:
+            raise ValueError("PDF, PNG, JPG, WEBP, TXT 파일만 올릴 수 있습니다.")
+        return value
+
+    def raw(self) -> bytes:
+        import base64, binascii
+
+        try:
+            data = base64.b64decode(self.data_b64, validate=True)
+        except (binascii.Error, ValueError):
+            raise ValueError("파일을 읽지 못했습니다. 다시 올려 주세요.")
+        if not data:
+            raise ValueError("빈 파일입니다.")
+        if len(data) > ATTACH_MAX_BYTES:
+            raise ValueError("파일은 5MB 이하만 올릴 수 있습니다.")
+        kind = ATTACH_TYPES[self.mime]
+        sig_ok = {
+            "application/pdf": data[:5] == b"%PDF-",
+            "image/png": data[:8] == b"\x89PNG\r\n\x1a\n",
+            "image/jpeg": data[:3] == b"\xff\xd8\xff",
+            "image/webp": data[:4] == b"RIFF" and data[8:12] == b"WEBP",
+        }.get(self.mime, True)
+        if not sig_ok:
+            raise ValueError("파일 형식이 확장자와 맞지 않습니다.")
+        if kind == "text":
+            try:
+                data.decode("utf-8")
+            except UnicodeDecodeError:
+                raise ValueError("텍스트 파일은 UTF-8 형식만 읽을 수 있습니다.")
+        return data
+
+    @property
+    def kind(self) -> str:
+        return ATTACH_TYPES[self.mime]
+
+
 class ChatRequest(BaseModel):
     message: str = Field(max_length=2000)
     scenario_id: Optional[str] = None
     history: list[HistoryTurn] = Field(default_factory=list, max_length=6)
+    attachment: Optional[Attachment] = None
+
+    @model_validator(mode="after")
+    def check_attachment(self):
+        if self.attachment is not None:
+            self.attachment.raw()  # 크기·서명·인코딩 검증 (실패 시 422)
+        return self
 
     @field_validator("message")
     @classmethod

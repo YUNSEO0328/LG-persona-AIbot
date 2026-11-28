@@ -82,7 +82,7 @@ def get_profile():
 
 @app.post("/api/chat", response_model=Answer)
 def chat(req: ChatRequest):
-    return provider.answer(req.message, req.scenario_id, req.history)
+    return provider.answer(req.message, req.scenario_id, req.history, req.attachment)
 
 
 @app.post("/api/compare", response_model=CompareResponse)
