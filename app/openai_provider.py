@@ -18,8 +18,8 @@ from openai import OpenAI
 
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
-from .llm_schema import LLMCompare, LLMOutput, LLMReport, LLMSentence
-from .prompts import ATTACH_RULES, COMPARE_NOTICE, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
+from .llm_schema import LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMSentence
+from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -34,6 +34,8 @@ from .schemas import (
     EvidenceMix,
     ExternalSearch,
     Gaps,
+    IdentifyRequest,
+    IdentifyResponse,
     ReportInsight,
     ReportRequest,
     ReportResponse,
@@ -175,6 +177,17 @@ class OpenAIProvider:
                 parts.append({"type": "input_file", "filename": attachment.name, "file_data": data_url})
             elif attachment.kind == "image":
                 parts.append({"type": "input_image", "image_url": data_url})
+                info = []
+                if attachment.product_name and attachment.product_status == "confirmed":
+                    info.append(f"질문자가 확인한 제품: {attachment.product_name}")
+                elif attachment.product_name and attachment.product_status == "ai_guess":
+                    conf = f", 확신 {attachment.product_confidence}" if attachment.product_confidence else ""
+                    info.append(f"AI가 사진으로 추정한 제품(질문자 미확인{conf}): {attachment.product_name}")
+                if attachment.visible:
+                    info.append("사진에서 보이는 특징: " + ", ".join(attachment.visible))
+                if info:
+                    instructions += ATTACH_PRODUCT_RULES
+                    parts.append({"type": "input_text", "text": "[사진 속 제품 정보] " + " / ".join(info)})
             else:
                 text = attachment.raw().decode("utf-8")[:20000]
                 parts.append({"type": "input_text", "text": f"[첨부 텍스트: {attachment.name}]" + chr(10) + text})
@@ -216,6 +229,32 @@ class OpenAIProvider:
         if out is None:
             raise ProviderError(502, "모델 응답을 해석하지 못했습니다. 다시 시도해 주세요.")
         return out
+
+    # ---- 사진 속 제품 식별 (Bot 판독 단계, 페르소나 답변 아님) ----
+    def identify(self, req: IdentifyRequest) -> IdentifyResponse:
+        if not self.cap.take():
+            raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
+        a = req.attachment
+        inp = [{"role": "user", "content": [
+            {"type": "input_text", "text": "이 이미지 속 제품을 판독해 주세요."},
+            {"type": "input_image", "image_url": f"data:{a.mime};base64,{a.data_b64}"},
+        ]}]
+        try:
+            out: LLMIdentify = self._parse(IDENTIFY_RULES, inp, LLMIdentify, 600)
+        except ProviderError as e:
+            if e.status_code == 502 and "인증" not in e.message:
+                raise ProviderError(502, "이미지를 판독하지 못했습니다. 제품명을 직접 입력해 주세요.")
+            raise
+        clip = lambda xs, n, m: [str(x).strip()[:m] for x in xs if str(x).strip()][:n]
+        guess = out.guess.strip()[:80] if out.is_product else ""
+        return IdentifyResponse(
+            is_product=out.is_product and bool(guess),
+            guess=guess,
+            confidence=out.confidence if out.is_product else "낮음",
+            visible=clip(out.visible, 6, 40),
+            alternatives=clip(out.alternatives, 2, 60) if out.is_product else [],
+            note=out.note.strip()[:120],
+        )
 
     # ---- 컨셉 비교 ----
     def compare(self, req: CompareRequest) -> CompareResponse:

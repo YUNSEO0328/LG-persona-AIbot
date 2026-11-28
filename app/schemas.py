@@ -40,6 +40,21 @@ class Attachment(BaseModel):
     name: str = Field(max_length=120)
     mime: str
     data_b64: str = Field(max_length=7_200_000)  # base64 (원본 5MB 이하)
+    # 사진 속 제품 정보 (이미지일 때만). confirmed = 질문자가 확인·입력, ai_guess = AI 추정(미확인), none = 모름
+    product_name: str = Field(default="", max_length=80)
+    product_status: Literal["confirmed", "ai_guess", "none"] = "none"
+    product_confidence: str = Field(default="", max_length=10)
+    visible: list[str] = Field(default_factory=list, max_length=8)
+
+    @field_validator("product_name")
+    @classmethod
+    def strip_product(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("visible")
+    @classmethod
+    def clip_visible(cls, value: list) -> list:
+        return [str(v).strip()[:60] for v in value if str(v).strip()][:8]
 
     @field_validator("mime")
     @classmethod
@@ -81,6 +96,29 @@ class Attachment(BaseModel):
     @property
     def kind(self) -> str:
         return ATTACH_TYPES[self.mime]
+
+
+class IdentifyRequest(BaseModel):
+    """사진 속 제품 식별 요청. 페르소나 답변이 아니라 Bot의 판독 단계다."""
+
+    attachment: Attachment
+
+    @model_validator(mode="after")
+    def check_image(self):
+        self.attachment.raw()
+        if self.attachment.kind != "image":
+            raise ValueError("제품 식별은 이미지(PNG·JPG·WEBP)만 할 수 있습니다.")
+        return self
+
+
+class IdentifyResponse(BaseModel):
+    is_product: bool
+    guess: str  # 가장 가능성 높은 제품명(확실하지 않으면 시리즈 수준)
+    confidence: Literal["높음", "중간", "낮음"]
+    visible: list[str]  # 사진에서 직접 보이는 특징만
+    alternatives: list[str]
+    note: str
+    is_sample: bool = False
 
 
 class ChatRequest(BaseModel):

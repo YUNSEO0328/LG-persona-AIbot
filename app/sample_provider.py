@@ -18,6 +18,8 @@ from .schemas import (
     CompareResponse,
     ConceptEval,
     Gaps,
+    IdentifyRequest,
+    IdentifyResponse,
     ReportInsight,
     ReportRequest,
     ReportResponse,
@@ -114,6 +116,11 @@ class SampleProvider:
         if any(k in message for k in UNKNOWN_KEYWORDS):
             return self._unknown(message)
         return self._answered(message)
+
+    def identify(self, req: IdentifyRequest) -> IdentifyResponse:
+        """샘플 모드: 판독 화면 확인용 자리표시자."""
+        return IdentifyResponse(is_product=True, guess="[샘플] 게이밍 노트북", confidence="낮음", visible=["[샘플] 보이는 특징"],
+                                alternatives=[], note="샘플 모드: 실제 판독이 아닙니다.", is_sample=True)
 
     def compare(self, req: CompareRequest) -> CompareResponse:
         """샘플 모드: 비교 화면 확인용 자리표시자. 실제 페르소나 반응이 아니다."""

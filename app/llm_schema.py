@@ -25,6 +25,15 @@ class LLMGuide(BaseModel):
     existing_materials: list[str]
 
 
+class LLMIdentify(BaseModel):
+    is_product: bool
+    guess: str
+    confidence: Literal["높음", "중간", "낮음"]
+    visible: list[str]
+    alternatives: list[str]
+    note: str
+
+
 class LLMConceptEval(BaseModel):
     concept_no: int  # 1부터
     first_reaction: LLMSentence

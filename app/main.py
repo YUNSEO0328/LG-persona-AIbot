@@ -15,7 +15,7 @@ load_dotenv()
 from .errors import ProviderError  # noqa: E402
 from .knowledge_base import load_knowledge_base  # noqa: E402
 from .providers import get_provider  # noqa: E402  (load_dotenv 이후에 불러와야 함)
-from .schemas import Answer, AppConfig, ChatRequest, CompareRequest, CompareResponse, ProfileResponse, ReportRequest, ReportResponse  # noqa: E402
+from .schemas import Answer, AppConfig, ChatRequest, CompareRequest, CompareResponse, IdentifyRequest, IdentifyResponse, ProfileResponse, ReportRequest, ReportResponse  # noqa: E402
 
 BASE_DIR = Path(__file__).parent
 STATIC_DIR = BASE_DIR / "static"
@@ -83,6 +83,12 @@ def get_profile():
 @app.post("/api/chat", response_model=Answer)
 def chat(req: ChatRequest):
     return provider.answer(req.message, req.scenario_id, req.history, req.attachment)
+
+
+@app.post("/api/identify", response_model=IdentifyResponse)
+def identify(req: IdentifyRequest):
+    """첨부 사진 속 제품을 추정한다(Bot 판독 단계). 결과는 질문자가 확인한 뒤 질문에 붙는다."""
+    return provider.identify(req)
 
 
 @app.post("/api/compare", response_model=CompareResponse)
