@@ -1,0 +1,295 @@
+[
+  {
+    "id": "W01-1",
+    "type": "인터뷰",
+    "respondent": "Adam (40세 이상, 회계사, 주 4일 출근)",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "회사 노트북이 있지만 집에서 밀린 업무(계정 대사, 현금 흐름 예측)는 편의상 개인 게이밍 노트북으로 한다. 회사 기기로 하기 싫어서가 아니라 편해서다.",
+    "quote_en": "It is not that I prefer not do on my work device, it is a matter of convenience.",
+    "source": "한국리서치 HAI 인터뷰 Q8, Q8-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-2",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "노트북 자체는 들고 다니기 불편하지 않은데, 헤드셋과 컨트롤러가 노트북 가방에 안 들어가서 이동이 불편하다. 튼튼한 케이스에 넣어 다닌다.",
+    "quote_en": "The laptop itself is not inconvenient to carry but all the gaming connections to the laptop such as controller, headset, etc. make it less convenient to transport.",
+    "source": "인터뷰 Q20, Q20-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-3",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "다음 노트북의 중요 요소 1~3순위: 그래픽 성능 > 배터리 > 디스플레이 품질. 무게는 3위 안에 없음. 가장 먼저 포기할 것은 사무실·회의실용 디자인(회사에 들고 가지 않아서).",
+    "quote_en": "The graphics performance drives the entire gaming experience.",
+    "source": "인터뷰 Q21~Q24",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-4",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "업무와 게임을 한 노트북으로 하는 게 불편했던 적은 없고, 한 대가 더 좋다. 사무실 밖에서 업무 때문에 따로 해야 할 일이 없기 때문.",
+    "quote_en": "One laptop for both would be more appealing because that would mean that I did not need to do extra work for my job while outside the office.",
+    "source": "인터뷰 Q35, Q35-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-5",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "구매 계기: 이전 노트북이 메모리와 GPU 부족으로 느렸고 업그레이드할 가치가 없었다. 아들과 같이 게임도 하고 평소에도 쓸 고사양 노트북을 원했다.",
+    "quote_en": "My prior laptop was slow as it needed more memory and better GPU.",
+    "source": "인터뷰 Q9, Q9-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-6",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "게임은 주 4회 이상, 아들과 최소 주 2회 몇 시간씩. GTA, Madden, League of Legends, Fortnite. 가장 자주 쓰는 게임 기기는 콘솔.",
+    "quote_en": "I normally play for a few hours with my son.",
+    "source": "인터뷰 Q14, Q15, Q15-1, Q19",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-7",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "그래픽 기본 설정은 높음. 게임과 전력 소모에 따라 조정한다. GTA는 높을수록 좋고 Madden은 최고일 필요가 없다.",
+    "quote_en": "The default setting is high but I may adjust depending on the game and how much power consumption it may need.",
+    "source": "인터뷰 Q16, Q16-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-8",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "큰돈이라 조사를 많이 했다. 정보원: YouTube, Reddit, 제조사 사이트, 판매처 후기, Tom's Hardware, PCMag. 가장 믿은 곳은 Reddit. 고객 리뷰, 부품 품질, Dell의 평판과 고객 지원 때문에 Alienware를 골랐다.",
+    "quote_en": "I did a lot of research given the amount of money being spent.",
+    "source": "인터뷰 Q25~Q28",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-9",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "예산 1,600~2,000달러, 실제 세금 포함 1,700달러. 제조사 웹사이트에서 프라임데이·세일 때 구입.",
+    "quote_en": "1700 USD",
+    "source": "인터뷰 Q29~Q32",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-10",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "가장 아쉬운 점은 화면 크기. 외부 모니터 없이 쓸 때(밖에 있거나 집에서 주변기기를 끌고 다니기 싫을 때, 약 20%) 더 큰 화면이 아쉽다.",
+    "quote_en": "I wish I had purchased a larger screen size as the extra real estate does enhance the gaming experience.",
+    "source": "인터뷰 Q34, Q34-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-11",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "다시 산다면 같은 모델 쪽으로 기울지만, 경쟁 모델이 앞섰는지 다시 조사하겠다. 볼 것: 그래픽, RAM, 저장 용량, 배터리, 디스플레이, 부팅 속도, 가격.",
+    "quote_en": "I would lean towards the same model but would want to update my research to see if any competing models jump ahead of alienware.",
+    "source": "인터뷰 Q36~Q37-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W01-12",
+    "type": "인터뷰",
+    "respondent": "Adam",
+    "brand": "Dell Alienware",
+    "reliability": "높음",
+    "text": "주 사용 장소는 집. 밖에 들고 나가면 이동 포함 4시간 이상. 헤드셋, 외부 모니터, 키보드, 컨트롤러, 마우스를 연결해 쓴다.",
+    "quote_en": "Home / 4 hours or more",
+    "source": "인터뷰 Q10, Q11, Q17",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W02-1",
+    "type": "인터뷰",
+    "respondent": "Richard (35~39세, 직업 미기재)",
+    "brand": "Minisforum",
+    "reliability": "낮음(사용 기기·근무 응답이 모호)",
+    "text": "들고 다닐 때 불편한 점은 비싼 기기라 망가지거나 도난당할까 봐 늘 신경 쓰이는 것. 패드·지퍼가 있는 튼튼한 게이밍 가방을 쓴다.",
+    "quote_en": "Since it is an expensive device, extra care I have to take care of it.",
+    "source": "인터뷰 Q20, Q20-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W02-2",
+    "type": "인터뷰",
+    "respondent": "Richard",
+    "brand": "Minisforum",
+    "reliability": "낮음",
+    "text": "중요 요소: 그래픽 성능 > 디스플레이 품질 > 발열·쿨링. 게임이 점점 더 높은 성능을 요구하니, 비싼 노트북을 2년마다 새로 사지 않아도 되는 제품을 원한다.",
+    "quote_en": "I need something that I don't have to be constantly buying new a laptop almost every other year.",
+    "source": "인터뷰 Q21, Q22",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W02-3",
+    "type": "인터뷰",
+    "respondent": "Richard",
+    "brand": "Minisforum",
+    "reliability": "낮음",
+    "text": "업무와 게임을 한 대로 하든 기기를 나누든 상관없다. 필요를 충족하고 잘 돌아가면 된다. 중요한 건 가능한 최고 성능.",
+    "quote_en": "I can have one laptop that handles both, or I can have separate devices for separate purposes.",
+    "source": "인터뷰 Q35, Q35-1",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "W02-4",
+    "type": "인터뷰",
+    "respondent": "Richard",
+    "brand": "Minisforum",
+    "reliability": "낮음",
+    "text": "회사 지급 기기 없음. 게임 외 용도: 부업·프리랜서, 공부, 콘텐츠 제작. 가장 자주 쓰는 게임 기기는 Windows 데스크톱. 예산 1,200~1,600달러, 실제 1,350달러(Amazon, 세일 아님).",
+    "quote_en": "Side job / freelance, Self-development / studying, Content creation",
+    "source": "인터뷰 Q7, Q12, Q19, Q29~Q32",
+    "date": "2026-11-23"
+  },
+  {
+    "id": "P-1",
+    "type": "공개 조사",
+    "brand": "-",
+    "reliability": "중간(업체 조사)",
+    "text": "Fiverr 2025 조사(n=3,500): 프리랜서의 32%가 1년에 두 곳 이상에서 일하는 'anywhere worker'.",
+    "source": "https://www.fiverr.com/news/international-freelancer-day-2025",
+    "date": "2025"
+  },
+  {
+    "id": "P-2",
+    "type": "공개 조사",
+    "brand": "-",
+    "reliability": "높음",
+    "text": "SSRS 2025 조사(미국 취업자 n=1,275): 재택근무 경험자의 26%는 전용 작업 공간 없이 식탁·소파 등에서 일한다.",
+    "source": "https://ssrs.com/insights/employed-u-s-adults-experiences-of-and-views-about-working-from-home/",
+    "date": "2025"
+  },
+  {
+    "id": "P-3",
+    "type": "공개 자료",
+    "brand": "Apple/Acer/ASUS/MSI",
+    "reliability": "높음(공식 가격, 조회 시점 기준)",
+    "text": "MacBook Air M5 1,099달러 + Acer Nitro V 16 RTX 5060 1,299.99달러 ≈ 2,399달러. 경량 고성능 한 대는 MSI Stealth A16 RTX 5070 Ti 2,699~2,899.99달러, ASUS Zephyrus G14 2026 RTX 5070 Ti 3,599.99달러. 한 대가 항상 싸지는 않다.",
+    "source": "Apple, Acer, ASUS, MSI 미국 공식 스토어",
+    "date": "2026-11 조회"
+  },
+  {
+    "id": "P-4",
+    "type": "공개 자료",
+    "brand": "Apple",
+    "reliability": "높음",
+    "text": "커널 수준 안티치트 게임(Valorant, Fortnite, Call of Duty 멀티 등)은 맥에서 실행되지 않는다. Steam 사용자 중 macOS는 약 2%, Windows는 약 95%.",
+    "source": "CodeWeavers 블로그, Steam Hardware Survey 2025",
+    "date": "2025~2026"
+  },
+  {
+    "id": "P-5",
+    "type": "학술",
+    "brand": "-",
+    "reliability": "중간(소비자 선호율 아님)",
+    "text": "여러 기기를 오가며 일하면 작업 맥락을 다시 맞추는 번거로움(context re-establishment)이 생긴다.",
+    "source": "Microsoft Research, CHI 2022/2024",
+    "date": "2022~2024"
+  },
+  {
+    "id": "P-6",
+    "type": "공개 조사",
+    "brand": "-",
+    "reliability": "중간~높음(Microsoft 의뢰, Futurum 독립 수행. 2026-11-27 팀이 원문 Figure 5 확인)",
+    "text": "Futurum Research 2026 조사(PC 구매 예정 소비자 n=462, 그중 북미 151명, AI 진행자 음성 인터뷰): 가격이 오르면 사양을 낮추겠다는 사람이 먼저 낮출 사양으로 꼽은 비율(북미)은 저장공간 44%, 화면 크기 34%, GPU 20%, AI 기능 19%, 디자인·브랜드 16%, CPU·RAM 4%. 처리 성능은 가장 마지막까지 지킨다.",
+    "source": "Futurum Research, PC Pricing & Demand Under Pressure: How Consumers Will Actually Respond (2026-05-21), Figure 5 (본문 p.9)",
+    "date": "2026-03 조사"
+  },
+  {
+    "id": "P-7",
+    "type": "공개 조사",
+    "brand": "-",
+    "reliability": "중간(Intel 의뢰. 2026-11-27 팀이 Intel 발표 슬라이드에서 수치 확인. 표본 수·국가 미공개, Intel 내장 그래픽 홍보 맥락)",
+    "text": "Intel 의뢰 2023 노트북 구매자 조사(500달러 초과 Windows 게이밍 노트북): 앞으로 더 원하는 특성은 배터리 29%, 가볍고 얇은 디자인 27%, RAM 26%, 빠른 충전 24%, 저장공간 22%, 발열 감소 21%, 그래픽 향상 19%, 성능 향상 19%, 저소음 15%. 살 때의 순위가 아니라 \"다음에 더 좋아졌으면 하는 점\"이다. Intel은 이를 \"최고 성능을 찾는 게이머 외에 이동성과 배터리를 원하는 게이머도 있다\"는 근거로 제시했다.",
+    "source": "Graphics Programming Conference 2025 발표 \"Battlefield 6: Pushing visual fidelity while optimizing for all hardware\" (Criterion·EA DICE·Intel) 슬라이드 16, 출처 표기 \"2023 Laptop Buyers Survey, commissioned by Intel\"",
+    "date": "2023 조사"
+  },
+  {
+    "id": "P-8",
+    "type": "업계 분석",
+    "brand": "-",
+    "reliability": "중간(설문이 아닌 업계 추정, 전 세계 Steam 기준. 2026-11-27 팀이 원문 확인)",
+    "text": "Jon Peddie Research 2023 분석: Steam 하드웨어 조사 GPU 구성(데스크톱 68%, 노트북 10%, 겸용 20%)을 재배분해 열성 PC 게이머의 87%가 데스크톱, 13%가 노트북으로 플레이한다고 추정. 게이밍 노트북은 대다수가 게임용으로 쓰이지 않을 가능성이 매우 높고, 파워유저가 워크스테이션(업무용)으로 쓸 가능성이 높다고 분석.",
+    "source": "Jon Peddie Research (Ted Pollak), Desktop or notebook? Enthusiast gamers have a clear preference (2023-04-18)",
+    "date": "2023"
+  },
+  {
+    "id": "R-1",
+    "type": "전문 리뷰",
+    "brand": "ASUS",
+    "reliability": "중간",
+    "text": "Zephyrus G14 2026은 휴대하기 좋은 업무·게임 하이브리드로 평가되지만 고가이고, 고부하 팬 소음이 회의실에서 눈에 띌 수 있다. 일반 작업 배터리 약 5시간, 절약 설정 7~8시간. 250W 충전기가 크다.",
+    "source": "GamesRadar, Tom's Guide, Digital Trends 2026",
+    "date": "2026"
+  },
+  {
+    "id": "R-2",
+    "type": "전문 리뷰",
+    "brand": "Razer",
+    "reliability": "중간",
+    "text": "Razer Blade 14 2025는 약 1.63kg으로 휴대성이 강점이나, 웹 서핑 배터리 약 5시간, 게임 약 2시간 14분.",
+    "source": "Tom's Guide 2025",
+    "date": "2025"
+  },
+  {
+    "id": "R-3",
+    "type": "전문 리뷰",
+    "brand": "HP",
+    "reliability": "중간",
+    "text": "HP OMEN Transcend 14는 업무용 노트북 같은 디자인이 장점이지만, 배터리 테스트 비게임 4시간 9분, 게임 58분.",
+    "source": "Tom's Guide 2024",
+    "date": "2024"
+  },
+  {
+    "id": "R-4",
+    "type": "전문 리뷰",
+    "brand": "MSI",
+    "reliability": "중간",
+    "text": "MSI Stealth A16 AI+는 게임·제작·업무 겸용을 내세우지만, 고부하에서 발열·팬 소음, 짧은 배터리, 높은 가격이 단점.",
+    "source": "TechRadar 2025",
+    "date": "2025"
+  },
+  {
+    "id": "L-1",
+    "type": "LG 참고",
+    "brand": "LG",
+    "reliability": "참고용",
+    "text": "LG gram Pro RTX 구매 리뷰는 페르소나 근거로 쓰지 않는다. LG 콘셉트 적합성을 볼 때만 참고한다.",
+    "source": "팀 수집 리뷰 23건",
+    "date": "2026-11"
+  }
+]

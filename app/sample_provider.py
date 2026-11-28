@@ -5,6 +5,7 @@
 페르소나 정의서 v2는 초안이며, 지식베이스 반영 승인 전이므로 실제 내용을 넣지 않았습니다.
 """
 import uuid
+import os
 from typing import Optional
 
 from .schemas import (
@@ -20,7 +21,7 @@ from .schemas import (
     Source,
 )
 
-PERSONA_NAME = "Ethan"
+PERSONA_NAME = os.getenv("PERSONA_NAME", "").strip() or "Mark"  # 확정본 페르소나 이름(가칭)
 SAMPLE_NOTICE = "샘플 모드: 이 내용은 화면 확인용 예시이며 실제 조사 결과나 페르소나 발언이 아닙니다."
 FIXED_NOTICE = (
     "이 분석은 조사 근거를 바탕으로 구성한 가상 반응의 근거 표시입니다. "
@@ -97,7 +98,7 @@ class SampleProvider:
                 "실제 조사 근거나 AI 생성 결과가 아닙니다. "
                 "'캐나다·보증·수리·AS·구독'이 들어간 질문은 '근거 부족' 흐름을 보여줍니다."
             ),
-            persona_caption="페르소나 정의서 v2 (초안) 기준 · 확정 전",
+            persona_caption="샘플 모드 · 페르소나 지식베이스 미연결",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
             default_questions=[q for s in SCENARIOS[:2] for q in s.questions][:3],
             scenarios=SCENARIOS,

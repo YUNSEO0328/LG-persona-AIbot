@@ -393,10 +393,10 @@ dialog::backdrop{background:rgba(20,24,50,.45)}
               <div class="pinfo">
                 <h3 id="personaName">페르소나</h3>
                 <p class="sub" id="personaCaption">&nbsp;</p>
-                <p class="quote">대표 발언 자리 — 지식베이스 연결 후 실제 인터뷰 표현이 표시됩니다.</p>
+                <p class="quote" id="personaQuote">대표 발언 자리 — 지식베이스 연결 후 실제 인터뷰 표현이 표시됩니다.</p>
               </div>
               <div class="pright">
-                <span class="badge"><svg class="i" style="width:16px;height:16px"><use href="#i-persons"/></svg>타깃 페르소나 · 초안</span>
+                <span class="badge"><svg class="i" style="width:16px;height:16px"><use href="#i-persons"/></svg><span id="personaBadge">타깃 페르소나 · 초안</span></span>
                 <span class="status"><span class="dot" id="dot"></span><span id="statusText">대기 중</span></span>
               </div>
             </div>
@@ -489,7 +489,7 @@ function fillAvatar(a) {
   if (state.personaUrl) { const img = document.createElement("img"); img.src = state.personaUrl; img.alt = ""; a.append(img); }
   else { const s = document.createElementNS(SVGNS, "svg"); const u = document.createElementNS(SVGNS, "use"); u.setAttribute("href", "#face"); s.append(u); a.append(s); }
 }
-const sid = (id) => id.replace("-", "");
+const sid = (id) => id;
 const allSentences = (a) => [a.conclusion, ...a.reasons, ...a.purchase_conditions];
 function whereLabel(a, s) {
   if (s.id === a.conclusion.id) return "결론";
@@ -554,7 +554,7 @@ async function init() {
   const c = state.config;
   $("modeChip").textContent = c.mode_label; $("modeChip").classList.toggle("live", c.mode !== "sample");
   $("personaName").textContent = c.persona_name;
-  $("personaCaption").textContent = c.persona_caption;
+  $("personaCaption").textContent = c.persona_caption; if (c.persona_badge) $("personaBadge").textContent = c.persona_badge; if (c.persona_quote) $("personaQuote").textContent = c.persona_quote;
   $("noticeText").textContent = c.banner_strong + c.banner_rest;
   const d = $("demo"); d.textContent = ""; d.append(el("b", "", c.demo_note_title + " — "), document.createTextNode(c.demo_note_body));
   const uc = $("useCases"), sc = $("scenarios");
@@ -711,7 +711,7 @@ function setTab(tab) {
   $("pempty").hidden = shown > 0;
   $("panelScroll").scrollTop = 0;
 }
-const KIND_ICON = { 조사: "i-chart", 후기: "i-chat" };
+const KIND_ICON = { 조사: "i-chart", 후기: "i-chat", 인터뷰: "i-chat", "공개 조사": "i-chart", "공개 자료": "i-doc", 학술: "i-doc", "업계 분석": "i-chart", "전문 리뷰": "i-doc" };
 function sentenceItem(a, s) {
   const it = el("div", "item"); it.dataset.type = s.label; it.dataset.sid = s.id;
   const main = el("div", "item-main"), txt = el("div", "item-text");
@@ -741,7 +741,8 @@ function sourceItem(a, src) {
   const pills = el("div", "pills");
   const gp = el("span", "pill"); gp.append(el("i", "sw " + GROUP_CLS[src.customer_group]), document.createTextNode("고객군: " + GROUP[src.customer_group])); pills.append(gp);
   pills.append(el("span", "pill " + src.grade, "등급 " + src.grade + " · " + GRADE[src.grade])); txt.append(pills);
-  txt.append(el("blockquote", "", "“" + src.quote + "”"));
+  if (src.quote_label) { const ql = el("div", "gradekey", src.quote_label); ql.style.marginTop = "8px"; txt.append(ql); }
+  txt.append(el("blockquote", "", src.quote_label && src.quote_label.indexOf("원문 인용 아님") >= 0 ? src.quote : "“" + src.quote + "”"));
   const usedBy = allSentences(a).filter((x) => x.source_ids.includes(src.id));
   if (usedBy.length) {
     const u = el("div", "used"); u.append(document.createTextNode("연결된 문장:"));

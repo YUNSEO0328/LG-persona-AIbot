@@ -43,6 +43,7 @@ class Source(BaseModel):
     kind: str  # 조사 / 후기 등 자료 종류 표시
     nature: str  # 자료 성격
     quote: str  # 이 자료와 연결된 문장(인용문)
+    quote_label: str = ""  # 인용문 종류 표시 (예: 인터뷰 원문, 팀 정리 요약)
     source_meta: str  # 출처 유형 · 조사 기간 · 표본
     summary: str  # 원문 요약
     original_url: Optional[str] = None  # 원문 열기 링크(없으면 '링크 미등록')
@@ -140,6 +141,8 @@ class AppConfig(BaseModel):
     demo_note_title: str
     demo_note_body: str
     persona_caption: str
+    persona_badge: str = "타깃 페르소나 · 초안"
+    persona_quote: str = ""  # 헤더에 표시할 실제 인터뷰 발언(없으면 기본 자리표시 문구)
     scenario_caption: str
     default_questions: list[str]
     scenarios: list[Scenario]

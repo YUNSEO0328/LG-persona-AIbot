@@ -23,6 +23,7 @@ from .prompts import SEARCH_RULES, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
+    Scenario,
     Analysis,
     Answer,
     AppConfig,
@@ -89,11 +90,12 @@ class OpenAIProvider:
                 else ""
             )
             + (
-                "페르소나 지식베이스가 연결되어 있습니다."
+                f"페르소나 지식베이스가 연결되어 있습니다(근거 카드 {len(self.kb.cards)}개 중 {len(self.kb.sources)}개를 근거 자료로 사용)."
                 if ready
                 else "페르소나 지식베이스가 연결되지 않아 조사 근거가 없고, 모든 답변이 'AI 추정'으로 표시됩니다."
             )
         )
+        scenarios, default_questions = self._scenarios()
         return AppConfig(
             mode=self.name,
             persona_name=PERSONA_NAME,
@@ -103,11 +105,37 @@ class OpenAIProvider:
             banner_rest=" 실제 고객의 발언이 아니며, 실제 조사와 시장 검증을 대체하지 않습니다.",
             demo_note_title="OpenAI 연결 모드",
             demo_note_body=body,
-            persona_caption="페르소나 지식베이스 " + ("연결됨" if ready else "미연결"),
+            persona_caption=(
+                "1조 페르소나 확정본 v2 · 인터뷰 2건과 공개 자료 기반 가상 고객 (이름은 가칭)"
+                if ready
+                else "페르소나 지식베이스 미연결"
+            ),
+            persona_badge="타깃 페르소나 · 확정본 v2" if ready else "타깃 페르소나 · 초안",
+            persona_quote=self._header_quote() if ready else "",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
-            default_questions=[q for s in SCENARIOS[:2] for q in s.questions][:3],
-            scenarios=SCENARIOS,
+            default_questions=default_questions,
+            scenarios=scenarios,
         )
+
+    def _header_quote(self) -> str:
+        """헤더에는 실제 인터뷰 응답 원문(영어)만 표시합니다. AI가 만든 문장은 쓰지 않습니다."""
+        src = self.kb.sources.get("W01-3")
+        if not src or not src.quote:
+            return ""
+        return f"“{src.quote}” — 인터뷰 응답자 Adam, 원문(영어)"
+
+    def _scenarios(self):
+        """업무별 추천 질문(questions.json)이 있으면 그것을, 없으면 기본 샘플 시나리오를 씁니다."""
+        q = self.kb.questions if self.kb.persona_ready else None
+        if not q:
+            return SCENARIOS, [x for sc in SCENARIOS[:2] for x in sc.questions][:3]
+        items = []
+        first = q.get("first_scenario")
+        if first:
+            items.append(Scenario(id="first", label=first["label"], questions=first["questions"]))
+        for sc in q.get("scenarios", []):
+            items.append(Scenario(id=sc["key"], label=sc["label"], questions=sc["questions"]))
+        return items, (items[0].questions if items else [])
 
     # ---- 답변 ----
     def answer(self, message: str, scenario_id: Optional[str]) -> Answer:
@@ -196,8 +224,9 @@ class OpenAIProvider:
             unconfirmed += f" (모델이 '조사'로 표시한 문장 {downgraded}개는 연결 자료가 확인되지 않아 'AI 추정'으로 낮췄습니다.)"
 
         is_unknown = out.kind == "unknown"
+        has_insufficient = any(x.label == "insufficient" for x in [conclusion, *reasons, *conditions])
         guide = None
-        if is_unknown:
+        if is_unknown or (has_insufficient and out.guide):
             g = out.guide
             guide = (
                 ResearchGuide(**g.model_dump())

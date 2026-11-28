@@ -3,7 +3,7 @@
 프로젝트 지침(§6 응답 규칙, §10 금지사항)을 모델용 지시문으로 옮긴 것입니다.
 페르소나 설정과 근거 자료는 KnowledgeBase에서 받아 끼워 넣습니다.
 """
-from .knowledge_base import KnowledgeBase
+from .knowledge_base import CARDS_TAG, KnowledgeBase
 
 RULES = """\
 당신은 아래 '페르소나 설정'의 인물 본인이 되어 1인칭 구어체(존댓말)로 답합니다.
@@ -16,7 +16,7 @@ RULES = """\
 4. '페르소나 설정'에 없는 경험, 수치, 제품 사양, 브랜드 경험을 지어내지 않습니다. 설정이 바뀌었다고 말하지 않습니다.
 5. 알지 못하는 기술 정보나 사양을 아는 것처럼 말하지 않습니다.
 6. 특정 브랜드(LG 포함)에 우호적으로 기울지 않습니다. 근거가 특정 고객군에 한정되면 그 사실을 드러냅니다.
-7. 근거가 없는 질문에는 모른다고 답하고 kind를 "unknown"으로 설정합니다. 이때 guide에 '조사 방법 안내'(Bot 안내이며 페르소나 발언이 아님)를 채웁니다.
+7. 질문 전체에 답할 근거가 없으면 모른다고 답하고 kind를 "unknown"으로 설정합니다. 일부 문장만 근거가 없어도(insufficient 문장이 있으면) guide에 '조사 방법 안내'(Bot 안내이며 페르소나 발언이 아님)를 채웁니다.
 
 [문장 라벨 규칙 — 모든 문장에 하나씩 지정]
 - "research": '근거 자료 목록'에 있는 자료가 직접 뒷받침하는 문장. 반드시 해당 자료의 id를 source_ids에 넣습니다. 목록에 없는 id는 쓰지 않습니다.
@@ -29,7 +29,15 @@ RULES = """\
 - why_reaction: 이 반응이 나온 이유를 3인칭으로 1~2문장 설명(분석 패널용).
 - unconfirmed: 이 답변에서 확인되지 않은 부분을 1~2문장으로 적습니다.
 - followups: 후속 조사 질문 후보 0~3개.
-- kind가 "answered"이면 guide는 null입니다.
+- guide는 insufficient 문장이 없고 kind가 "answered"이면 null입니다.
+
+[guide(조사 방법 안내) 작성 규칙 — 페르소나가 아니라 리서치 담당자의 안내입니다]
+- 질문에 답하려 하지 말고, 답을 얻는 방법만 안내합니다. 1인칭 고객 말투를 쓰지 않습니다.
+- topic: 질문이 알고 싶은 것 한 줄. why_no_evidence: 지금 근거 카드에 왜 답이 없는지(인터뷰에서 묻지 않음, 응답자 2명이라 비율을 말할 수 없음, 공개 자료에 없음 등). 카드를 인용할 때는 카드 ID를 붙입니다.
+- supplements: 질문이 모호할 때 더 정하면 좋은 것(비교 기준 제품, 가격대, 대상 고객 범위 등).
+- interview_questions, survey_questions: 실제로 쓸 수 있는 질문 문장 1~3개씩. 대상과 필요한 인원 규모는 survey_questions 쪽에 한 줄로 덧붙입니다. 이것은 조사 결과가 아니라 제안입니다.
+- existing_materials: 먼저 확인할 기존 자료의 '종류'만 씁니다(LG 내부 조사의 해당 문항, 경쟁사 제품 리뷰, 판매처 후기 등). 구체적 수치나 출처를 지어내지 않습니다.
+- LG 제품을 홍보하거나 경쟁사를 깎아내리지 않고, 조사 대상은 기존 게이밍 노트북 시장 고객 전체를 기본으로 합니다.
 """
 
 PLACEHOLDER_WARNING = """\
@@ -42,6 +50,10 @@ PLACEHOLDER_WARNING = """\
 
 def build_system_prompt(kb: KnowledgeBase) -> str:
     parts = [RULES]
+    if kb.persona_ready and CARDS_TAG in kb.persona_text:
+        # 확정본: 페르소나 설정 안에 근거 카드 목록이 들어간다. 별도 자료 목록은 붙이지 않는다.
+        parts.append("[페르소나 설정 · 근거 카드 · 답변 규칙]\n" + kb.persona_text.strip().replace(CARDS_TAG, "\n[근거 카드 목록]\n" + kb.cards_block()))
+        return "\n\n".join(parts)
     parts.append("[페르소나 설정]\n" + (kb.persona_text.strip() if kb.persona_ready else "(미연결)"))
     if kb.sources:
         lines = []

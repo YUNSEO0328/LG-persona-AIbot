@@ -1,0 +1,16 @@
+{
+  "_설명": "근거 카드(cards.json)를 화면용 근거 자료로 바꿀 때 쓰는 표시 정보. 카드 원본(cards.json)은 수정하지 않는다. 인터뷰 카드(W*)는 코드가 자동 설정한다(고객군 타사 구매자, 등급 A).",
+  "_등급_메모": "P-6·P-8=A, P-7=B는 확정본 안내문(0_읽어주세요.md) 기준. P-1~P-5, R-1~R-4는 원문 확인 기록이 패키지에 없어 C(참고)로 둔 임시값이다. 확인되면 A로 올린다.",
+  "P-1": {"title": "Fiverr 2025 프리랜서 조사", "customer_group": "general", "grade": "C", "nature": "업체(Fiverr) 설문 조사"},
+  "P-2": {"title": "SSRS 2025 미국 재택근무 조사", "customer_group": "general", "grade": "C", "nature": "미국 취업자 설문 조사"},
+  "P-3": {"title": "미국 공식 스토어 가격 비교 (2026-11 조회)", "customer_group": "general", "grade": "C", "nature": "제조사 공식 스토어 판매가(소매가이며 지불 의향이 아님)"},
+  "P-4": {"title": "맥 안티치트 제약 · Steam 하드웨어 조사", "customer_group": "general", "grade": "C", "nature": "기술 문서와 시장 집계(전 세계 Steam 사용자 기준)"},
+  "P-5": {"title": "Microsoft Research CHI 2022/2024", "customer_group": "general", "grade": "C", "nature": "학술 연구(소비자 선호율 아님)"},
+  "P-6": {"title": "Futurum Research 2026 PC 가격 조사", "customer_group": "general", "grade": "A", "nature": "PC 구매 예정 소비자 설문(북미 151명, Microsoft 의뢰)"},
+  "P-7": {"title": "Intel 의뢰 2023 노트북 구매자 조사 (발표 슬라이드)", "customer_group": "general", "grade": "B", "nature": "업체 의뢰 설문(표본 수·국가 미공개, '다음에 더 원하는 점'이며 구매 순위 아님)"},
+  "P-8": {"title": "Jon Peddie Research 2023 분석", "customer_group": "general", "grade": "A", "nature": "업계 분석(설문이 아닌 추정, 전 세계 Steam 기준)"},
+  "R-1": {"title": "ASUS Zephyrus G14 2026 전문 리뷰", "customer_group": "other_brand_buyer", "grade": "C", "nature": "전문 매체 리뷰(구매자 발언이 아님, 단일 제품)"},
+  "R-2": {"title": "Razer Blade 14 2025 전문 리뷰", "customer_group": "other_brand_buyer", "grade": "C", "nature": "전문 매체 리뷰(구매자 발언이 아님, 단일 제품)"},
+  "R-3": {"title": "HP OMEN Transcend 14 전문 리뷰", "customer_group": "other_brand_buyer", "grade": "C", "nature": "전문 매체 리뷰(구매자 발언이 아님, 단일 제품)"},
+  "R-4": {"title": "MSI Stealth A16 AI+ 전문 리뷰", "customer_group": "other_brand_buyer", "grade": "C", "nature": "전문 매체 리뷰(구매자 발언이 아님, 단일 제품)"}
+}
