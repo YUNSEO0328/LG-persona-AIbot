@@ -125,6 +125,15 @@ class Answer(BaseModel):
     disclaimer: str
 
 
+class ProfileResponse(BaseModel):
+    """페르소나 프로필 상세 화면용. profile은 knowledge/profile.json 그대로, sources는 프로필이 참조하는 근거 자료."""
+
+    available: bool
+    profile: Optional[dict] = None
+    sources: dict[str, Source] = {}
+    evidence_mix: dict[str, int] = {}  # 카드 종류별 개수 (인터뷰, 공개 조사 등)
+
+
 class Scenario(BaseModel):
     id: str
     label: str

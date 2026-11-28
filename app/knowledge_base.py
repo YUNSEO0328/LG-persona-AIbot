@@ -6,6 +6,7 @@
 - app/knowledge/card_meta.json: 카드를 화면용 근거 자료로 바꿀 때 쓰는 제목·고객군·등급 등 표시 정보.
 - app/knowledge/sources.json : (선택) 카드 외에 직접 등록하는 근거 자료. schemas.Source 형식의 배열.
 - app/knowledge/questions.json: 업무별 추천 질문.
+- app/knowledge/profile.json : 페르소나 프로필 상세 화면용 데이터(화면 표시 전용, 답변 생성에는 쓰지 않음).
 
 근거 자료가 하나도 없으면 '조사' 라벨 문장이 나올 수 없습니다.
 """
@@ -39,6 +40,7 @@ class KnowledgeBase:
     sources: dict[str, Source]
     cards: list[dict] = field(default_factory=list)
     questions: Optional[dict] = None
+    profile: Optional[dict] = None
 
     @property
     def persona_ready(self) -> bool:
@@ -113,4 +115,5 @@ def load_knowledge_base(kb_dir: Path = KB_DIR) -> KnowledgeBase:
         s = Source(**item)
         sources[s.id] = s
     questions = _read_json(kb_dir / "questions.json", None)
-    return KnowledgeBase(persona_text=persona_text, sources=sources, cards=cards, questions=questions)
+    profile = _read_json(kb_dir / "profile.json", None)
+    return KnowledgeBase(persona_text=persona_text, sources=sources, cards=cards, questions=questions, profile=profile)

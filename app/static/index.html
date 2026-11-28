@@ -303,6 +303,89 @@ dialog::backdrop{background:rgba(20,24,50,.45)}
   .hint .h-k{display:none}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== 페르소나 프로필 상세 ===== */
+.pfbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;padding:4px 14px;font-size:13.5px;font-weight:600;color:var(--primary-ink);transition:all .15s}
+.pfbtn:hover{border-color:var(--primary);background:var(--primary-soft)}
+.phead .avatar.xl.clickable{cursor:pointer}
+dialog.wide{width:min(1020px,95vw)}
+.d-body.pf{background:#f7f8fc;padding:16px 22px 24px}
+.pf-head{display:flex;gap:22px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:10px}
+.pf-head .avatar{width:104px;height:104px;box-shadow:var(--shadow-md)}
+.pf-head .who{flex:1;min-width:0}
+.pf-head .pf-name{margin:0;font-size:26px;line-height:1.2;letter-spacing:-.4px;font-weight:800;color:var(--ink)}
+.pf-name small{font-size:13px;color:var(--faint);font-weight:500;margin-left:8px;letter-spacing:0}
+.pf-hl{margin:4px 0 6px;font-size:15.5px;font-weight:600;color:var(--primary-ink)}
+.pf-sum{margin:0 0 10px;font-size:13.5px;color:var(--sub);line-height:1.6}
+.pf-tags{display:flex;flex-wrap:wrap;gap:6px}
+.pf-tag{font-size:12.5px;border:1px solid var(--line-strong);background:#fff;border-radius:999px;padding:0 11px;line-height:1.9;color:var(--ink)}
+.pf-badge{display:inline-block;font-size:12px;font-weight:700;background:#fdecec;color:#a12a2a;border:1px solid #f1c4c4;border-radius:6px;padding:1px 10px;margin-bottom:8px}
+.pf-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--sub);margin:0 2px 14px}
+.pf-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow-sm);min-width:0}
+.pf-card.full{grid-column:1/-1}
+.pf-card h3{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px}
+.pf-card h3 .i{width:17px;height:17px;color:var(--primary)}
+.pf-card .lead{margin:0 0 8px;font-size:13px;color:var(--sub);line-height:1.55}
+.pf-row{display:flex;gap:10px;padding:7px 0;border-top:1px dashed var(--line);align-items:baseline}
+.pf-row:first-of-type{border-top:0}
+.pf-row .k{flex:none;width:118px;color:var(--faint);font-size:12.5px}
+.pf-row .v{flex:1;min-width:0;font-size:13.5px;line-height:1.55}
+.pf-list{list-style:none;margin:0;padding:0}
+.pf-list li{position:relative;padding:6px 0 6px 16px;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.55}
+.pf-list li:first-child{border-top:0}
+.pf-list li::before{content:"";position:absolute;left:2px;top:14px;width:6px;height:6px;border-radius:50%;background:var(--primary)}
+.pf-list.pain li::before{background:#e07a3a}
+.pf-src{display:inline-flex;flex-wrap:wrap;gap:3px;margin-left:4px;vertical-align:1px}
+.pf-src .srcpill{margin-left:0}
+.bchip{display:inline-block;font-size:10.5px;font-weight:700;padding:0 6px;border-radius:5px;line-height:1.7;margin-left:5px;vertical-align:1px;white-space:nowrap}
+.bchip.interview{background:var(--primary-soft);color:var(--primary-ink)}
+.bchip.public{background:#e3f2f3;color:#16656e}
+.bchip.setting{background:#eceef3;color:#4a5263}
+.bchip.diff{background:#fff1d6;color:#7a4a00}
+.pf-note{font-size:12px;color:var(--faint);margin-top:4px}
+.pf-dev{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pf-devc{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfe}
+.pf-devc.main{border-color:#cfcaf6;background:#f6f5fe}
+.pf-devc b{display:block;font-size:14px}
+.pf-devc .det{font-size:12.5px;color:var(--primary-ink);font-weight:600}
+.pf-devc p{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.5}
+.pf-kbf{list-style:none;margin:0;padding:0}
+.pf-kbf li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line)}
+.pf-kbf li:first-child{border-top:0}
+.pf-rank{flex:none;min-width:34px;height:28px;border-radius:8px;background:var(--primary);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;padding:0 6px}
+.pf-kbf li.low .pf-rank{background:#eceef3;color:#5a6278;font-size:11.5px}
+.pf-kbf .f{font-size:14px;font-weight:700}
+.pf-kbf .n{font-size:12.5px;color:var(--sub)}
+.pf-cloud{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
+.pf-cloud span{font-size:13px;border-radius:999px;padding:1px 12px;background:#eef0f8;color:var(--ink)}
+.pf-cloud span.top{background:var(--primary);color:#fff;font-weight:700}
+.pf-sub{font-size:12.5px;font-weight:700;color:var(--faint);margin:10px 0 4px}
+.pf-journey{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;counter-reset:st}
+.pf-step{position:relative;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafbfe;font-size:13px;line-height:1.5}
+.pf-step b{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-bottom:4px}
+.pf-step b::before{counter-increment:st;content:counter(st);width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:11px;flex:none}
+.pf-quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pf-q{margin:0;border-left:3px solid var(--primary);background:#f8f8fe;border-radius:0 10px 10px 0;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.pf-div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.pf-div div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;background:#fafbfe}
+.pf-div .who2{display:block;font-size:11.5px;color:var(--faint);font-weight:600}
+.pf-others .it{border-top:1px dashed var(--line);padding:8px 0}
+.pf-others .it:first-of-type{border-top:0}
+.pf-others .it b{display:block;font-size:13.5px}
+.pf-others .it span.t{font-size:13px;color:var(--sub);line-height:1.55}
+.pf-unk{list-style:none;margin:0;padding:0}
+.pf-unk li{font-size:13.5px;padding:5px 0 5px 22px;position:relative;color:#5b4a26}
+.pf-unk li::before{content:"?";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:#fdf0d8;color:#8a4b00;font-size:11px;font-weight:800;display:grid;place-items:center}
+.pf-mix{display:flex;flex-wrap:wrap;gap:6px}
+.pf-mix span{font-size:12.5px;border:1px solid var(--line-strong);border-radius:999px;padding:0 10px;line-height:1.8;background:#fff}
+.pf-mix span b{margin-left:4px}
+@media (max-width:860px){
+  .pf-grid,.pf-quotes,.pf-div{grid-template-columns:1fr}
+  .pf-dev{grid-template-columns:1fr}
+  .pf-journey{grid-template-columns:1fr 1fr}
+  .pf-head{flex-direction:column;align-items:flex-start}
+}
 </style>
 </head>
 <body>
@@ -356,6 +439,7 @@ dialog::backdrop{background:rgba(20,24,50,.45)}
     </div>
     <nav aria-label="메뉴">
       <button class="nav-item active" type="button" aria-current="page"><svg class="i"><use href="#i-chat"/></svg>대화</button>
+      <button class="nav-item" type="button" id="profileNav"><svg class="i"><use href="#i-user"/></svg>페르소나 프로필</button>
       <div class="nav-label">활용 시나리오</div>
       <div id="useCases"></div>
     </nav>
@@ -396,6 +480,7 @@ dialog::backdrop{background:rgba(20,24,50,.45)}
                 <p class="quote" id="personaQuote">대표 발언 자리 — 지식베이스 연결 후 실제 인터뷰 표현이 표시됩니다.</p>
               </div>
               <div class="pright">
+                <button class="pfbtn" type="button" id="profileBtn">프로필 자세히 보기 <svg class="i" style="width:14px;height:14px"><use href="#i-arrow"/></svg></button>
                 <span class="badge"><svg class="i" style="width:16px;height:16px"><use href="#i-persons"/></svg><span id="personaBadge">타깃 페르소나 · 초안</span></span>
                 <span class="status"><span class="dot" id="dot"></span><span id="statusText">대기 중</span></span>
               </div>
@@ -452,6 +537,20 @@ dialog::backdrop{background:rgba(20,24,50,.45)}
     <button class="x" id="closeAbout" type="button" aria-label="소개 닫기"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <div class="d-body" id="abody"></div>
+</dialog>
+<dialog id="profile" class="wide" aria-labelledby="pftitle">
+  <div class="d-head">
+    <div><span class="chip blue">AI 가상 고객 · 실제 인물 아님</span><h2 id="pftitle">페르소나 프로필</h2></div>
+    <button class="x" id="closeProfile" type="button" aria-label="프로필 닫기"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body pf" id="pfbody"></div>
+</dialog>
+<dialog id="cardDlg" aria-labelledby="cdtitle">
+  <div class="d-head">
+    <div><span class="chip blue" id="cdkind">근거 카드</span><h2 id="cdtitle">근거 카드</h2></div>
+    <button class="x" id="closeCard" type="button" aria-label="근거 카드 닫기"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body" id="cdbody"></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -918,6 +1017,172 @@ $("closeAbout").addEventListener("click", () => $("about").close());
 $("about").addEventListener("close", () => $("aboutBtn").focus());
 $("about").addEventListener("click", (e) => { if (e.target === $("about")) $("about").close(); });
 
+/* ---------- 페르소나 프로필 상세 ---------- */
+const BASIS = { interview: "인터뷰", public: "공개 자료", setting: "설정 · 근거 없음" };
+function basisChip(b) { return b && BASIS[b] ? el("span", "bchip " + b, BASIS[b]) : document.createDocumentFragment(); }
+function srcChips(ids, P) {
+  const w = el("span", "pf-src");
+  (ids || []).forEach((id) => {
+    const src = P.sources[id];
+    const b = el("button", "srcpill", id); b.type = "button";
+    if (src) { b.title = src.title + " (근거 카드 열기)"; b.addEventListener("click", () => openCard(src, b)); }
+    else { b.disabled = true; b.title = "등록되지 않은 자료"; b.style.opacity = ".5"; }
+    w.append(b);
+  });
+  return w;
+}
+function pfCard(title, iconId, cls) {
+  const c = el("section", "pf-card" + (cls ? " " + cls : ""));
+  const h = el("h3"); h.append(icon(iconId), document.createTextNode(title)); c.append(h); return c;
+}
+async function openProfile(trigger) {
+  if (!state.profile) {
+    try { const r = await fetch("/api/profile"); if (!r.ok) throw new Error(r.status); state.profile = await r.json(); }
+    catch (e) { toast("프로필을 불러오지 못했습니다"); return; }
+  }
+  if (!state.profile.available) { toast("등록된 프로필 데이터가 없습니다"); return; }
+  renderProfile(state.profile);
+  $("profile")._trigger = trigger; $("profile").showModal(); $("pfbody").scrollTop = 0;
+}
+function renderProfile(P) {
+  const pr = P.profile, b = $("pfbody"); b.textContent = "";
+  /* 머리 카드 */
+  const head = el("div", "pf-head"); head.append(personaAvatar("pfav"));
+  const who = el("div", "who");
+  if (pr.badge) who.append(el("span", "pf-badge", pr.badge));
+  const nm = el("h3", "pf-name", pr.name); if (pr.age || pr.name_note) nm.append(el("small", "", [pr.age ? pr.age + "세" : "", pr.name_note || ""].filter(Boolean).join(" · ")));
+  who.append(nm);
+  if (pr.headline) who.append(el("p", "pf-hl", pr.headline));
+  if (pr.summary) who.append(el("p", "pf-sum", pr.summary));
+  const tg = el("div", "pf-tags"); (pr.tags || []).forEach((t) => tg.append(el("span", "pf-tag", t))); who.append(tg);
+  head.append(who); b.append(head);
+  /* 범례 */
+  const lg = el("div", "pf-legend");
+  lg.append(document.createTextNode("근거 표시:"), basisChip("interview"), basisChip("public"), basisChip("setting"));
+  const pill = el("span", "srcpill", "W01-3"); pill.style.cursor = "default";
+  lg.append(document.createTextNode("·"), pill, document.createTextNode("같은 번호를 누르면 근거 카드가 열립니다."));
+  b.append(lg);
+
+  const g = el("div", "pf-grid"); b.append(g);
+  /* 기본 정보 */
+  let c = pfCard("기본 정보", "i-user");
+  (pr.basics || []).forEach((x) => {
+    const r = el("div", "pf-row"), v = el("div", "v", x.value);
+    v.append(basisChip(x.basis), srcChips(x.sources, P)); if (x.note) v.append(el("div", "pf-note", x.note));
+    r.append(el("div", "k", x.label), v); c.append(r);
+  });
+  g.append(c);
+  /* 구매 결정 요인 */
+  c = pfCard("구매 결정 요인 (순위)", "i-chart");
+  const kl = el("ul", "pf-kbf");
+  (pr.kbf || []).forEach((x) => {
+    const li = el("li", x.low ? "low" : ""), t = el("div");
+    const f = el("div", "f", x.factor); f.append(basisChip(x.basis)); if (x.divergent) f.append(el("span", "bchip diff", "응답자마다 다름")); f.append(srcChips(x.sources, P));
+    t.append(f); if (x.note) t.append(el("div", "n", x.note));
+    li.append(el("span", "pf-rank", x.rank), t); kl.append(li);
+  });
+  c.append(kl); if (pr.kbf_note) c.append(el("div", "pf-note", pr.kbf_note));
+  g.append(c);
+  /* 가진 기기 */
+  c = pfCard("가진 기기와 역할", "i-target", "full");
+  const dv = el("div", "pf-dev");
+  (pr.devices || []).forEach((x) => {
+    const d = el("div", "pf-devc" + (x.main ? " main" : "")); const bb = el("b", "", x.name); bb.append(basisChip(x.basis), srcChips(x.sources, P)); d.append(bb);
+    if (x.detail) d.append(el("div", "det", x.detail)); d.append(el("p", "", x.role)); dv.append(d);
+  });
+  c.append(dv); g.append(c);
+  /* 목표·불편 */
+  const listCard = (title, iconId, arr, cls) => {
+    const cc = pfCard(title, iconId); const ul = el("ul", "pf-list" + (cls ? " " + cls : ""));
+    (arr || []).forEach((x) => { const li = el("li", "", x.text); li.append(basisChip(x.basis), srcChips(x.sources, P)); ul.append(li); });
+    cc.append(ul); return cc;
+  };
+  g.append(listCard("목표 · 동기", "i-bulb", pr.goals), listCard("불편 · 고민", "i-warn", pr.pains, "pain"));
+  /* 사용 장면 */
+  c = pfCard("사용 장면", "i-clock");
+  (pr.usage || []).forEach((x) => { const r = el("div", "pf-row"), v = el("div", "v", x.value); v.append(basisChip(x.basis), srcChips(x.sources, P)); r.append(el("div", "k", x.label), v); c.append(r); });
+  g.append(c);
+  /* 게임 · 정보원 */
+  c = pfCard("자주 하는 게임 · 믿는 정보원", "i-search");
+  if (pr.games) {
+    const s = el("div", "pf-sub", "자주 하는 게임"); s.append(srcChips(pr.games.sources, P)); c.append(s);
+    const cl = el("div", "pf-cloud"); pr.games.items.forEach((t) => cl.append(el("span", "", t))); c.append(cl);
+  }
+  if (pr.info_sources) {
+    const s = el("div", "pf-sub", "구매 전에 본 정보원"); s.append(srcChips(pr.info_sources.sources, P)); c.append(s);
+    const cl = el("div", "pf-cloud"); pr.info_sources.items.forEach((t) => cl.append(el("span", t.top ? "top" : "", t.name + (t.note ? " · " + t.note : "")))); c.append(cl);
+  }
+  g.append(c);
+  /* 고객 여정 */
+  c = pfCard("고객 여정 (CEJ)", "i-arrow", "full");
+  const jr = el("div", "pf-journey");
+  (pr.journey || []).forEach((x) => { const st = el("div", "pf-step"); st.append(el("b", "", x.stage), document.createTextNode(x.text), srcChips(x.sources, P)); jr.append(st); });
+  c.append(jr); g.append(c);
+  /* 대표 발언 */
+  c = pfCard("대표 발언", "i-chat", "full");
+  const qs = el("div", "pf-quotes");
+  (pr.quotes || []).forEach((x) => { const q = el("blockquote", "pf-q", "“" + x.text + "”"); q.append(srcChips(x.sources, P)); qs.append(q); });
+  c.append(qs, el("div", "pf-note", "인터뷰 원문(영어)을 한국어 구어체로 옮긴 것입니다. 원문은 번호를 눌러 확인하세요."));
+  g.append(c);
+  /* 응답자마다 다른 점 */
+  if ((pr.divergences || []).length) {
+    c = pfCard("응답자마다 다른 점", "i-people");
+    c.append(el("p", "lead", "두 응답자의 의견이 갈린 주제는 한쪽으로 합치지 않고 그대로 보여 줍니다."));
+    pr.divergences.forEach((x) => {
+      c.append(el("div", "pf-sub", x.topic));
+      const dd = el("div", "pf-div");
+      [[x.a, x.a_source], [x.b, x.b_source]].forEach(([t, s]) => { const d = el("div"); d.append(el("span", "who2", s && s.startsWith("W01") ? "Adam" : "Richard"), document.createTextNode(t)); d.append(srcChips([s], P)); dd.append(d); });
+      c.append(dd);
+    });
+    g.append(c);
+  }
+  /* Mark와 다른 고객 */
+  if (pr.others) {
+    c = pfCard(pr.others.title || "다른 고객", "i-persons", (pr.divergences || []).length ? "" : "full"); c.classList.add("pf-others");
+    if (pr.others.lead) c.append(el("p", "lead", pr.others.lead));
+    pr.others.items.forEach((x) => { const it = el("div", "it"); const bb = el("b", "", x.label); bb.append(basisChip("public"), srcChips(x.sources, P)); it.append(bb, el("span", "t", x.text)); c.append(it); });
+    if (pr.others.caution) c.append(callout("warn", "i-warn", pr.others.caution));
+    g.append(c);
+  }
+  /* 모르는 것 */
+  c = pfCard("이 페르소나가 모르는 것", "i-help");
+  c.append(el("p", "lead", "아래 질문에는 Bot이 [근거 부족]으로 답하고 조사 방법을 안내합니다."));
+  const uk = el("ul", "pf-unk"); (pr.unknowns || []).forEach((t) => uk.append(el("li", "", t))); c.append(uk);
+  g.append(c);
+  /* 근거 구성 */
+  c = pfCard("근거 구성", "i-doc");
+  const mx = el("div", "pf-mix"); let total = 0;
+  Object.entries(P.evidence_mix || {}).forEach(([k, v]) => { total += v; const s = el("span", "", k); s.append(el("b", "", String(v))); mx.append(s); });
+  c.append(el("p", "lead", "깊이는 인터뷰로, 넓이는 공개 자료로 채웠습니다. 근거 카드 " + total + "개"), mx);
+  c.append(el("div", "pf-note", "LG 참고 카드는 페르소나의 경험·선호 근거로 쓰지 않습니다."));
+  g.append(c);
+}
+function openCard(src, trigger) {
+  $("cdkind").textContent = src.kind; $("cdtitle").textContent = src.id + " · " + src.title;
+  const b = $("cdbody"); b.textContent = "";
+  const pills = el("div", "pills");
+  const gp = el("span", "pill"); gp.append(el("i", "sw " + GROUP_CLS[src.customer_group]), document.createTextNode("고객군: " + GROUP[src.customer_group])); pills.append(gp);
+  pills.append(el("span", "pill " + src.grade, "등급 " + src.grade + " · " + GRADE[src.grade])); b.append(pills);
+  if (src.quote_label) { const ql = el("div", "gradekey", src.quote_label); ql.style.marginTop = "10px"; b.append(ql); }
+  b.append(el("blockquote", "", src.quote_label && src.quote_label.indexOf("원문 인용 아님") >= 0 ? src.quote : "“" + src.quote + "”"));
+  const dl = el("dl"); const add = (k, v) => { if (v) dl.append(el("dt", "", k), el("dd", "", v)); };
+  add("한국어 요약", src.summary); add("자료 성격", src.nature); add("출처 · 시기 · 표본", src.source_meta); b.append(dl);
+  if (src.original_url && /^https?:\/\//.test(src.original_url)) {
+    const bt = el("div", "ibtns"); const l = el("a", "vbtn"); l.href = src.original_url; l.target = "_blank"; l.rel = "noopener noreferrer"; l.append(document.createTextNode("원문 열기"), icon("i-ext")); l.lastChild.style.cssText = "width:14px;height:14px"; bt.append(l); b.append(bt);
+  }
+  $("cardDlg")._trigger = trigger; $("cardDlg").showModal();
+}
+$("profileBtn").addEventListener("click", (e) => openProfile(e.currentTarget));
+$("profileNav").addEventListener("click", (e) => openProfile(e.currentTarget));
+$("personaAvatar").classList.add("clickable"); $("personaAvatar").title = "프로필 자세히 보기";
+$("personaAvatar").addEventListener("click", () => openProfile($("profileBtn")));
+$("closeProfile").addEventListener("click", () => $("profile").close());
+$("profile").addEventListener("click", (e) => { if (e.target === $("profile")) $("profile").close(); });
+$("profile").addEventListener("close", () => { const t = $("profile")._trigger; if (t && document.contains(t)) t.focus(); });
+$("closeCard").addEventListener("click", () => $("cardDlg").close());
+$("cardDlg").addEventListener("click", (e) => { if (e.target === $("cardDlg")) $("cardDlg").close(); });
+$("cardDlg").addEventListener("close", () => { const t = $("cardDlg")._trigger; if (t && document.contains(t)) t.focus(); });
+
 /* ---------- 입력 ---------- */
 function autosize() { const t = $("input"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 140) + "px"; }
 $("input").addEventListener("input", () => { autosize(); $("cnt").textContent = $("input").value.length; });
@@ -928,7 +1193,7 @@ $("input").addEventListener("keydown", (e) => {
 $("send").addEventListener("click", () => send());
 $("closePanel").addEventListener("click", closePanel);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open) closePanel();
+  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open) closePanel();
 });
 init();
 </script>

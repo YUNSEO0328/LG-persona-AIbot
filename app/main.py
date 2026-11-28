@@ -13,8 +13,9 @@ from fastapi.staticfiles import StaticFiles
 load_dotenv()
 
 from .errors import ProviderError  # noqa: E402
+from .knowledge_base import load_knowledge_base  # noqa: E402
 from .providers import get_provider  # noqa: E402  (load_dotenv 이후에 불러와야 함)
-from .schemas import Answer, AppConfig, ChatRequest  # noqa: E402
+from .schemas import Answer, AppConfig, ChatRequest, ProfileResponse  # noqa: E402
 
 BASE_DIR = Path(__file__).parent
 STATIC_DIR = BASE_DIR / "static"
@@ -43,6 +44,40 @@ def health():
 @app.get("/api/config", response_model=AppConfig)
 def get_config():
     return provider.config()
+
+
+def _collect_ids(node, out: set):
+    """프로필 안의 근거 ID(sources, a_source, b_source)를 모두 모은다."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k == "sources" and isinstance(v, list):
+                out.update(x for x in v if isinstance(x, str))
+            elif k in ("a_source", "b_source") and isinstance(v, str):
+                out.add(v)
+            else:
+                _collect_ids(v, out)
+    elif isinstance(node, list):
+        for x in node:
+            _collect_ids(x, out)
+
+
+@app.get("/api/profile", response_model=ProfileResponse)
+def get_profile():
+    """페르소나 프로필 상세 화면. 응답 모드(sample/openai)와 무관하게 지식베이스 파일에서 읽는다."""
+    kb = load_knowledge_base()
+    if not kb.profile:
+        return ProfileResponse(available=False)
+    ids: set = set()
+    _collect_ids(kb.profile, ids)
+    mix: dict[str, int] = {}
+    for c in kb.cards:
+        mix[c["type"]] = mix.get(c["type"], 0) + 1
+    return ProfileResponse(
+        available=True,
+        profile=kb.profile,
+        sources={i: kb.sources[i] for i in sorted(ids) if i in kb.sources},
+        evidence_mix=mix,
+    )
 
 
 @app.post("/api/chat", response_model=Answer)

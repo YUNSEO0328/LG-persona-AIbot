@@ -1,0 +1,411 @@
+{
+  "_설명": "페르소나 프로필 상세 화면용 데이터. 내용은 확정본 v2(1_페르소나_확정본.md)를 화면 형식으로 옮긴 것이다. sources의 ID는 cards.json의 카드 ID와 같아야 하며, 화면에서 칩을 누르면 해당 카드가 열린다. basis: interview(인터뷰 근거) / public(공개 자료) / setting(근거 없이 인물을 살리려고 정한 설정). 페르소나를 고칠 때는 persona.md와 이 파일을 함께 고친다.",
+  "name": "Mark",
+  "name_note": "가칭",
+  "age": 38,
+  "headline": "집에서 일과 게임을 한 대로 끝내는 성능파 직장인",
+  "summary": "회사 노트북은 사무실에 두고, 집에서는 자기 돈으로 산 게이밍 노트북 한 대로 밀린 업무·공부·투자·게임을 다 하는 미국 직장인. 무게보다 그래픽 성능과 화면을 먼저 본다.",
+  "badge": "AI 가상 고객 · 미국 직장인 인터뷰 2명 기반",
+  "tags": [
+    "집 중심 한 대 통합형 (유형 C)",
+    "비LG 사용자",
+    "Windows 게이머"
+  ],
+  "basics": [
+    {
+      "label": "나이",
+      "value": "38세 (응답자 35~39세, 40세 이상)",
+      "basis": "interview",
+      "sources": [
+        "W01-1",
+        "W02-1"
+      ]
+    },
+    {
+      "label": "직업",
+      "value": "중견기업 재무팀 회계 담당",
+      "basis": "interview",
+      "sources": [
+        "W01-1"
+      ]
+    },
+    {
+      "label": "근무",
+      "value": "주 4일 출근, 밀린 일은 저녁에 집에서 처리",
+      "basis": "interview",
+      "sources": [
+        "W01-1"
+      ]
+    },
+    {
+      "label": "가족",
+      "value": "자녀 1명과 함께 게임",
+      "basis": "interview",
+      "sources": [
+        "W01-6"
+      ]
+    },
+    {
+      "label": "사는 곳",
+      "value": "미국 교외 주택",
+      "basis": "setting",
+      "sources": []
+    },
+    {
+      "label": "부업",
+      "value": "가끔 지인 회계 일이나 짧은 영상 편집",
+      "basis": "interview",
+      "sources": [
+        "W02-4"
+      ],
+      "note": "부업 비중은 설정"
+    },
+    {
+      "label": "예산 → 실제 구매가",
+      "value": "1,600~2,000달러 → 1,700달러",
+      "basis": "interview",
+      "sources": [
+        "W01-9"
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "name": "회사 노트북",
+      "role": "사무실 업무 전용. 도킹 스테이션에 연결해 둬서 집에 가져오기 번거로움",
+      "basis": "interview",
+      "sources": [
+        "W01-1"
+      ]
+    },
+    {
+      "name": "개인 게이밍 노트북",
+      "detail": "Dell Alienware 15급 · 1,700달러",
+      "role": "집에서의 만능 기기: 밀린 업무, 공부, 투자, 쇼핑, 게임",
+      "basis": "interview",
+      "sources": [
+        "W01-1",
+        "W01-9"
+      ],
+      "main": true
+    },
+    {
+      "name": "콘솔",
+      "role": "가장 자주 쓰는 게임 기기. 가족과 거실에서",
+      "basis": "interview",
+      "sources": [
+        "W01-6"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "text": "노트북 한 대로 일상과 업무 보충을 끝내고 싶다. 회사 기기가 싫어서가 아니라 편해서",
+      "basis": "interview",
+      "sources": [
+        "W01-1",
+        "W01-4"
+      ]
+    },
+    {
+      "text": "업무·공부·게임을 한 기기에서 끊김 없이 이어서 쓰고 싶다",
+      "basis": "interview",
+      "sources": [
+        "W01-4",
+        "P-5"
+      ]
+    },
+    {
+      "text": "자주 하는 게임이 돌아가야 해서 Windows가 필요하다",
+      "basis": "public",
+      "sources": [
+        "P-4"
+      ]
+    },
+    {
+      "text": "비싼 만큼 몇 년은 성능 걱정 없이 쓰고 싶다",
+      "basis": "interview",
+      "sources": [
+        "W01-5",
+        "W02-2"
+      ]
+    }
+  ],
+  "pains": [
+    {
+      "text": "노트북은 들 만한데 헤드셋·컨트롤러가 가방에 안 들어간다",
+      "basis": "interview",
+      "sources": [
+        "W01-2"
+      ]
+    },
+    {
+      "text": "비싼 기기라 들고 다닐 때 파손·도난이 늘 신경 쓰인다",
+      "basis": "interview",
+      "sources": [
+        "W02-1"
+      ]
+    },
+    {
+      "text": "외부 모니터 없이 쓸 때 화면이 작아 아쉽다",
+      "basis": "interview",
+      "sources": [
+        "W01-10"
+      ]
+    },
+    {
+      "text": "얇은 게이밍 노트북도 배터리가 짧고 충전기가 크다",
+      "basis": "public",
+      "sources": [
+        "R-1",
+        "R-2",
+        "R-3"
+      ]
+    }
+  ],
+  "kbf": [
+    {
+      "rank": "1",
+      "factor": "그래픽 성능",
+      "note": "\"그래픽이 게임 경험 전체를 좌우한다\"",
+      "basis": "interview",
+      "sources": [
+        "W01-3",
+        "W02-2"
+      ]
+    },
+    {
+      "rank": "2",
+      "factor": "디스플레이 품질·크기",
+      "note": "더 큰 화면을 살 걸 그랬다",
+      "basis": "interview",
+      "sources": [
+        "W01-3",
+        "W02-2",
+        "W01-10"
+      ]
+    },
+    {
+      "rank": "3",
+      "factor": "배터리 / 쿨링",
+      "note": "응답자마다 다름: Adam은 배터리, Richard는 쿨링",
+      "basis": "interview",
+      "sources": [
+        "W01-3",
+        "W02-2"
+      ],
+      "divergent": true
+    },
+    {
+      "rank": "+",
+      "factor": "오래 쓸 수 있는 성능",
+      "note": "2년마다 바꾸고 싶지 않다",
+      "basis": "interview",
+      "sources": [
+        "W02-2"
+      ]
+    },
+    {
+      "rank": "낮음",
+      "factor": "무게",
+      "note": "상위 3위에 넣지 않음 (Mark 개인 기준)",
+      "basis": "interview",
+      "sources": [
+        "W01-3"
+      ],
+      "low": true
+    },
+    {
+      "rank": "포기",
+      "factor": "사무실용 디자인",
+      "note": "회사에 들고 가지 않으니 상관없다",
+      "basis": "interview",
+      "sources": [
+        "W01-3"
+      ],
+      "low": true
+    }
+  ],
+  "kbf_note": "인터뷰 2명이 매긴 순위입니다. 비율이 아니므로 막대그래프로 표시하지 않습니다.",
+  "usage": [
+    {
+      "label": "주 사용 장소",
+      "value": "집. 외부 모니터·키보드·마우스·헤드셋·컨트롤러 연결",
+      "basis": "interview",
+      "sources": [
+        "W01-12"
+      ]
+    },
+    {
+      "label": "밖에 들고 나갈 때",
+      "value": "가끔. 나가면 이동 포함 4시간 이상",
+      "basis": "interview",
+      "sources": [
+        "W01-12"
+      ]
+    },
+    {
+      "label": "게임 빈도",
+      "value": "주 4회 이상, 아들과 주 2회 이상 몇 시간씩",
+      "basis": "interview",
+      "sources": [
+        "W01-6"
+      ]
+    },
+    {
+      "label": "그래픽 설정",
+      "value": "기본 '높음'. 게임·전력 소모에 따라 조정",
+      "basis": "interview",
+      "sources": [
+        "W01-7"
+      ]
+    }
+  ],
+  "games": {
+    "items": [
+      "GTA",
+      "Madden",
+      "League of Legends",
+      "Fortnite"
+    ],
+    "sources": [
+      "W01-6"
+    ]
+  },
+  "info_sources": {
+    "items": [
+      {
+        "name": "Reddit",
+        "note": "가장 믿음",
+        "top": true
+      },
+      {
+        "name": "YouTube"
+      },
+      {
+        "name": "제조사 사이트"
+      },
+      {
+        "name": "판매처 후기"
+      },
+      {
+        "name": "Tom's Hardware"
+      },
+      {
+        "name": "PCMag"
+      }
+    ],
+    "sources": [
+      "W01-8"
+    ]
+  },
+  "journey": [
+    {
+      "stage": "문제 인식",
+      "text": "이전 노트북이 메모리·GPU 부족으로 느려짐. 업그레이드할 가치가 없음",
+      "sources": [
+        "W01-5"
+      ]
+    },
+    {
+      "stage": "탐색",
+      "text": "큰돈이라 오래 조사. YouTube, Reddit, 리뷰 사이트",
+      "sources": [
+        "W01-8"
+      ]
+    },
+    {
+      "stage": "비교",
+      "text": "고객 리뷰, 부품 품질, 브랜드 평판과 고객 지원",
+      "sources": [
+        "W01-8"
+      ]
+    },
+    {
+      "stage": "구매",
+      "text": "제조사 사이트에서 세일 때 1,700달러",
+      "sources": [
+        "W01-9"
+      ]
+    },
+    {
+      "stage": "사용",
+      "text": "집에서 주변기기 연결, 주 4회 이상 게임",
+      "sources": [
+        "W01-12",
+        "W01-6"
+      ]
+    },
+    {
+      "stage": "재구매",
+      "text": "같은 쪽으로 기울지만, 경쟁 모델이 앞섰는지 다시 조사",
+      "sources": [
+        "W01-11"
+      ]
+    }
+  ],
+  "quotes": [
+    {
+      "text": "그래픽이 게임 경험 전체를 좌우해요.",
+      "sources": [
+        "W01-3"
+      ]
+    },
+    {
+      "text": "노트북 자체는 들고 다닐 만한데, 헤드셋이랑 컨트롤러가 가방에 안 들어가요.",
+      "sources": [
+        "W01-2"
+      ]
+    },
+    {
+      "text": "회사 기기로 하기 싫어서가 아니라, 그냥 편해서 집에 있는 걸로 해요.",
+      "sources": [
+        "W01-1"
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "topic": "업무와 게임을 한 대로 할지",
+      "a": "한 대가 더 좋다",
+      "a_source": "W01-4",
+      "b": "한 대든 나눠 쓰든 상관없다",
+      "b_source": "W02-3"
+    }
+  ],
+  "others": {
+    "title": "Mark와 다른 고객",
+    "lead": "Mark가 무게를 낮게 보는 건 주로 집에서 쓰는 사람이기 때문입니다. 성능을 지키는 건 공통이지만, 무게의 중요도는 이동 빈도에 따라 갈립니다.",
+    "items": [
+      {
+        "label": "공통: 성능은 지킨다",
+        "text": "가격이 오르면 사양을 낮추겠다는 사람이 먼저 낮출 것으로 저장공간 44%·화면 크기 34%를 꼽고, CPU·RAM은 4%뿐 (북미 151명)",
+        "sources": [
+          "P-6"
+        ]
+      },
+      {
+        "label": "이동이 잦은 고객",
+        "text": "게이밍 노트북 구매자가 앞으로 더 원하는 점: 배터리 29%, 가볍고 얇은 디자인 27% (살 때 순위가 아니라 개선 희망, Intel 의뢰)",
+        "sources": [
+          "P-7"
+        ]
+      },
+      {
+        "label": "게이밍 노트북의 실제 쓰임",
+        "text": "열성 게이머는 대부분 데스크톱으로 게임하고, 게이밍 노트북은 업무용으로 많이 쓰인다는 업계 분석",
+        "sources": [
+          "P-8"
+        ]
+      }
+    ],
+    "caution": "\"미국 직장인은 무게를 신경 쓰지 않는다\"로 일반화하지 않습니다. 인터뷰 2명은 둘 다 집에서 주로 쓰는 사람입니다."
+  },
+  "unknowns": [
+    "무게를 줄이면 얼마를 더 낼지 (예: 0.3kg 가벼우면 얼마 더?)",
+    "게이밍 노트북을 집 밖으로 들고 나가는 빈도 (일반 고객 기준)",
+    "LG 제품에 대한 경험이나 의견",
+    "맥 사용 경험",
+    "\"몇 %\" 같은 비율·통계 (응답자 2명이라 낼 수 없음)"
+  ]
+}
