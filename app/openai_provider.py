@@ -139,11 +139,11 @@ class OpenAIProvider:
             demo_note_title="OpenAI 연결 모드",
             demo_note_body=body,
             persona_caption=(
-                "1조 페르소나 확정본 v2 · 인터뷰 2건과 공개 자료 기반 가상 고객 (이름은 가칭)"
+                ""  # 헤더 설명 문구는 표시하지 않음 (지식베이스 미연결일 때만 경고)
                 if ready
                 else "페르소나 지식베이스 미연결"
             ),
-            persona_badge="타깃 페르소나 · 확정본 v2" if ready else "타깃 페르소나 · 초안",
+            persona_badge="타깃 페르소나" if ready else "타깃 페르소나 · 초안",
             persona_quote=self._header_quote() if ready else "",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
             default_questions=default_questions,
@@ -155,7 +155,7 @@ class OpenAIProvider:
         src = self.kb.sources.get("W01-3")
         if not src or not src.quote:
             return ""
-        return f"“{src.quote}” — 인터뷰 응답자 Adam, 원문(영어)"
+        return f"“{src.quote}”"
 
     def _scenarios(self):
         """업무별 추천 질문(questions.json)이 있으면 그것을, 없으면 기본 샘플 시나리오를 씁니다."""
