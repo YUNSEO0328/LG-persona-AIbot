@@ -281,7 +281,8 @@ class OpenAIProvider:
         specs = {}
         if out.is_product:
             for k in ("weight", "price", "gpu", "screen", "battery"):
-                v = str(getattr(out, "spec_" + k, "") or "").strip()[:60]
+                v = str(getattr(out, "spec_" + k, "") or "").strip()
+                v = re.sub(r"^(weight|price|gpu|graphics|display|screen|battery|무게|가격|그래픽|화면|배터리)\s*[:：]\s*", "", v, flags=re.I)[:60]
                 if v:
                     specs[k] = v
         return IdentifyResponse(
