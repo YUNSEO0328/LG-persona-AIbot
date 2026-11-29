@@ -864,6 +864,96 @@ dialog.wide{width:min(1020px,95vw)}
 .cmp-pick .ph .i{color:var(--brand);width:17px;height:17px}
 .cmp-unk{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 @media (max-width:860px){.cmp-grid.cols2,.cmp-grid.cols3{grid-template-columns:1fr}}
+/* ===== 기획안 검토 (rv-) ===== */
+:root{--rv-ok:#1f6b3b;--rv-ok-bg:#e4f4ea;--rv-bad:#A50034;--rv-bad-bg:#fbe4eb;--rv-warn:#7a4a00;--rv-warn-bg:#fdf0d8;--rv-out:#4a5263;--rv-out-bg:#eceef3}
+.rv-in{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.rv-in .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start;margin:6px 0}
+.rv-in .row > span{font-size:13px;color:var(--sub);padding-top:8px}
+.rv-in input,.rv-in textarea{width:100%;min-width:0;font:inherit;font-size:14px;border:1px solid var(--line-strong);border-radius:10px;padding:8px 11px;outline:0;resize:vertical;line-height:1.6}
+.rv-in input:focus,.rv-in textarea:focus{border-color:#9a9da4}
+.rv-cnt{text-align:right;font-size:11.5px;color:var(--faint);margin-top:2px}
+.rv-rev{display:flex;align-items:flex-start;gap:10px;background:var(--brand-soft);border:1px solid #efc8d4;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:13.5px;color:#5a1f33;line-height:1.5}
+.rv-rev .i{color:var(--brand);flex:none;margin-top:2px}
+.rv-go2{display:flex;gap:8px;align-items:center}
+.rv-go2 .rpt-go{flex:1}
+.rv-new{flex:none;height:42px;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font-size:13.5px;font-weight:600;color:#3d3d3d}
+.rv-new:hover{border-color:#9a9da4}
+.rv-scope{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:12px;padding:12px 16px;margin-bottom:12px}
+.rv-scope .rv-sct{flex:1;min-width:240px;font-size:13px;color:var(--sub);line-height:1.55}
+.rv-scope .rv-sct b{color:var(--ink);margin-right:6px}
+.rv-fit{font-size:12px;font-weight:800;border-radius:99px;padding:3px 11px;white-space:nowrap}
+.rv-fit.fit{background:var(--rv-ok-bg);color:var(--rv-ok)}.rv-fit.partial{background:var(--rv-warn-bg);color:var(--rv-warn)}
+.rv-fit.mismatch{background:var(--rv-bad-bg);color:var(--rv-bad)}.rv-fit.unclear{background:var(--rv-out-bg);color:var(--rv-out)}
+.rv-scope .tn{width:100%;font-size:13.5px;line-height:1.55}
+.rv-sum{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.rv-sum .hl{font-size:16.5px;font-weight:800;line-height:1.45;letter-spacing:-.2px;margin-bottom:10px}
+.rv-counts{display:flex;flex-wrap:wrap;gap:6px}
+.rv-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.rv-chip b{font-weight:800}
+.rv-chip.match,.rv-chip.ok{background:var(--rv-ok-bg);color:var(--rv-ok)}
+.rv-chip.conflict,.rv-chip.bad{background:var(--rv-bad-bg);color:var(--rv-bad)}
+.rv-chip.no_evidence,.rv-chip.warn{background:var(--rv-warn-bg);color:var(--rv-warn)}
+.rv-chip.out_of_scope,.rv-chip.out{background:var(--rv-out-bg);color:var(--rv-out)}
+.rv-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.rv-draft{font-size:14.5px;line-height:2;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.rv-draft mark{background:none;color:inherit;border-radius:4px;padding:1px 2px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.rv-draft mark.match{background:#e4f4ea;box-shadow:inset 0 -2px 0 #6cbf8c}
+.rv-draft mark.conflict{background:#fbe4eb;box-shadow:inset 0 -2px 0 var(--rv-bad)}
+.rv-draft mark.no_evidence{background:#fdf0d8;box-shadow:inset 0 -2px 0 #e3a02b}
+.rv-draft mark.out_of_scope{background:#eceef3;box-shadow:inset 0 -2px 0 #8b93a6}
+.rv-draft mark:hover{filter:brightness(.96)}
+.rv-draft sup{font-size:10.5px;font-weight:800;margin-left:2px;color:var(--ink)}
+.rv-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rv-tblw{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:12px}
+.rv-tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.rv-tbl th,.rv-tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.rv-tbl thead th{background:#fafafa;font-size:12.5px;color:var(--sub);font-weight:700}
+.rv-tbl tbody tr:last-child td{border-bottom:0}
+.rv-tbl tbody tr.flash td{animation:rvFlash 1.4s ease}
+@keyframes rvFlash{0%,40%{background:#fff4f7}100%{background:transparent}}
+.rv-tbl col.c1{width:40px}.rv-tbl col.c2{width:23%}.rv-tbl col.c4{width:19%}.rv-tbl col.c5{width:206px}
+.rv-no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12.5px;font-weight:800;color:#fff;background:var(--rv-out)}
+.rv-no.match{background:#3c9a62}.rv-no.conflict{background:var(--rv-bad)}.rv-no.no_evidence{background:#d48a12}.rv-no.out_of_scope{background:#7b8294}
+.rv-q{font-weight:700;line-height:1.5}
+.rv-q.miss{font-weight:500;color:var(--faint);font-size:12.5px}
+.rv-as{font-size:12.5px;color:var(--sub);margin-top:4px;line-height:1.45}
+.rv-prev{display:inline-block;font-size:11px;font-weight:700;color:var(--sub);background:#f1f1f3;border-radius:5px;padding:0 6px;margin-top:6px}
+.rv-view .rv-chip{margin-bottom:6px}
+.rv-view .cs-line{line-height:1.55;margin:0 0 4px}
+.rv-todo{line-height:1.5;font-weight:600}
+.rv-ask{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12px;font-weight:700;color:var(--brand);border:1px solid #efc8d4;background:#fff;border-radius:8px;padding:4px 9px;text-align:left;line-height:1.35}
+.rv-ask .i{width:14px;height:14px;flex:none}
+.rv-ask:hover{background:var(--brand-soft)}
+.rv-dec{display:flex;gap:4px;flex-wrap:wrap}
+.rv-dec button{flex:1 1 auto;font-size:12px;font-weight:700;border:1px solid var(--line-strong);border-radius:8px;padding:5px 8px;background:#fff;color:#4a4d55;white-space:nowrap}
+.rv-dec button:hover{border-color:#9a9da4}
+.rv-dec button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.rv-dec button.d0[aria-pressed="true"]{background:#2f7a4c;border-color:#2f7a4c}
+.rv-dec button.d1[aria-pressed="true"]{background:#7b8294;border-color:#7b8294}
+.rv-dec button.d2[aria-pressed="true"]{background:#c27a0e;border-color:#c27a0e}
+.rv-memo{width:100%;margin-top:6px;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;outline:0}
+.rv-memo:focus{border-color:#9a9da4}
+.rv-pl{list-style:none;margin:0;padding:0}
+.rv-pl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5}
+.rv-pl li:first-child{border-top:0}
+.rv-pl .pn{font-weight:800;color:var(--sub)}
+.rv-pl .pa{font-weight:700}
+.rv-pl .pt{font-size:12.5px;color:var(--sub)}
+.rv-miss{display:flex;flex-wrap:wrap;gap:6px}
+.rv-miss span{font-size:13px;background:#fffaf0;border:1px solid #f0d49a;color:#6d4300;border-radius:99px;padding:3px 11px}
+@media (max-width:760px){
+  .rv-in .row{grid-template-columns:1fr;gap:4px}
+  .rv-in .row > span{padding-top:0}
+  .rv-tbl thead{display:none}
+  .rv-tbl,.rv-tbl tbody,.rv-tbl tr,.rv-tbl td{display:block;width:100%}
+  .rv-tbl colgroup{display:none}
+  .rv-tbl tr{border-bottom:1px solid var(--line);padding:12px 14px}
+  .rv-tbl tbody tr:last-child{border-bottom:0}
+  .rv-tbl td{border:0;padding:4px 0}
+  .rv-tbl td[data-h]::before{content:attr(data-h);display:block;font-size:11.5px;font-weight:700;color:var(--faint);margin:6px 0 2px}
+  .rv-go2{flex-wrap:wrap}
+  .rv-new{width:100%}
+}
 
 /* ===== 자료 첨부 ===== */
 #attachBtn.on{color:var(--brand);background:var(--brand-soft)}
@@ -994,6 +1084,7 @@ dialog.wide{width:min(1020px,95vw)}
     <nav aria-label="메뉴">
       <button class="nav-item active" type="button" aria-current="page"><svg class="i"><use href="#i-chat"/></svg>대화</button>
       <button class="nav-item" type="button" id="compareNav"><svg class="i"><use href="#i-columns"/></svg><span class="nv-txt">컨셉 비교<span class="nv-badge">NEW</span></span></button>
+      <button class="nav-item" type="button" id="reviewNav"><svg class="i"><use href="#i-doc"/></svg><span class="nv-txt">기획안 검토<span class="nv-badge">NEW</span></span></button>
       <div class="nav-label">활용 시나리오</div>
       <div id="useCases"></div>
     </nav>
@@ -1012,6 +1103,7 @@ dialog.wide{width:min(1020px,95vw)}
       <span class="chip mode" id="modeChip">불러오는 중</span>
       <div class="top-right">
         <button class="rptbtn cmpbtn" type="button" id="compareTop" aria-label="컨셉 비교"><svg class="i"><use href="#i-columns"/></svg><span>컨셉 비교</span></button>
+        <button class="rptbtn cmpbtn" type="button" id="reviewTop" aria-label="기획안 검토"><svg class="i"><use href="#i-doc"/></svg><span>기획안 검토</span></button>
         <button class="rptbtn" type="button" id="reportBtn"><svg class="i"><use href="#i-doc"/></svg><span>인사이트 문서</span><b id="turnCount">0</b></button>
         <button class="search soon" type="button" data-soon aria-label="검색 (준비 중)"><svg class="i"><use href="#i-search"/></svg><span>검색 (준비 중)</span><kbd>⌘ K</kbd></button>
         <button class="userbtn soon" type="button" data-soon aria-label="사용자 메뉴 (준비 중)"><span class="u"><svg class="i"><use href="#i-user"/></svg></span><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></button>
@@ -1103,6 +1195,13 @@ dialog.wide{width:min(1020px,95vw)}
     <button class="x" id="closeCard" type="button" aria-label="근거 카드 닫기"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <div class="d-body" id="cdbody"></div>
+</dialog>
+<dialog id="review" class="wide" aria-labelledby="rvtitle">
+  <div class="d-head">
+    <div><span class="chip blue">페르소나 Mark 관점 · AI 가상 고객</span><h2 id="rvtitle">고객 관점 기획안 검토</h2></div>
+    <button class="x" id="closeReview" type="button" aria-label="기획안 검토 닫기"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body rpt" id="rvbody"></div>
 </dialog>
 <dialog id="compare" class="wide" aria-labelledby="cmptitle">
   <div class="d-head">
@@ -2372,6 +2471,298 @@ $("compareTop").addEventListener("click", (e) => openCompare(e.currentTarget));
 $("closeCompare").addEventListener("click", () => $("compare").close());
 $("compare").addEventListener("click", (e) => { if (e.target === $("compare")) $("compare").close(); });
 $("compare").addEventListener("close", () => { const t = $("compare")._trigger; if (t && document.contains(t)) t.focus(); });
+/* ---------- 고객 관점 기획안 검토 ---------- */
+const RV_EXAMPLE = {
+  title: "경량 게이밍 노트북 기획안",
+  draft: "이동이 잦은 북미 직장인을 위해 경량화를 최우선으로 하고, 가격을 맞추기 위해 GPU 사양을 한 단계 낮춘다. "
+    + "무게는 1.5kg 이하를 목표로 하며, 0.3kg 가벼워지는 만큼 경쟁 제품보다 높은 가격을 받을 수 있을 것으로 본다. "
+    + "주요 판매 채널은 아마존과 제조사 사이트이며, 출시 초기에는 유튜브 리뷰어 협찬으로 인지도를 높인다.",
+};
+const VERDICT = { conflict: "근거와 충돌", no_evidence: "근거 없음 · 추가 조사", out_of_scope: "Mark 범위 밖", match: "근거와 맞음" };
+const VERDICT_ORDER = ["conflict", "no_evidence", "out_of_scope", "match"];
+const FIT = { fit: "타겟이 Mark와 맞음", partial: "타겟이 Mark와 일부 맞음", mismatch: "타겟이 Mark와 다름", unclear: "타겟이 적혀 있지 않음" };
+const PREV_ST = { resolved: ["해소", "ok"], unresolved: ["미해소", "bad"], dropped: ["기획안에서 빠짐", "out"] };
+const DECISIONS = ["반영", "보류", "추가 조사"];
+function rvState() { if (!state.rv) state.rv = { title: "", draft: "", result: null, history: [] }; return state.rv; }
+
+function openReview(trigger) {
+  renderReview();
+  $("review")._trigger = trigger; $("review").showModal();
+}
+function renderReview() {
+  const R = rvState(), b = $("rvbody"); b.textContent = "";
+  const top = el("div", "cmp-top");
+  top.append(el("p", "cmp-lead", "기획안을 붙여 넣으면 Mark의 특성과 조사 근거에 비춰 확인이 필요한 고객 가정을 짚고, 회의용 검토표로 정리합니다."));
+  const tb = el("div", "cmp-tools");
+  const ex = el("button", "abtn"); ex.type = "button"; ex.append(icon("i-spark"), document.createTextNode("예시 기획안 채우기"));
+  ex.addEventListener("click", () => { R.title = RV_EXAMPLE.title; R.draft = RV_EXAMPLE.draft; renderReview(); });
+  tb.append(ex); top.append(tb); b.append(top);
+
+  if (R.result) {
+    const rv = el("div", "rv-rev"); rv.append(icon("i-info"));
+    rv.append(el("div", "", "아래 기획안을 고친 뒤 '수정본 재검토'를 누르면, " + R.result.round + "차 검토 항목 " + R.result.items.length + "개와 담당자 결정을 함께 보내 해소된 것과 남은 것을 다시 확인합니다."));
+    b.append(rv);
+  }
+  const box = el("div", "rv-in");
+  const r1 = el("label", "row"); r1.append(el("span", "", "제목"));
+  const ti = document.createElement("input"); ti.type = "text"; ti.maxLength = 60; ti.placeholder = "예) 경량 게이밍 노트북 기획안 (선택)"; ti.value = R.title;
+  ti.addEventListener("input", () => { R.title = ti.value; }); r1.append(ti);
+  const r2 = el("label", "row"); r2.append(el("span", "", "기획안"));
+  const wrap = el("div");
+  const ta = document.createElement("textarea"); ta.id = "rvDraft"; ta.rows = 7; ta.maxLength = 6000; ta.value = R.draft;
+  ta.placeholder = "기획안 문장을 붙여 넣으세요. 예) 이동이 잦은 북미 직장인을 위해 경량화를 최우선으로 하고, 가격을 맞추기 위해 GPU 사양을 낮춘다.";
+  const cnt = el("div", "rv-cnt", R.draft.length + " / 6000");
+  ta.addEventListener("input", () => { R.draft = ta.value; cnt.textContent = ta.value.length + " / 6000"; });
+  wrap.append(ta, cnt); r2.append(wrap);
+  box.append(r1, r2); b.append(box);
+
+  const err = el("div", "cmp-err"); err.id = "rvErr"; err.hidden = true; b.append(err);
+  const go2 = el("div", "rv-go2");
+  const go = el("button", "rpt-go"); go.type = "button"; go.id = "rvGo";
+  go.append(icon("i-doc"), document.createTextNode(R.result ? "수정본 재검토 (" + (R.result.round + 1) + "차)" : "검토하기"));
+  go.addEventListener("click", () => runReview(!!R.result)); go2.append(go);
+  if (R.result) {
+    const nw = el("button", "rv-new", "처음부터 새로 검토"); nw.type = "button";
+    nw.addEventListener("click", () => runReview(false)); go2.append(nw);
+  }
+  b.append(go2);
+  b.append(el("p", "rpt-hint", "검토 기준은 집에서 노트북 한 대로 업무·게임을 하는 성능 우선 직장인 Mark입니다. PDF·문서는 내용을 복사해 붙여 넣어 주세요. 사내 기밀은 넣지 마세요."));
+  const out = el("div", "rpt-out"); out.id = "rvOut"; b.append(out);
+  if (R.result) renderReviewResult(R.result, false);
+}
+async function runReview(revise) {
+  const R = rvState(), err = $("rvErr");
+  const draft = (R.draft || "").trim();
+  if (draft.length < 15) { err.textContent = "검토할 기획안 내용을 15자 이상 입력해 주세요."; err.hidden = false; return; }
+  err.hidden = true;
+  const prev = revise && R.result ? R.result : null;
+  const go = $("rvGo"); go.disabled = true; go.lastChild.textContent = "검토 중…";
+  const out = $("rvOut"); out.textContent = "";
+  out.append(el("div", "rpt-loading", prev ? "수정본을 " + (prev.round + 1) + "차로 다시 검토하고 있습니다. (20~60초)" : "Mark의 관점에서 기획안 속 고객 가정을 짚고 있습니다. (20~60초)"));
+  const body = { title: (R.title || "").trim(), draft, round: prev ? prev.round + 1 : 1, previous: [] };
+  if (prev) body.previous = prev.items.map((it) => ({ no: it.no, quote: it.quote, assumption: it.assumption, verdict: it.verdict, todo: it.todo, decision: it._decision || "", memo: (it._memo || "").slice(0, 300) }));
+  try {
+    const r = await fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    if (!r.ok) {
+      let d = ""; try { const j = await r.json(); d = typeof j.detail === "string" ? j.detail : (Array.isArray(j.detail) && j.detail[0] ? String(j.detail[0].msg || "") : ""); } catch (_) {}
+      throw new Error(d.replace(/^Value error,\s*/, "") || "서버 오류 (" + r.status + ")");
+    }
+    const res = await r.json(); res._date = new Date();
+    if (prev) {
+      // 아직 해소되지 않은 이전 항목의 담당자 결정·메모는 이어지는 새 항목으로 옮긴다
+      const st = {}; res.prev_status.forEach((p) => { st[p.no] = p.status; });
+      res.items.forEach((it) => {
+        const old = it.prev_no ? prev.items.find((x) => x.no === it.prev_no) : null;
+        if (old && st[old.no] === "unresolved") { it._decision = old._decision || ""; it._memo = old._memo || ""; }
+      });
+      R.history = [...R.history, prev];
+    } else R.history = [];
+    R.result = res;
+    renderReview();
+    setTimeout(() => { const o = $("rvOut"); if (o) o.scrollIntoView({ block: "start", behavior: "smooth" }); }, 60);
+  } catch (e) {
+    out.textContent = ""; out.append(callout("fail", "i-warn", "검토하지 못했습니다. " + (e.message || "")));
+    go.disabled = false; go.lastChild.textContent = prev ? "수정본 재검토 (" + (prev.round + 1) + "차)" : "검토하기";
+  }
+}
+function rvCounts(V) { const c = {}; V.items.forEach((it) => { c[it.verdict] = (c[it.verdict] || 0) + 1; }); return c; }
+function rvDraftNode(V, forDoc) {
+  const d = el("div", forDoc ? "rd-draft" : "rv-draft");
+  const marks = V.items.filter((it) => it.start >= 0 && it.end > it.start).sort((a, b) => a.start - b.start);
+  let pos = 0;
+  marks.forEach((it) => {
+    if (it.start < pos) return; // 겹치는 표시는 건너뛴다
+    d.append(document.createTextNode(V.draft.slice(pos, it.start)));
+    const m = el("mark", it.verdict); m.append(document.createTextNode(V.draft.slice(it.start, it.end)), el("sup", "", String(it.no)));
+    if (!forDoc) { m.title = it.no + ". " + VERDICT[it.verdict] + " — " + it.assumption; m.addEventListener("click", () => rvJump(it.no)); }
+    d.append(m); pos = it.end;
+  });
+  d.append(document.createTextNode(V.draft.slice(pos)));
+  return d;
+}
+function rvJump(no) {
+  const tr = document.getElementById("rvRow" + no); if (!tr) return;
+  tr.scrollIntoView({ block: "center", behavior: "smooth" });
+  tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
+}
+function rvAsk(q) {
+  $("review").close();
+  $("input").value = q; autosize(); $("cnt").textContent = q.length; $("input").focus();
+  toast("Mark에게 보낼 질문을 입력창에 넣었습니다. 확인 후 보내세요.");
+}
+function renderReviewResult(V) {
+  const out = $("rvOut"); if (!out) return; out.textContent = "";
+  const srcMap = {}; V.sources.forEach((s) => { srcMap[s.id] = s; });
+  const bar = el("div", "rpt-bar"); bar.append(el("span", "rpt-ok", "검토 결과 · " + V.round + "차" + (V.is_sample ? " · 샘플" : "")));
+  const mk = (ic, label, fn) => { const x = el("button", "abtn"); x.type = "button"; x.append(icon(ic), document.createTextNode(label)); x.addEventListener("click", fn); bar.append(x); };
+  mk("i-copy", "복사", () => copyReview(V)); mk("i-doc", "Word로 저장", () => saveReviewWord(V)); mk("i-ext", "PDF로 저장", () => printReview(V));
+  out.append(bar);
+
+  const sc = el("div", "rv-scope");
+  const t = el("div", "rv-sct"); t.append(el("b", "", "검토 기준"), document.createTextNode(V.scope.replace(/^검토 기준:\s*/, ""))); sc.append(t, el("span", "rv-fit " + V.target_fit, FIT[V.target_fit]));
+  const tn = el("div", "tn"); tn.append(cmpSentence(V.target_note, srcMap, false)); sc.append(tn); out.append(sc);
+
+  const sm = el("div", "rv-sum"); sm.append(el("div", "hl", V.summary));
+  const cn = el("div", "rv-counts"), c = rvCounts(V);
+  VERDICT_ORDER.forEach((k) => { if (c[k]) { const ch = el("span", "rv-chip " + k); ch.append(document.createTextNode(VERDICT[k] + " "), el("b", "", String(c[k]))); cn.append(ch); } });
+  sm.append(cn); out.append(sm);
+
+  if (V.prev_status.length) {
+    const prev = rvState().history[rvState().history.length - 1];
+    const bx = el("div", "rv-box"); bx.append(el("div", "rpt-h", (V.round - 1) + "차 검토 항목은 어떻게 됐나"));
+    const pc = el("div", "rv-counts"); pc.style.marginBottom = "8px";
+    const cnt = { resolved: 0, unresolved: 0, dropped: 0 }; V.prev_status.forEach((p) => { cnt[p.status]++; });
+    Object.keys(PREV_ST).forEach((k) => { if (cnt[k]) { const ch = el("span", "rv-chip " + PREV_ST[k][1]); ch.append(document.createTextNode(PREV_ST[k][0] + " "), el("b", "", String(cnt[k]))); pc.append(ch); } });
+    const fresh = V.items.filter((it) => !it.prev_no).length;
+    if (fresh) { const ch = el("span", "rv-chip out"); ch.append(document.createTextNode("새로 생긴 항목 "), el("b", "", String(fresh))); pc.append(ch); }
+    bx.append(pc);
+    const ul = el("ul", "rv-pl");
+    V.prev_status.forEach((p) => {
+      const old = prev ? prev.items.find((x) => x.no === p.no) : null;
+      const li = el("li"); const mid = el("div");
+      mid.append(el("div", "pa", old ? old.assumption : "항목 " + p.no), el("div", "pt", p.note + (old && old._decision ? " · 담당자 결정: " + old._decision : "")));
+      li.append(el("span", "pn", "#" + p.no), mid, el("span", "rv-chip " + PREV_ST[p.status][1], PREV_ST[p.status][0])); ul.append(li);
+    });
+    bx.append(ul); out.append(bx);
+  }
+
+  const dr = el("div", "rv-box"); dr.append(el("div", "rpt-h", "기획안 원문 · 색칠된 부분을 누르면 해당 항목으로 이동합니다"), rvDraftNode(V, false));
+  const lg = el("div", "rv-legend"); VERDICT_ORDER.forEach((k) => lg.append(el("span", "rv-chip " + k, VERDICT[k]))); dr.append(lg); out.append(dr);
+
+  const tw = el("div", "rv-tblw"), tbl = el("table", "rv-tbl");
+  const cg = el("colgroup"); ["c1", "c2", "c3", "c4", "c5"].forEach((k) => cg.append(el("col", k))); tbl.append(cg);
+  const th = el("thead"), hr = el("tr"); ["#", "기획안 내용", "Mark 관점의 검토", "실무자가 할 일", "담당자 결정"].forEach((h) => hr.append(el("th", "", h))); th.append(hr); tbl.append(th);
+  const tbody = el("tbody");
+  V.items.forEach((it) => {
+    const tr = el("tr"); tr.id = "rvRow" + it.no;
+    const td1 = el("td"); td1.append(el("span", "rv-no " + it.verdict, String(it.no)));
+    const td2 = el("td"); td2.dataset.h = "기획안 내용";
+    td2.append(it.quote ? el("div", "rv-q", "“" + it.quote + "”") : el("div", "rv-q miss", "(원문에서 위치를 찾지 못한 항목)"));
+    td2.append(el("div", "rv-as", "가정: " + it.assumption));
+    if (it.prev_no) td2.append(el("span", "rv-prev", (V.round - 1) + "차 #" + it.prev_no + "에서 이어짐"));
+    const td3 = el("td", "rv-view"); td3.dataset.h = "Mark 관점의 검토";
+    td3.append(el("span", "rv-chip " + it.verdict, VERDICT[it.verdict]));
+    it.view.forEach((s) => td3.append(cmpSentence(s, srcMap, false)));
+    const td4 = el("td"); td4.dataset.h = "실무자가 할 일";
+    td4.append(el("div", "rv-todo", it.todo));
+    if (it.ask) { const a = el("button", "rv-ask"); a.type = "button"; a.title = "이 질문을 대화창에 넣습니다"; a.append(icon("i-chat"), document.createTextNode("Mark에게: " + it.ask)); a.addEventListener("click", () => rvAsk(it.ask)); td4.append(a); }
+    const td5 = el("td"); td5.dataset.h = "담당자 결정";
+    const dec = el("div", "rv-dec"); dec.setAttribute("role", "group"); dec.setAttribute("aria-label", it.no + "번 항목 결정");
+    DECISIONS.forEach((d, k) => {
+      const x = el("button", "d" + k, d); x.type = "button"; x.setAttribute("aria-pressed", it._decision === d ? "true" : "false");
+      x.addEventListener("click", () => { it._decision = it._decision === d ? "" : d; dec.querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", it._decision === y.textContent ? "true" : "false")); });
+      dec.append(x);
+    });
+    const memo = document.createElement("input"); memo.type = "text"; memo.className = "rv-memo"; memo.maxLength = 300; memo.placeholder = "메모 (선택)"; memo.value = it._memo || "";
+    memo.setAttribute("aria-label", it.no + "번 항목 메모"); memo.addEventListener("input", () => { it._memo = memo.value; });
+    td5.append(dec, memo);
+    tr.append(td1, td2, td3, td4, td5); tbody.append(tr);
+  });
+  tbl.append(tbody); tw.append(tbl); out.append(tw);
+
+  if (V.missing_info.length) {
+    const bx = el("div", "rv-box"); bx.append(el("div", "rpt-h", "기획안에 빠져 있어 검토하지 못한 정보"));
+    const m = el("div", "rv-miss"); V.missing_info.forEach((x) => m.append(el("span", "", x))); bx.append(m); out.append(bx);
+  }
+  if (V.downgraded) out.append(callout("warn", "i-info", "근거 카드로 확인되지 않은 문장·판정 " + V.downgraded + "개는 [AI 추정] 또는 '근거 없음'으로 낮춰 표시했습니다."));
+  out.append(el("p", "rpt-hint", V.notice));
+}
+
+const RV_DOC_CSS = `
+.rd-draft{font-size:13.5px;line-height:1.9;white-space:pre-wrap;border:1px solid #e6e6e8;border-radius:6px;padding:10px 12px}
+.rd-draft mark{color:inherit;padding:0 1px}
+.rd-draft mark.match{background:#e4f4ea}.rd-draft mark.conflict{background:#fbe4eb}.rd-draft mark.no_evidence{background:#fdf0d8}.rd-draft mark.out_of_scope{background:#eceef3}
+.rd-draft sup{font-size:10px;font-weight:800}
+.rd-v{display:inline-block;font-size:11px;font-weight:800;border-radius:4px;white-space:nowrap}
+.rd-v.match{background:#e4f4ea;color:#1f6b3b}.rd-v.conflict{background:#fbe4eb;color:#A50034}.rd-v.no_evidence{background:#fdf0d8;color:#7a4a00}.rd-v.out_of_scope{background:#eceef3;color:#4a5263}
+.rd-v.ok{background:#e4f4ea;color:#1f6b3b}.rd-v.bad{background:#fbe4eb;color:#A50034}.rd-v.out{background:#eceef3;color:#4a5263}
+.rd-scope{font-size:12.5px;color:#5c5f66;background:#fafafa;border:1px solid #e6e6e8;border-left:4px solid #A50034;border-radius:6px;padding:8px 12px;margin:0 0 6px}
+.rd-tbl td.n{text-align:center;font-weight:800}
+.rd-as{font-size:12px;color:#5c5f66;margin-top:3px}
+.rd-dec{font-weight:800}
+.rd-memo{font-size:12px;color:#5c5f66;margin-top:3px}
+`;
+function buildReviewDoc(V) {
+  const d = el("div", "rd"), srcMap = {}; V.sources.forEach((s) => { srcMap[s.id] = s; });
+  d.style.maxWidth = "none";
+  const dt = V._date || new Date();
+  const top = el("div", "rd-top"); top.append(el("b", "", "고객 관점 기획안 검토표"), document.createTextNode("  |  " + dt.toLocaleDateString("ko-KR") + " · " + V.round + "차 검토 · 페르소나 Mark 관점" + (V.is_sample ? " · 샘플" : ""))); d.append(top);
+  if (V.title) { const g = el("div", "rd-goal"); g.append(el("b", "", "기획안  "), document.createTextNode(V.title)); d.append(g); }
+  d.append(el("div", "rd-head", V.summary));
+  d.append(el("div", "rd-scope", V.scope + "  ·  " + FIT[V.target_fit]));
+  const tn = el("div", "rd-sec"); tn.append(cmpSentence(V.target_note, srcMap, true)); d.append(tn);
+  const c = rvCounts(V);
+  d.append(el("p", "", VERDICT_ORDER.filter((k) => c[k]).map((k) => VERDICT[k] + " " + c[k] + "건").join(" · ")));
+  d.append(el("h2", "", "검토표"));
+  const t = el("table", "rd-tbl"), th = el("thead"), hr = el("tr"); t.style.fontSize = "12px";
+  ["#", "기획안 내용", "Mark 관점의 검토", "실무자가 할 일", "담당자 결정"].forEach((h, k) => { const x = el("th", "", h); x.setAttribute("width", ["4%", "24%", "36%", "24%", "12%"][k]); hr.append(x); });
+  th.append(hr); t.append(th);
+  const tb = el("tbody");
+  V.items.forEach((it) => {
+    const tr = el("tr");
+    tr.append(el("td", "n", String(it.no)));
+    const a = el("td"); a.append(el("div", "", it.quote ? "“" + it.quote + "”" : "(원문 위치 미확인)"), el("div", "rd-as", "가정: " + it.assumption)); tr.append(a);
+    const b = el("td"); b.append(el("span", "rd-v " + it.verdict, " " + VERDICT[it.verdict] + " ")); it.view.forEach((s) => b.append(cmpSentence(s, srcMap, true))); tr.append(b);
+    const e = el("td"); e.append(el("div", "", it.todo)); if (it.ask) e.append(el("div", "rd-memo", "Mark에게 물어볼 것: " + it.ask)); tr.append(e);
+    const f = el("td"); f.append(el("div", "rd-dec", it._decision || "미정")); if (it._memo) f.append(el("div", "rd-memo", it._memo)); tr.append(f);
+    tb.append(tr);
+  });
+  t.append(tb); d.append(t);
+  if (V.prev_status.length) {
+    const prev = rvState().history[rvState().history.length - 1];
+    const sec = el("div", "rd-sec"); sec.append(el("h2", "", (V.round - 1) + "차 검토 항목 처리 결과"));
+    const ul = el("ul");
+    V.prev_status.forEach((p, k) => {
+      const old = prev ? prev.items.find((x) => x.no === p.no) : null;
+      const li = el("li", k < V.prev_status.length - 1 ? "kn" : ""); li.append(el("span", "rd-v " + PREV_ST[p.status][1], " " + PREV_ST[p.status][0] + " "), document.createTextNode(" #" + p.no + " " + (old ? old.assumption : "") + " — " + p.note + (old && old._decision ? " (담당자 결정: " + old._decision + ")" : "")));
+      ul.append(li);
+    });
+    sec.append(ul); d.append(sec);
+  }
+  // keepLast: 마지막 줄까지 다음 내용과 붙여, 맨 끝 안내문이 혼자 다음 쪽으로 넘어가지 않게 한다
+  const section = (title, items, cls, keepLast) => { const sec = el("div", "rd-sec"); sec.append(el("h2", "", title)); const l = el("ul", cls || ""); items.forEach((x, k) => l.append(el("li", keepLast || k < items.length - 1 ? "kn" : "", x))); sec.append(l); d.append(sec); };
+  if (V.missing_info.length) section("기획안에 빠져 있어 검토하지 못한 정보", V.missing_info);
+  const ds = el("div"), dw = el("div", !V.sources.length && !V.downgraded ? "kn" : ""); dw.append(rvDraftNode(V, true)); ds.append(el("h2", "", "검토한 기획안 원문"), dw); d.append(ds);
+  if (V.sources.length) section("참고한 근거", V.sources.map((s) => s.id + "  " + s.title + "  (등급 " + s.grade + ")"), "rd-src", true);
+  if (V.downgraded) d.append(el("div", "rd-warn", "근거 카드로 확인되지 않은 문장·판정 " + V.downgraded + "개는 [AI 추정] 또는 '근거 없음'으로 낮춰 표시했습니다."));
+  d.append(el("div", "rd-foot", V.notice + " 라벨이 [조사]인 문장만 근거 카드로 확인된 내용입니다."));
+  return d;
+}
+function reviewHtml(V) {
+  // 검토표는 열이 많아 가로 방향(A4 가로)으로 저장한다. Word는 @page WordSection1, 브라우저 인쇄는 @page size를 따른다.
+  const land = "@page{size:A4 landscape}@page WordSection1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:1.5cm 1.6cm}div.WordSection1{page:WordSection1}";
+  return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>기획안 검토표</title><style>body{margin:32px}' + DOC_CSS + CMP_DOC_CSS + RV_DOC_CSS + land + '</style></head><body><div class="WordSection1">' + buildReviewDoc(V).outerHTML + "</div></body></html>";
+}
+function saveReviewWord(V) {
+  const blob = new Blob(["﻿", reviewHtml(V)], { type: "application/msword" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = docFileName("doc").replace("인사이트문서", "기획안검토표_" + V.round + "차"); document.body.append(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); toast("Word 파일을 저장했습니다");
+}
+function printReview(V) {
+  const f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0"; document.body.append(f);
+  const w = f.contentWindow; w.document.open(); w.document.write(reviewHtml(V).replace("body{margin:32px}", "@page{margin:14mm}body{margin:0}")); w.document.close();
+  setTimeout(() => { w.focus(); w.print(); setTimeout(() => f.remove(), 2000); }, 300);
+}
+async function copyReview(V) {
+  const L = ["고객 관점 기획안 검토표 (" + (V._date || new Date()).toLocaleDateString("ko-KR") + " · " + V.round + "차 · 페르소나 Mark 관점)"];
+  if (V.title) L.push("기획안: " + V.title);
+  L.push("", V.summary, V.scope + " / " + FIT[V.target_fit]);
+  V.items.forEach((it) => {
+    L.push("", it.no + ". [" + VERDICT[it.verdict] + "] " + (it.quote ? "“" + it.quote + "”" : "(원문 위치 미확인)"), "   가정: " + it.assumption);
+    it.view.forEach((s) => L.push("   - " + stripMd(s.text) + " [" + LAB_KO[s.label] + (s.source_ids.length ? " " + s.source_ids.join(",") : "") + "]"));
+    L.push("   할 일: " + it.todo, "   담당자 결정: " + (it._decision || "미정") + (it._memo ? " (" + it._memo + ")" : ""));
+  });
+  if (V.missing_info.length) { L.push("", "[빠진 정보]"); V.missing_info.forEach((x) => L.push("- " + x)); }
+  L.push("", "※ " + V.notice);
+  const text = L.join("\n");
+  try { await navigator.clipboard.writeText(text); toast("검토표를 복사했습니다"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; document.body.append(ta); ta.select(); try { document.execCommand("copy"); toast("검토표를 복사했습니다"); } catch (_) { toast("복사하지 못했습니다"); } ta.remove(); }
+}
+$("reviewNav").addEventListener("click", (e) => openReview(e.currentTarget));
+$("reviewTop").addEventListener("click", (e) => openReview(e.currentTarget));
+$("closeReview").addEventListener("click", () => $("review").close());
+$("review").addEventListener("click", (e) => { if (e.target === $("review")) $("review").close(); });
+$("review").addEventListener("close", () => { const t = $("review")._trigger; if (t && document.contains(t) && !document.activeElement.isSameNode($("input"))) t.focus(); });
 
 /* ---------- 자료 첨부 ---------- */
 const ATTACH_OK = { "application/pdf": "pdf", "image/png": "image", "image/jpeg": "image", "image/webp": "image", "text/plain": "text" };
@@ -2501,7 +2892,7 @@ $("input").addEventListener("keydown", (e) => {
 $("send").addEventListener("click", () => send());
 $("closePanel").addEventListener("click", closePanel);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open && !$("compare").open && !$("report").open) closePanel();
+  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open && !$("compare").open && !$("review").open && !$("report").open) closePanel();
 });
 init();
 </script>

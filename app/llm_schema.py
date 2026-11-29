@@ -73,6 +73,31 @@ class LLMReport(BaseModel):
     followups: list[str]
 
 
+class LLMReviewItem(BaseModel):
+    quote: str  # 기획안 원문 그대로
+    assumption: str
+    verdict: Literal["match", "conflict", "no_evidence", "out_of_scope"]
+    view: list[LLMSentence]
+    todo: str
+    ask: str
+    prev_no: int  # 재검토 때 같은 가정인 이전 항목 번호, 새 항목이면 0
+
+
+class LLMPrevStatus(BaseModel):
+    no: int
+    status: Literal["resolved", "unresolved", "dropped"]
+    note: str
+
+
+class LLMReview(BaseModel):
+    target_fit: Literal["fit", "partial", "mismatch", "unclear"]
+    target_note: LLMSentence
+    summary: str
+    items: list[LLMReviewItem]
+    missing_info: list[str]
+    prev_status: list[LLMPrevStatus]
+
+
 class LLMOutput(BaseModel):
     kind: Literal["answered", "unknown"]
     conclusion: LLMAnswerSentence
