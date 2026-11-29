@@ -538,6 +538,242 @@ dialog.wide{width:min(1020px,95vw)}
 @media (max-width:900px){.pright{flex-wrap:wrap;gap:8px;justify-content:flex-start}.pfbtn,.badge,.status{white-space:nowrap}}
 @media (max-width:520px){.pright .badge{display:none}}
 
+/* ===== 페르소나 프로필 · 탭형 (pt-) ===== */
+:root{--pt-red:#A50034;--pt-deep:#8a1538;--pt-rose:#d17a93;--pt-pink:#e7b3c2;--pt-pale:#f6e4ea;--pt-blush:#fbf1f4;--pt-line:#f0dfe5;--pt-gray:#8a8a92;--pt-ink:#1d1a1c;--pt-sub:#6f666a}
+#profile.wide{width:min(1060px,95vw)}
+#profile .d-head{border-bottom:0;padding-bottom:6px}
+#profile .d-head .chip.blue{background:#f2eef0;color:#4a4346;border-color:transparent}
+.d-body.pf{background:#fff;padding:0 26px 30px}
+.pt-hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) 270px;gap:26px;align-items:center;margin:10px 0 8px;padding:28px 28px;border-radius:24px;overflow:hidden;background:#fff;border:1px solid var(--pt-line);box-shadow:0 10px 30px rgba(165,0,52,.06)}
+.pt-hero::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 90% at 8% 20%,#f8dde6 0%,rgba(248,221,230,0) 70%),radial-gradient(50% 70% at 40% 110%,#fbe9ef 0%,rgba(251,233,239,0) 70%)}
+.pt-hero > *{position:relative;z-index:1}
+.pt-photo{width:150px;height:150px;border-radius:50%;padding:6px;background:#fff;box-shadow:0 12px 30px rgba(165,0,52,.16)}
+.pt-photo .avatar{width:100%;height:100%}
+.pt-badge{display:inline-block;font-size:12.5px;font-weight:600;color:#5c4f54;background:rgba(255,255,255,.75);border:1px solid #ead2da;border-radius:999px;padding:4px 14px;margin-bottom:12px}
+.d-body .pt-name{margin:0;font-size:42px;font-weight:800;letter-spacing:-1px;line-height:1.05;color:var(--pt-ink)}
+.d-body .pt-name small{font-size:17px;font-weight:500;color:var(--pt-gray);margin-left:12px;letter-spacing:0}
+.pt-hl{margin:12px 0 6px;font-size:20px;font-weight:700;color:var(--pt-ink);line-height:1.4;letter-spacing:-.3px}
+.pt-quote{margin:0 0 16px;font-size:15.5px;color:#8e7c83;font-style:italic}
+.pt-tags{display:flex;flex-wrap:wrap;gap:8px}
+.pt-tag{font-size:13.5px;border:1px solid #e9cfd8;background:rgba(255,255,255,.85);border-radius:999px;padding:5px 13px;color:#3a3336}
+.pt-facts{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:4px;background:rgba(255,255,255,.8);border-left:1px solid var(--pt-line);padding:4px 0 4px 26px}
+.pt-fact{display:grid;grid-template-columns:28px 70px minmax(0,1fr);align-items:center;gap:10px;padding:9px 0;font-size:15px}
+.pt-fact .i{width:23px;height:23px;color:var(--pt-deep);stroke-width:1.9}
+.pt-fact span{color:#5f575b}
+.pt-fact b{font-weight:600;color:var(--pt-ink);white-space:nowrap}
+.pt-set{font-style:normal;font-size:10.5px;font-weight:700;color:#7b7e86;background:#f1f1f3;border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.pt-tabs{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:16px 0 18px;background:#fff}
+.pt-tab{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:16px;border:1.5px solid transparent;background:var(--pt-blush);font:inherit;font-size:16.5px;font-weight:600;color:#3f383b;cursor:pointer;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+.pt-tab .i{width:21px;height:21px}
+.pt-tab:hover{background:#f7e4ea}
+.pt-tab[aria-selected="true"]{background:#fff;border-color:var(--pt-red);color:var(--pt-red);font-weight:800;box-shadow:0 6px 16px rgba(165,0,52,.1)}
+.pt-tab:focus-visible{outline:2px solid var(--pt-red);outline-offset:2px}
+.pt-panel:focus{outline:none}
+.pt-panel.in{animation:ptIn .3s ease}
+@keyframes ptIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pt-ph{display:flex;align-items:flex-start;gap:14px;margin:4px 4px 20px}
+.pt-ph > .i{width:34px;height:34px;color:var(--pt-deep);flex:none;margin-top:1px}
+.pt-ph h3{margin:0;font-size:24px;font-weight:800;color:var(--pt-ink);letter-spacing:-.4px}
+.pt-ph p{margin:4px 0 0;font-size:15px;color:var(--pt-sub)}
+.pt-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+.pt-card{grid-column:span 6;background:#fff;border:1px solid var(--pt-line);border-radius:22px;padding:24px 26px;box-shadow:0 8px 26px rgba(165,0,52,.05);min-width:0;display:flex;flex-direction:column}
+.pt-card.w5{grid-column:span 5}.pt-card.w7{grid-column:span 7}.pt-card.w12{grid-column:1/-1}
+.pt-card.soft{background:linear-gradient(135deg,#fcf0f4,#fbe6ed);border-color:#f3d6df}
+.pt-card h4{margin:0 0 20px;display:flex;align-items:center;gap:10px;font-size:18.5px;font-weight:800;color:var(--pt-ink);letter-spacing:-.2px}
+.pt-card h4 > .i{width:24px;height:24px;color:var(--pt-deep);stroke-width:2}
+.pt-card .sub{font-size:14px;color:#a0566e;margin:-12px 0 20px}
+.pt-ev{margin-left:auto;display:flex;align-items:center;gap:4px}
+.pt-ev .srcpill{font-size:10.5px;font-weight:600;border-color:#ecd5dd;color:#b0758a;background:#fff;margin:0;line-height:1.7}
+.pt-ev .srcpill:hover{border-color:var(--pt-red);color:var(--pt-red)}
+.pt-ev [hidden]{display:none!important}
+.pt-ev .srcpill{white-space:nowrap}
+.pt-card h4{flex-wrap:wrap;row-gap:8px}
+.pt-card h4 .tt{white-space:nowrap}
+.pt-ev .evmore{font:inherit;font-size:10.5px;font-weight:700;color:#b0758a;background:none;border:0;cursor:pointer;padding:0 2px}
+.pt-foot{font-size:13px;color:var(--pt-gray);margin-top:auto;padding-top:16px}
+/* 주요 특성 · 기본 정보 */
+.pt-basic{display:grid;grid-template-columns:1fr 1px 1.1fr;gap:24px;flex:1}
+.pt-basic .vl{background:var(--pt-line)}
+.pt-kv{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.pt-kv span{display:block;font-size:14px;color:var(--pt-sub);margin-bottom:3px}
+.pt-kv b{display:block;font-size:22px;font-weight:800;color:var(--pt-ink);letter-spacing:-.3px;line-height:1.2}
+.pt-kv .big b{font-size:44px;letter-spacing:-1px;line-height:1}
+.pt-pills{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.pt-pills > span{font-size:14px;color:var(--pt-sub);margin-bottom:2px}
+.pt-pill{font-size:15px;font-weight:600;color:#4a2532;background:var(--pt-pale);border-radius:999px;padding:9px 18px}
+/* 구매 결정 요인 */
+.pt-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.pt-rank li{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;gap:14px}
+.pt-rank .md{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--pt-red)}
+.pt-rank .r2 .md{background:var(--pt-rose)}
+.pt-rank .r3 .md{background:var(--pt-pink);color:#5b1028}
+.pt-rank .r4 .md{background:#fff;color:var(--pt-red);border:2px dashed var(--pt-pink)}
+.pt-rank .tx b{display:block;font-size:16.5px;font-weight:800;color:var(--pt-ink);line-height:1.35}
+.pt-rank .r1 .tx b{font-size:18px}
+.pt-rank .tx span{display:block;font-size:13.5px;color:var(--pt-sub);line-height:1.45;margin-top:2px}
+.pt-div{font-style:normal;font-size:11px;font-weight:700;color:#8a4b00;background:#fdf0d8;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.pt-lows{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--pt-line)}
+.pt-lows .lb{width:100%;font-size:13px;color:var(--pt-gray);font-weight:600}
+.pt-low{display:inline-flex;align-items:center;gap:7px;background:#f5f4f6;border-radius:999px;padding:7px 14px;font-size:14px;color:#62656c}
+.pt-low .i{width:16px;height:16px}
+.pt-low small{font-size:12px;color:#9a9ca3}
+/* 예산 */
+.pt-price b.big{display:block;font-size:46px;font-weight:800;letter-spacing:-1.5px;line-height:1;color:var(--pt-ink)}
+.pt-price .cap{font-size:14.5px;color:#a0566e;margin:8px 0 0}
+.pt-slider{position:relative;height:62px;margin:28px 6px 0}
+.pt-slider .tr{position:absolute;left:0;right:0;top:12px;height:14px;border-radius:99px;background:#f6edf0}
+.pt-slider .bd{position:absolute;top:12px;height:14px;border-radius:99px;background:linear-gradient(90deg,#e7b3c2,#d98ea5)}
+.pt-slider .th{position:absolute;top:7px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:var(--pt-red);box-shadow:0 0 0 4px #fff,0 3px 10px rgba(165,0,52,.35)}
+.pt-slider .tk{position:absolute;top:40px;font-size:13.5px;color:var(--pt-gray);white-space:nowrap}
+.pt-slider .tk.r{transform:translateX(-100%)}
+.pt-slider .rg{position:absolute;top:38px;transform:translateX(-50%);font-size:15.5px;font-weight:800;color:var(--pt-ink);white-space:nowrap}
+/* 구매 성향 요약 */
+.pt-traits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;align-items:center}
+.pt-trait{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 12px;border-left:1px solid var(--pt-line)}
+.pt-trait:first-child{border-left:0}
+.pt-trait > .i{width:34px;height:34px;color:var(--pt-deep);stroke-width:1.8;margin-bottom:4px}
+.pt-trait b{font-size:17px;font-weight:800;color:var(--pt-ink)}
+.pt-trait p{margin:0;font-size:14px;color:var(--pt-sub);line-height:1.55;word-break:keep-all}
+/* 한마디 띠 */
+.pt-strip{grid-column:1/-1;display:flex;align-items:center;gap:18px;border-radius:22px;padding:20px 26px;background:linear-gradient(135deg,#fcf0f4,#fbe6ed);border:1px solid #f3d6df}
+.pt-strip > .i{width:28px;height:28px;color:var(--pt-deep);flex:none}
+.pt-strip b{flex:none;font-size:17px;font-weight:800;color:var(--pt-ink)}
+.pt-strip .qs{display:flex;flex-wrap:wrap;gap:10px 22px;flex:1;min-width:0}
+.pt-strip .qs span{font-size:15px;color:#3a2a30;line-height:1.5}
+.pt-strip .qs span::before{content:"“";color:var(--pt-red);font-weight:800;margin-right:2px}
+.pt-strip .qs span::after{content:"”";color:var(--pt-red);font-weight:800;margin-left:2px}
+/* 라이프스타일 */
+.pt-env{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));flex:1;align-items:center}
+.pt-env > div{text-align:center;padding:0 10px;border-left:1px dashed var(--pt-line);display:flex;flex-direction:column;align-items:center;gap:6px}
+.pt-env > div:first-child{border-left:0}
+.pt-env .i{width:36px;height:36px;color:var(--pt-deep);stroke-width:1.8;margin-bottom:6px}
+.pt-env span{font-size:14px;color:var(--pt-sub)}
+.pt-env b{font-size:24px;font-weight:800;letter-spacing:-.4px;color:var(--pt-ink)}
+.pt-week{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center}
+.pt-week .row{display:grid;grid-template-columns:92px minmax(0,1fr) 54px;gap:14px;align-items:center}
+.pt-week .k{font-size:15px;font-weight:600;color:#3a3336}
+.pt-week .dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.pt-week .dots i{height:30px;border-radius:8px;background:#f6edf0}
+.pt-week .dots i.on{background:linear-gradient(180deg,#c2335f,var(--pt-red))}
+.pt-week .dots i.plus{background:repeating-linear-gradient(135deg,#f3cfdb 0 4px,#fff 4px 8px);box-shadow:inset 0 0 0 1px var(--pt-pink)}
+.pt-week b{font-size:18px;font-weight:800;text-align:right;color:var(--pt-ink)}
+.pt-dev{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;align-items:center}
+.pt-dev .lap{width:170px;height:auto;filter:drop-shadow(0 10px 14px rgba(60,20,30,.18))}
+.pt-dev b{display:block;font-size:22px;font-weight:800;color:var(--pt-ink);letter-spacing:-.3px}
+.pt-dev .det{font-size:14px;font-weight:700;color:var(--pt-red);margin:4px 0 6px}
+.pt-dev p{margin:0;font-size:14.5px;color:var(--pt-sub);line-height:1.55}
+.pt-devs2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pt-devs2 > div{display:flex;align-items:center;gap:10px;background:#f8f6f7;border-radius:14px;padding:11px 14px;font-size:13.5px;color:var(--pt-sub);line-height:1.4}
+.pt-devs2 .i{width:22px;height:22px;color:#8d8f96;flex:none}
+.pt-devs2 .tx b{display:block;font-size:14.5px;color:#3a3336}
+.pt-conn{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px;color:var(--pt-gray)}
+.pt-conn em{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--pt-line);border-radius:999px;padding:4px 10px;color:#4a4346;font-size:13px}
+.pt-conn em .i{width:15px;height:15px;color:var(--pt-deep)}
+.pt-checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px;flex:1;justify-content:center}
+.pt-checks li{display:flex;align-items:flex-start;gap:12px;font-size:15.5px;line-height:1.55;color:#2f272b}
+.pt-checks li::before{content:"";flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--pt-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.pt-checks.two{display:grid;grid-template-columns:1fr 1fr;gap:16px 28px}
+/* 관심사 */
+.pt-games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pt-game{display:flex;align-items:center;gap:12px;background:var(--pt-blush);border-radius:16px;padding:16px 18px;font-size:16px;font-weight:700;color:var(--pt-ink);min-width:0}
+.pt-game .i{width:24px;height:24px;color:var(--pt-deep);flex:none}
+.pt-freq{display:flex;gap:22px;margin-top:20px;padding-top:16px;border-top:1px dashed var(--pt-line)}
+.pt-freq div{display:flex;align-items:baseline;gap:8px}
+.pt-freq b{font-size:24px;font-weight:800;color:var(--pt-red);letter-spacing:-.4px}
+.pt-freq span{font-size:14px;color:var(--pt-sub)}
+.pt-top{display:flex;align-items:center;gap:16px;border-radius:18px;padding:18px 20px;background:linear-gradient(120deg,var(--pt-red),#c93a67);color:#fff;margin-bottom:16px;box-shadow:0 10px 22px rgba(165,0,52,.22)}
+.pt-top .i{width:30px;height:30px;flex:none}
+.pt-top small{display:block;font-size:13px;opacity:.85}
+.pt-top b{font-size:24px;font-weight:800}
+.pt-srcs{display:flex;flex-wrap:wrap;gap:8px}
+.pt-srcs span{font-size:14.5px;font-weight:600;color:#4a4346;border:1px solid var(--pt-line);border-radius:999px;padding:7px 15px}
+/* 구매 성향 */
+.pt-flow{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.pt-flow::before{content:"";position:absolute;left:calc(100%/12);right:calc(100%/12);top:23px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--pt-pale),var(--pt-red))}
+.pt-step{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pt-step .n{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:17px;color:var(--pt-red);background:#fff;border:2px solid var(--pt-pink)}
+.pt-step.buy .n{background:var(--pt-red);border-color:var(--pt-red);color:#fff;box-shadow:0 6px 16px rgba(165,0,52,.3)}
+.pt-step b{font-size:16px;font-weight:800;color:var(--pt-ink)}
+.pt-step p{margin:0;font-size:13.5px;color:var(--pt-sub);line-height:1.55}
+.pt-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pt-chart h5{margin:0;font-size:16px;font-weight:800;color:var(--pt-ink)}
+.pt-chart .cs{font-size:13.5px;color:#a0566e;margin:4px 0 16px}
+.pt-bar{display:grid;grid-template-columns:118px minmax(0,1fr) 44px;align-items:center;gap:12px;padding:6px 0}
+.pt-bar .bl{font-size:14.5px;color:#3a3336;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pt-bar .bt{height:16px;border-radius:99px;background:#f6edf0;overflow:hidden}
+.pt-bar .bf{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#efc9d5,#e1a2b6);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.pt-bar.hl .bf{background:linear-gradient(90deg,#c2335f,var(--pt-red))}
+.pt-bar.hl .bl{font-weight:800;color:var(--pt-ink)}
+.pt-bar .bv{font-size:15px;font-weight:600;color:#4a4346}
+.pt-bar.hl .bv{font-weight:800;color:var(--pt-red)}
+.pt-take{margin:14px 0 0;font-size:14.5px;font-weight:700;color:var(--pt-red)}
+.pt-src2{font-size:12.5px;color:var(--pt-gray);margin-top:4px}
+.pt-mkt{font-style:normal;font-weight:600;font-size:12.5px;font-weight:700;color:#6b6e75;background:#f3f3f5;border-radius:999px;padding:4px 12px;margin-left:4px}
+/* 추천 포인트 */
+.pt-hints{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pt-hint{border-radius:18px;padding:18px 20px;background:var(--pt-blush);display:flex;flex-direction:column;gap:10px}
+.pt-hint .pn{font-size:13.5px;color:#8b6f78;display:flex;gap:8px;align-items:flex-start;line-height:1.5}
+.pt-hint .pn .i{width:16px;height:16px;flex:none;margin-top:2px;color:#b0758a}
+.pt-hint .hn{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;font-weight:700;color:#2f1a22;line-height:1.5}
+.pt-hint .hn .i{width:22px;height:22px;flex:none;color:var(--pt-red);margin-top:1px}
+.pt-ai{font-style:normal;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#6b6e75;background:#f1f1f3;border-radius:999px;padding:3px 10px;margin-left:6px}
+.pt-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch}
+.pt-vs .s{border-radius:18px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--pt-blush)}
+.pt-vs .s small{font-size:13px;color:var(--pt-sub);font-weight:600}
+.pt-vs .s b{font-size:17px;font-weight:800;line-height:1.4;color:var(--pt-ink)}
+.pt-vs .v{align-self:center;font-size:14px;font-weight:800;color:var(--pt-pink)}
+.pt-topic{font-size:15px;font-weight:700;color:#3a3336;margin:-6px 0 14px}
+.pt-caution{margin-top:16px;font-size:13.5px;color:#7a5a12;background:#fff8e8;border-radius:14px;padding:12px 14px;line-height:1.55}
+.pt-unk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
+.pt-unk li{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.45;color:#3a3336}
+.pt-unk li::before{content:"?";flex:none;width:26px;height:26px;border-radius:50%;background:#fdf0d8;color:#8a4b00;font-size:13px;font-weight:800;display:grid;place-items:center}
+.pt-donut{display:flex;align-items:center;gap:22px;flex:1}
+.pt-donut svg{flex:none;width:140px;height:140px}
+.pt-donut ul{list-style:none;margin:0;padding:0;flex:1;font-size:15px}
+.pt-donut li{display:flex;align-items:center;gap:10px;padding:8px 0}
+.pt-donut li i{width:12px;height:12px;border-radius:4px;flex:none}
+.pt-donut li b{margin-left:auto;font-weight:800}
+@media (max-width:900px){
+  .pt-hero{grid-template-columns:auto minmax(0,1fr);gap:22px}
+  .pt-facts{grid-column:1/-1;border-left:0;border-top:1px solid var(--pt-line);padding:12px 0 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+  .pt-card,.pt-card.w5,.pt-card.w7{grid-column:1/-1}
+  .pt-flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+  .pt-flow::before{display:none}
+  .pt-tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -26px;padding:14px 26px 16px}
+  .pt-tabs::-webkit-scrollbar{display:none}
+  .pt-tab{flex:none;padding:0 20px;height:50px;font-size:15.5px}
+}
+@media (max-width:600px){
+  .d-body.pf{padding:0 14px 22px}
+  .pt-hero{grid-template-columns:1fr;justify-items:start;padding:22px 20px;gap:16px}
+  .pt-photo{width:110px;height:110px}
+  .d-body .pt-name{font-size:34px}
+  .pt-hl{font-size:18px}
+  .pt-facts{grid-template-columns:1fr;justify-self:stretch}
+  .pt-tabs{margin:0 -14px;padding:12px 14px 14px}
+  .pt-tab{height:46px;font-size:15px;padding:0 16px}
+  .pt-card{padding:20px 18px}
+  .pt-basic{grid-template-columns:1fr;gap:18px}
+  .pt-basic .vl{display:none}
+  .pt-traits{grid-template-columns:1fr;gap:18px}
+  .pt-trait{border-left:0}
+  .pt-env > div{padding:0 4px}
+  .pt-env .i{width:28px;height:28px;margin-bottom:2px}
+  .pt-env span{font-size:12.5px}
+  .pt-env b{font-size:17px}
+  .pt-strip{flex-direction:column;align-items:flex-start;gap:10px;padding:18px}
+  .pt-dev{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .pt-devs2,.pt-games,.pt-charts,.pt-hints,.pt-unk,.pt-checks.two{grid-template-columns:1fr}
+  .pt-flow{grid-template-columns:1fr 1fr}
+  .pt-week .row{grid-template-columns:76px minmax(0,1fr) 46px;gap:10px}
+  .pt-week .dots i{height:24px}
+  .pt-bar{grid-template-columns:96px minmax(0,1fr) 40px;gap:8px}
+  .pt-bar .bl{font-size:13px}
+  .pt-donut{flex-direction:column;align-items:stretch}
+  .pt-donut svg{align-self:center}
+  .pt-price b.big{font-size:40px}
+}
+
 /* ===== 인사이트 문서 ===== */
 .rptbtn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px 0 11px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;font-size:13.5px;font-weight:600;color:#1f1f1f;transition:all .15s}
 .rptbtn .i{width:16px;height:16px;color:var(--brand)}
@@ -734,6 +970,10 @@ dialog.wide{width:min(1020px,95vw)}
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="7.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="7.5" height="16" rx="1.5"/><path d="M5.5 8h2.5M16 8h2.5M5.5 11.5h2.5M16 11.5h2.5"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01"/></symbol>
+  <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9 10h.01M12 10h.01M15 10h.01M18 10h.01M7.5 14h9"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6.5" y="3" width="11" height="18" rx="5.5"/><path d="M12 7v3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.2l2.3 10.5h10.8L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></symbol>
 </svg>
 
 <div class="shell">
@@ -1376,7 +1616,7 @@ async function openProfile(trigger) {
   renderProfile(state.profile);
   $("profile")._trigger = trigger; $("profile").showModal(); $("pfbody").scrollTop = 0;
 }
-const PF_ICON = { chip: "i-chipset", monitor: "i-monitor", battery: "i-battery", clock: "i-clock", feather: "i-feather", briefcase: "i-briefcase", laptop: "i-laptop", gamepad: "i-gamepad", headset: "i-headset", shield: "i-shield", link: "i-link" };
+const PF_ICON = { chip: "i-chipset", monitor: "i-monitor", battery: "i-battery", clock: "i-clock", feather: "i-feather", briefcase: "i-briefcase", laptop: "i-laptop", gamepad: "i-gamepad", headset: "i-headset", shield: "i-shield", link: "i-link", keyboard: "i-keyboard", mouse: "i-mouse", people: "i-people", home: "i-home", pin: "i-pin", search: "i-search", columns: "i-columns" };
 function pfIcon(name, tone) { const d = el("div", "pf-icn" + (tone ? " " + tone : "")); d.append(icon(PF_ICON[name] || name || "i-info")); return d; }
 function pfBars(ch, P) {
   const box = el("div", "pf-chart");
@@ -1386,7 +1626,7 @@ function pfBars(ch, P) {
   ch.items.forEach(([lab, v]) => {
     const r = el("div", "pf-bar" + (lab === ch.highlight ? " hl" : "")); r.setAttribute("role", "listitem");
     r.title = lab + " " + v + "%"; r.setAttribute("aria-label", lab + " " + v + "%");
-    const t = el("div", "bt"), f = el("div", "bf"); f.style.width = (v / max * 100) + "%"; t.append(f);
+    const t = el("div", "bt"), f = el("div", "bf"); f.style.width = "0"; f.dataset.w = (v / max * 100) + "%"; t.append(f);
     r.append(el("div", "bl", lab), t, el("div", "bv", v + "%")); list.append(r);
   });
   box.append(list);
@@ -1395,9 +1635,9 @@ function pfBars(ch, P) {
   return box;
 }
 function pfDonut(mix) {
-  const segs = [["인터뷰", mix["인터뷰"] || 0, "var(--pf-c1)"],
-    ["공개 조사·자료", (mix["공개 조사"] || 0) + (mix["공개 자료"] || 0) + (mix["학술"] || 0) + (mix["업계 분석"] || 0), "var(--pf-c2)"],
-    ["전문 리뷰", mix["전문 리뷰"] || 0, "var(--pf-c3)"]];
+  const segs = [["인터뷰", mix["인터뷰"] || 0, "#A50034"],
+    ["공개 조사·자료", (mix["공개 조사"] || 0) + (mix["공개 자료"] || 0) + (mix["학술"] || 0) + (mix["업계 분석"] || 0), "#E9A9BC"],
+    ["전문 리뷰", mix["전문 리뷰"] || 0, "#8A8A92"]];
   const total = segs.reduce((a, s) => a + s[1], 0), R = 46, C = 2 * Math.PI * R, gap = 2.5;
   const svg = document.createElementNS(SVGNS, "svg"); svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", "근거 카드 구성: " + segs.map((s) => s[0] + " " + s[1] + "장").join(", "));
@@ -1414,139 +1654,284 @@ function pfDonut(mix) {
     svg.append(c); off += len;
   });
   const t1 = document.createElementNS(SVGNS, "text"); t1.setAttribute("x", 60); t1.setAttribute("y", 62); t1.setAttribute("text-anchor", "middle");
-  t1.setAttribute("font-size", "24"); t1.setAttribute("font-weight", "800"); t1.setAttribute("fill", "#171c2c"); t1.textContent = total;
+  t1.setAttribute("font-size", "26"); t1.setAttribute("font-weight", "800"); t1.setAttribute("fill", "#1a1a1a"); t1.textContent = total;
   const t2 = document.createElementNS(SVGNS, "text"); t2.setAttribute("x", 60); t2.setAttribute("y", 79); t2.setAttribute("text-anchor", "middle");
   t2.setAttribute("font-size", "11"); t2.setAttribute("fill", "#5a6278"); t2.textContent = "근거 카드";
   svg.append(t1, t2);
-  const wrap = el("div", "pf-donut"); wrap.append(svg);
-  const lg = el("ul", "pf-leg");
+  const wrap = el("div", "pt-donut"); wrap.append(svg);
+  const lg = el("ul");
   segs.forEach(([lab, n, col]) => { const li = el("li"); const i = el("i"); i.style.background = col; li.append(i, document.createTextNode(lab), el("b", "", n + "장")); lg.append(li); });
   wrap.append(lg); return wrap;
 }
+/* 탭형 프로필: 머리(사진·이름·요약) + 탭 5개. 탭마다 큼직한 카드 몇 장으로만 보여 준다.
+   근거 번호는 카드 제목 오른쪽에 작게 모아 두고(최대 2개 + 더 보기), 본문에는 넣지 않는다. */
+const PT_TABS = [
+  ["traits", "주요 특성", "i-user", "Mark가 어떤 사람이고, 노트북을 고를 때 무엇을 먼저 보는지 확인해 보세요."],
+  ["life", "라이프스타일", "i-home", "일상 속에서의 사용 패턴과 생활 방식을 확인해 보세요."],
+  ["interest", "관심사", "i-heart", "즐기는 게임과 바라는 것을 확인해 보세요."],
+  ["buy", "구매 성향", "i-cart", "어떻게 알아보고 사는지, 시장 전체와는 어떻게 다른지 확인해 보세요."],
+  ["tips", "추천 포인트", "i-bulb", "Mark의 불편에서 찾은 기획 힌트와, 아직 모르는 것을 확인해 보세요."],
+];
+const PT_LAPTOP = '<svg class="lap" viewBox="0 0 200 128" aria-hidden="true"><defs>'
+  + '<linearGradient id="ptScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0814"/><stop offset=".55" stop-color="#7a0f35"/><stop offset="1" stop-color="#d14a78"/></linearGradient>'
+  + '<linearGradient id="ptBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eeecef"/><stop offset="1" stop-color="#b9b6bb"/></linearGradient></defs>'
+  + '<rect x="30" y="6" width="140" height="92" rx="7" fill="#1d1a1c"/><rect x="36" y="12" width="128" height="80" rx="3" fill="url(#ptScr)"/>'
+  + '<polygon points="36,12 104,12 66,92 36,92" fill="#fff" opacity=".07"/>'
+  + '<path d="M10 100H190L181 115Q179 120 173 120H27Q21 120 19 115Z" fill="url(#ptBase)"/><rect x="84" y="100" width="32" height="5" rx="2.5" fill="#a9a5ab"/></svg>';
+
+function ptEv(ids, P) {
+  const uniq = [...new Set((ids || []).filter(Boolean))];
+  const w = el("span", "pt-ev"); if (!uniq.length) return w;
+  const btns = [...srcChips(uniq, P).children], MAX = 2;
+  btns.forEach((b, i) => { if (i >= MAX) b.hidden = true; w.append(b); });
+  if (btns.length > MAX) {
+    const m = el("button", "evmore", "+" + (btns.length - MAX)); m.type = "button"; m.title = "근거 번호 더 보기";
+    m.addEventListener("click", () => { btns.forEach((b) => { b.hidden = false; }); m.remove(); }); w.append(m);
+  }
+  return w;
+}
+function ptCard(title, ic, w, ids, P, cls) {
+  const c = el("section", "pt-card w" + (w || 6) + (cls ? " " + cls : ""));
+  const h = el("h4"); h.append(icon(ic), el("span", "tt", title)); h.append(ptEv(ids, P));
+  c.append(h); return c;
+}
+const ptIds = (arr) => (arr || []).flatMap((x) => x.sources || []);
+function ptBars(ch) {
+  const box = el("div", "pt-chart");
+  box.append(el("h5", "", ch.title), el("div", "cs", ch.subtitle));
+  const max = Math.max(...ch.items.map((x) => x[1]));
+  const list = el("div"); list.setAttribute("role", "list");
+  ch.items.forEach(([lab, v]) => {
+    const r = el("div", "pt-bar" + (lab === ch.highlight ? " hl" : "")); r.setAttribute("role", "listitem"); r.setAttribute("aria-label", lab + " " + v + "%");
+    const t = el("div", "bt"), f = el("div", "bf"); f.dataset.w = (v / max * 100) + "%"; t.append(f);
+    r.append(el("div", "bl", lab), t, el("div", "bv", v + "%")); list.append(r);
+  });
+  box.append(list, el("div", "pt-take", "→ " + ch.takeaway), el("div", "pt-src2", ch.note));
+  return box;
+}
+
+const PT_RENDER = {
+  traits(pr, P, g) {
+    const f = (lab) => (pr.facts || []).find((x) => x.label === lab) || {};
+    const st = (pr.stats || [])[0] || {};
+    let c = ptCard("기본 정보", "i-user", 6, [...(st.sources || []), ...(f("직업").sources || []), ...ptIds(pr.persona_traits)], P);
+    const bx = el("div", "pt-basic"), kv = el("div", "pt-kv");
+    [["나이", (pr.age || "") + "세", "big"], ["직업", f("직업").value, ""], ["근무", f("근무").value, ""], ["가족", f("가족").value, ""]].forEach(([k, v, cls]) => {
+      if (!v) return; const d = el("div", cls); d.append(el("span", "", k), el("b", "", v)); kv.append(d);
+    });
+    const pl = el("div", "pt-pills"); pl.append(el("span", "", "주요 성향"));
+    (pr.persona_traits || []).forEach((x) => pl.append(el("div", "pt-pill", x.text)));
+    bx.append(kv, el("div", "vl"), pl); c.append(bx); g.append(c);
+
+    c = ptCard("구매 결정 요인", "i-chart", 6, ptIds(pr.kbf), P);
+    c.append(el("p", "sub", "인터뷰에서 꼽은 순서 · 2명 응답이라 비율이 아닌 순위"));
+    const ol = el("ol", "pt-rank");
+    (pr.kbf || []).filter((x) => !x.low).forEach((x, i) => {
+      const li = el("li", "r" + (i + 1)), t = el("div", "tx"), b = el("b", "", x.factor);
+      if (x.divergent) b.append(el("em", "pt-div", "응답자마다 다름"));
+      t.append(b); if (x.note) t.append(el("span", "", x.note));
+      li.append(el("span", "md", x.rank), t); ol.append(li);
+    });
+    c.append(ol);
+    const low = (pr.kbf || []).filter((x) => x.low);
+    if (low.length) {
+      const lw = el("div", "pt-lows"); lw.append(el("div", "lb", "덜 중요하게 본 것"));
+      low.forEach((x) => { const s = el("span", "pt-low"); s.title = x.note || ""; s.append(icon(PF_ICON[x.icon] || "i-info"), document.createTextNode(x.factor + " "), el("small", "", x.rank === "포기" ? "상관없음" : "3위 밖")); lw.append(s); });
+      c.append(lw);
+    }
+    g.append(c);
+
+    if (pr.budget) {
+      const bd = pr.budget, span = bd.axis_max - bd.axis_min, pos = (v) => ((v - bd.axis_min) / span * 100) + "%", usd = (v) => "$" + v.toLocaleString("en-US");
+      c = ptCard("예산 및 구매 가격", "i-wallet", 6, bd.sources, P, "pt-price");
+      c.append(el("b", "big", usd(bd.actual)), el("div", "cap", "실제 구매가 · 제조사 사이트 세일 때 구입"));
+      const sl = el("div", "pt-slider"); sl.setAttribute("role", "img"); sl.setAttribute("aria-label", bd.note);
+      const band = el("div", "bd"); band.style.left = pos(bd.min); band.style.width = ((bd.max - bd.min) / span * 100) + "%";
+      const th = el("div", "th"); th.style.left = pos(bd.actual); th.title = "실제 구매가 " + usd(bd.actual);
+      const l = el("div", "tk", usd(bd.axis_min)); l.style.left = "0";
+      const r = el("div", "tk r", usd(bd.axis_max)); r.style.left = "100%";
+      const rg = el("div", "rg", usd(bd.min) + " ~ " + bd.max.toLocaleString("en-US")); rg.style.left = pos((bd.min + bd.max) / 2); rg.title = "예산 범위";
+      sl.append(el("div", "tr"), band, th, l, r, rg); c.append(sl); g.append(c);
+    }
+
+    if ((pr.traits || []).length) {
+      c = ptCard("구매 성향 요약", "i-spark", 6, ptIds(pr.traits), P);
+      const tw = el("div", "pt-traits");
+      pr.traits.forEach((x) => { const d = el("div", "pt-trait"); d.append(icon(PF_ICON[x.icon] || "i-info"), el("b", "", x.title), el("p", "", x.text)); tw.append(d); });
+      c.append(tw); g.append(c);
+    }
+
+    const qs = (pr.quotes || []).slice(1);
+    if (qs.length) {
+      const s = el("div", "pt-strip"); s.append(icon("i-chat"), el("b", "", "Mark의 말"));
+      const q = el("div", "qs"); qs.forEach((x) => q.append(el("span", "", x.text))); s.append(q, ptEv(ptIds(qs), P)); g.append(s);
+    }
+  },
+
+  life(pr, P, g) {
+    let c = ptCard("사용 환경", "i-laptop", 6, (pr.place || {}).sources, P);
+    const env = el("div", "pt-env");
+    [["i-home", "주 사용 공간", "집"], ["i-pin", "밖에서 쓸 때", "4시간+"], ["i-briefcase", "주 사용 목적", "업무 + 게임"]].forEach(([ic, k, v]) => {
+      const x = el("div"); x.append(icon(ic), el("span", "", k), el("b", "", v)); env.append(x);
+    });
+    c.append(env); g.append(c);
+
+    if (pr.week) {
+      c = ptCard("한 주의 리듬", "i-clock", 6, ptIds(pr.week.items), P);
+      const wk = el("div", "pt-week");
+      pr.week.items.forEach((x) => {
+        const r = el("div", "row"), dots = el("div", "dots");
+        dots.setAttribute("role", "img"); dots.setAttribute("aria-label", "일주일 7일 중 " + x.value + x.unit + (x.plus ? " 이상" : ""));
+        for (let k = 0; k < 7; k++) dots.append(el("i", k < x.value ? "on" : (x.plus && k === x.value ? "plus" : "")));
+        r.append(el("span", "k", x.label), dots, el("b", "", x.value + x.unit + (x.plus ? "+" : ""))); wk.append(r);
+      });
+      c.append(wk, el("div", "pt-foot", "7칸 = 일주일. 요일은 알 수 없어 횟수만 표시합니다.")); g.append(c);
+    }
+
+    const main = (pr.devices || []).find((x) => x.main), rest = (pr.devices || []).filter((x) => !x.main);
+    if (main) {
+      c = ptCard("주요 기기", "i-laptop", 6, ptIds(pr.devices), P);
+      const d = el("div", "pt-dev"), art = el("div"); art.innerHTML = PT_LAPTOP;
+      const t = el("div"); t.append(el("b", "", "노트북 1대 중심"), el("div", "det", main.detail || main.name), el("p", "", main.role));
+      d.append(art, t); c.append(d);
+      if (rest.length) {
+        const r2 = el("div", "pt-devs2");
+        rest.forEach((x) => { const s = el("div"); const tx = el("div", "tx"); tx.append(el("b", "", x.name), document.createTextNode(x.name === "콘솔" ? "가족과 거실에서" : "사무실에 둠")); s.append(icon(PF_ICON[x.icon] || "i-info"), tx); s.title = x.role; r2.append(s); });
+        c.append(r2);
+      }
+      g.append(c);
+    }
+
+    if ((pr.life_notes || []).length) {
+      c = ptCard("이런 점을 참고하세요", "i-spark", 6, ptIds(pr.life_notes), P, "soft");
+      const ul = el("ul", "pt-checks"); pr.life_notes.forEach((x) => ul.append(el("li", "", x.text))); c.append(ul); g.append(c);
+    }
+  },
+
+  interest(pr, P, g) {
+    if (pr.games) {
+      const c = ptCard("자주 하는 게임", "i-gamepad", 6, pr.games.sources, P);
+      const gw = el("div", "pt-games");
+      pr.games.items.forEach((t) => { const x = el("div", "pt-game"); x.append(icon("i-gamepad"), el("span", "", t)); gw.append(x); });
+      c.append(gw);
+      const fq = ((pr.week || {}).items || []).filter((x) => x.unit === "회");
+      if (fq.length) { const fr = el("div", "pt-freq"); fq.forEach((x) => { const d = el("div"); d.append(el("b", "", "주 " + x.value + x.unit + (x.plus ? "+" : "")), el("span", "", x.label)); fr.append(d); }); c.append(fr); }
+      g.append(c);
+    }
+    if (pr.info_sources) {
+      const c = ptCard("믿는 정보원", "i-search", 6, pr.info_sources.sources, P);
+      const items = pr.info_sources.items, top = items.find((x) => x.top);
+      if (top) { const t = el("div", "pt-top"), w = el("div"); w.append(el("small", "", "가장 믿는 정보원"), el("b", "", top.name)); t.append(icon("i-star"), w); c.append(t); }
+      const ls = el("div", "pt-srcs"); items.filter((x) => !x.top).forEach((x) => ls.append(el("span", "", x.name))); c.append(ls);
+      g.append(c);
+    }
+    if ((pr.goals || []).length) {
+      const c = ptCard("바라는 것", "i-target", 12, ptIds(pr.goals), P, "soft");
+      const ul = el("ul", "pt-checks two"); pr.goals.forEach((x) => ul.append(el("li", "", x.text))); c.append(ul); g.append(c);
+    }
+  },
+
+  buy(pr, P, g, root) {
+    if ((pr.journey || []).length) {
+      const c = ptCard("구매 여정", "i-arrow", 12, ptIds(pr.journey), P);
+      const fl = el("div", "pt-flow");
+      pr.journey.forEach((x, i) => { const s = el("div", "pt-step" + (x.stage === "구매" ? " buy" : "")); s.append(el("div", "n", String(i + 1)), el("b", "", x.stage), el("p", "", x.text)); fl.append(s); });
+      c.append(fl); g.append(c);
+    }
+    if ((pr.market_charts || []).length) {
+      const c = ptCard("시장 자료로 본 북미 고객", "i-chart", 12, ptIds(pr.market_charts), P);
+      c.querySelector("h4 > .tt").append(el("em", "pt-mkt", "Mark 개인이 아닌 북미 전체"));
+      const cw = el("div", "pt-charts"); pr.market_charts.forEach((ch) => cw.append(ptBars(ch))); c.append(cw); g.append(c);
+      setTimeout(() => root.querySelectorAll(".pt-bar .bf").forEach((x) => { x.style.width = x.dataset.w; }), 60);
+    }
+  },
+
+  tips(pr, P, g) {
+    const withHint = (pr.pains || []).filter((x) => x.hint);
+    if (withHint.length) {
+      const c = ptCard("불편에서 찾은 기획 힌트", "i-bulb", 12, ptIds(withHint), P);
+      c.querySelector("h4 > .tt").append(el("em", "pt-ai", "AI 추정"));
+      if (pr.hint_note) c.append(el("p", "sub", pr.hint_note));
+      const hs = el("div", "pt-hints");
+      withHint.forEach((x) => {
+        const d = el("div", "pt-hint");
+        const pn = el("div", "pn"); pn.append(icon(PF_ICON[x.icon] || "i-info"), el("span", "", "Mark의 불편 · " + x.text));
+        const hn = el("div", "hn"); hn.append(icon("i-bulb"), el("span", "", x.hint));
+        d.append(pn, hn); hs.append(d);
+      });
+      c.append(hs); g.append(c);
+    }
+    if ((pr.divergences || []).length) {
+      const c = ptCard("응답자마다 다른 점", "i-people", 6, pr.divergences.flatMap((x) => [x.a_source, x.b_source]), P);
+      pr.divergences.forEach((x) => {
+        c.append(el("div", "pt-topic", x.topic));
+        const vs = el("div", "pt-vs");
+        const side = (who2, t) => { const d = el("div", "s"); d.append(el("small", "", who2), el("b", "", t)); return d; };
+        vs.append(side("Adam · 신뢰도 높음", x.a), el("div", "v", "VS"), side("Richard · 신뢰도 낮음", x.b)); c.append(vs);
+      });
+      if (pr.others && pr.others.caution) c.append(el("div", "pt-caution", pr.others.caution));
+      g.append(c);
+    }
+    const c = ptCard("이 프로필의 근거", "i-doc", 6, null, P);
+    c.append(pfDonut(P.evidence_mix || {}));
+    c.append(el("div", "pt-foot", "깊이는 인터뷰, 넓이는 공개 자료로 채웠습니다. LG 참고 카드 " + ((P.evidence_mix || {})["LG 참고"] || 0) + "장은 근거에서 제외했습니다."));
+    g.append(c);
+    if ((pr.unknowns || []).length) {
+      const u = ptCard("아직 모르는 것", "i-help", 12, null, P);
+      u.append(el("p", "sub", "이 질문에는 Bot이 [근거 부족]으로 답하고 조사 방법을 안내합니다."));
+      const ul = el("ul", "pt-unk"); pr.unknowns.forEach((t) => ul.append(el("li", "", t))); u.append(ul); g.append(u);
+    }
+  },
+};
+
 function renderProfile(P) {
   const pr = P.profile, b = $("pfbody"); b.textContent = "";
-  /* 머리 */
-  const head = el("div", "pf-head"); head.append(personaAvatar("pfav"));
-  const who = el("div", "who");
-  if (pr.badge) who.append(el("span", "pf-badge", pr.badge));
-  const nm = el("h3", "pf-name", pr.name); if (pr.age || pr.name_note) nm.append(el("small", "", [pr.age ? pr.age + "세" : "", pr.name_note || ""].filter(Boolean).join(" · ")));
-  who.append(nm);
-  if (pr.headline) who.append(el("p", "pf-hl", pr.headline));
-  if (pr.quotes && pr.quotes[0]) { const q = el("p", "pf-sum", "“" + pr.quotes[0].text + "”"); q.style.fontStyle = "italic"; who.append(q); }
-  const tg = el("div", "pf-tags"); (pr.tags || []).forEach((t) => tg.append(el("span", "pf-tag", t))); who.append(tg);
-  head.append(who); b.append(head);
-  /* 핵심 숫자 */
-  if (pr.stats) {
-    const st = el("div", "pf-stats"), ics = ["i-user", "i-wallet", "i-gamepad", "i-pin"];
-    pr.stats.forEach((x, i) => { const c = el("div", "pf-stat"); const ic = el("div", "ic"); ic.append(icon(ics[i % ics.length])); c.append(ic, el("b", "", x.value), el("span", "l", x.label), srcChips(x.sources, P)); st.append(c); });
-    b.append(st);
-  }
-  /* 범례 */
-  const lg = el("div", "pf-legend");
-  lg.append(document.createTextNode("근거 표시:"), basisChip("interview"), basisChip("public"), basisChip("setting"));
-  const pill = el("span", "srcpill", "W01-3"); pill.style.cursor = "default";
-  lg.append(document.createTextNode("·"), pill, document.createTextNode("번호를 누르면 근거 카드가 열립니다."));
-  b.append(lg);
-  const g = el("div", "pf-grid"); b.append(g);
-  /* 구매 결정 요인 */
-  let c = pfCard("구매 결정 요인", "i-chart");
-  const ld = el("ul", "pf-ladder");
-  (pr.kbf || []).forEach((x) => {
-    const li = el("li", x.low ? "low" : ""), t = el("div");
-    const f = el("div", "f", x.factor); if (x.divergent) f.append(el("span", "bchip diff", "응답자마다 다름")); f.append(srcChips(x.sources, P));
-    t.append(f); if (x.note) t.append(el("div", "n", x.note));
-    li.append(el("span", "rk", x.rank), pfIcon(x.icon, x.low ? "gray" : ""), t); ld.append(li);
-  });
-  c.append(ld); if (pr.kbf_note) c.append(el("div", "pf-note", pr.kbf_note)); g.append(c);
-  /* 예산 · 정보원 */
-  c = pfCard("예산과 구매", "i-wallet");
-  if (pr.budget) {
-    const bd = pr.budget, span = bd.axis_max - bd.axis_min, pos = (v) => ((v - bd.axis_min) / span * 100) + "%";
-    const rg = el("div", "pf-range"); rg.setAttribute("role", "img"); rg.setAttribute("aria-label", bd.note);
-    const tr = el("div", "track"), band = el("div", "band"); band.style.left = pos(bd.min); band.style.width = ((bd.max - bd.min) / span * 100) + "%";
-    const mk = el("div", "mark"); mk.style.left = pos(bd.actual); mk.title = "실제 구매가 " + bd.actual.toLocaleString() + "달러";
-    const ml = el("div", "mlab", "실제 $" + bd.actual.toLocaleString()); ml.style.left = pos(bd.actual);
-    rg.append(tr, band, mk, ml);
-    [bd.axis_min, bd.min, bd.max, bd.axis_max].forEach((v) => { const tk = el("div", "tick", "$" + v.toLocaleString()); tk.style.left = pos(v); if (v === bd.min || v === bd.max) { tk.style.color = "#3b5ba5"; tk.style.fontWeight = "700"; } rg.append(tk); });
-    c.append(rg);
-    const nt = el("div", "pf-note", bd.note); nt.style.marginTop = "14px"; nt.append(srcChips(bd.sources, P)); c.append(nt);
-  }
-  if (pr.info_sources) {
-    const s = el("div", "pf-sub", "구매 전에 본 정보원"); s.append(srcChips(pr.info_sources.sources, P)); c.append(s);
-    const cl = el("div", "pf-cloud");
-    pr.info_sources.items.forEach((t) => { const sp = el("span", t.top ? "top" : ""); if (t.top) { const st = icon("i-star"); st.style.cssText = "width:13px;height:13px;margin-right:4px;vertical-align:-2px"; sp.append(st); } sp.append(document.createTextNode(t.name + (t.note ? " · " + t.note : ""))); cl.append(sp); });
-    c.append(cl);
-  }
-  g.append(c);
-  /* 사용 장면 · 기기 */
-  c = pfCard("어디서, 무엇으로 쓰나", "i-home", "full");
-  if (pr.place) {
-    const pl = el("div", "pf-place");
-    [["home", "i-home", ""], ["out", "i-pin", " out"]].forEach(([k, ic, cls]) => {
-      const d = el("div", "pf-pl pf-big" + cls); d.append(pfIcon(ic, k === "out" ? "gray" : ""));
-      const t = el("div"); const bb = el("b", "", pr.place[k].label); if (k === "home") bb.append(srcChips(pr.place.sources, P)); t.append(bb, el("p", "", pr.place[k].text)); d.append(t); pl.append(d);
+  const hero = el("div", "pt-hero");
+  const ph = el("div", "pt-photo"); ph.append(personaAvatar("pfav")); hero.append(ph);
+  const who = el("div", "pt-who");
+  if (pr.badge) who.append(el("span", "pt-badge", pr.badge));
+  const nm = el("h3", "pt-name", pr.name);
+  nm.append(el("small", "", [pr.age ? pr.age + "세" : "", pr.name_note || ""].filter(Boolean).join(" · "))); who.append(nm);
+  if (pr.headline) who.append(el("p", "pt-hl", "“" + pr.headline + "”"));
+  if (pr.quotes && pr.quotes[0]) who.append(el("p", "pt-quote", "“" + pr.quotes[0].text + "”"));
+  const tg = el("div", "pt-tags"); (pr.tags || []).forEach((t) => tg.append(el("span", "pt-tag", t))); who.append(tg);
+  hero.append(who);
+  if ((pr.facts || []).length) {
+    const fx = el("div", "pt-facts");
+    pr.facts.forEach((f) => {
+      const r = el("div", "pt-fact"), v = el("b", "", f.value);
+      if (f.basis === "setting") v.append(el("em", "pt-set", "설정"));
+      r.append(icon(PF_ICON[f.icon] || "i-info"), el("span", "", f.label), v); fx.append(r);
     });
-    c.append(pl);
+    hero.append(fx);
   }
-  const dr = el("div", "pf-devrow");
-  (pr.devices || []).forEach((x) => {
-    const d = el("div", "pf-dv" + (x.main ? " pfmain" : "")); d.append(pfIcon(x.icon));
-    const t = el("div"); const bb = el("b", "", x.name); bb.append(srcChips(x.sources, P)); t.append(bb); if (x.detail) t.append(el("div", "det", x.detail)); t.append(el("p", "", x.role)); d.append(t); dr.append(d);
-  });
-  c.append(dr);
-  if (pr.games) { const s = el("div", "pf-sub", "자주 하는 게임"); s.append(srcChips(pr.games.sources, P)); c.append(s); const cl = el("div", "pf-cloud"); pr.games.items.forEach((t) => cl.append(el("span", "", t))); c.append(cl); }
-  g.append(c);
-  /* 고객 여정 */
-  c = pfCard("고객 여정", "i-arrow", "full");
-  const tl = el("div", "pf-tl");
-  (pr.journey || []).forEach((x, i) => { const n = el("div", "pf-tn"); n.append(el("div", "dot", String(i + 1)), el("b", "", x.stage), el("p", "", x.text), srcChips(x.sources, P)); tl.append(n); });
-  c.append(tl); g.append(c);
-  /* 원하는 것 · 불편한 것 */
-  const iconList = (title, ic, arr, tone) => {
-    const cc = pfCard(title, ic); const ul = el("ul", "pf-il");
-    (arr || []).forEach((x) => { const li = el("li"); const t = el("div", "", x.text); t.append(srcChips(x.sources, P)); li.append(pfIcon(x.icon, tone), t); ul.append(li); });
-    cc.append(ul); return cc;
-  };
-  g.append(iconList("원하는 것", "i-bulb", pr.goals, ""), iconList("불편한 것", "i-warn", pr.pains, "warm"));
-  /* 대표 발언 */
-  if ((pr.quotes || []).length) {
-    c = pfCard("대표 발언", "i-chat", "full");
-    const bw = el("div", "pf-bubbles");
-    pr.quotes.forEach((x) => { const q = el("div", "pf-bub", "“" + x.text + "”"); q.append(srcChips(x.sources, P)); bw.append(q); });
-    c.append(bw, el("div", "pf-note", "인터뷰 원문(영어)을 한국어 구어체로 옮긴 것입니다.")); g.append(c);
-  }
-  /* Mark와 다른 고객 */
-  if (pr.others) {
-    c = pfCard(pr.others.title || "다른 고객", "i-persons", "full");
-    if (pr.others.lead) c.append(el("p", "lead", pr.others.lead));
-    if (pr.market_charts) { const chs = el("div", "pf-charts"); pr.market_charts.forEach((ch) => chs.append(pfBars(ch, P))); c.append(chs); }
-    if (pr.others.caution) { const co = callout("warn", "i-warn", pr.others.caution); co.style.margin = "12px 0 0"; c.append(co); }
-    g.append(c);
-  }
-  /* 응답자 차이 */
-  if ((pr.divergences || []).length) {
-    c = pfCard("응답자마다 다른 점", "i-people");
-    pr.divergences.forEach((x) => {
-      c.append(el("div", "pf-sub", x.topic));
-      const vs = el("div", "pf-vs");
-      const side = (who2, t, s) => { const d = el("div", "pfs"); d.append(el("b", "", who2), el("span", "", t)); const sc = srcChips([s], P); sc.style.cssText = "display:flex;justify-content:center;margin:6px 0 0"; d.append(sc); return d; };
-      vs.append(side("Adam · 신뢰도 높음", x.a, x.a_source), el("div", "vs", "VS"), side("Richard · 신뢰도 낮음", x.b, x.b_source));
-      c.append(vs);
+  b.append(hero);
+
+  const tabs = el("div", "pt-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "프로필 항목");
+  const panel = el("div", "pt-panel"); panel.setAttribute("role", "tabpanel"); panel.tabIndex = 0;
+  const btns = PT_TABS.map(([key, label, ic], i) => {
+    const t = el("button", "pt-tab"); t.type = "button"; t.id = "pt-tab-" + key; t.setAttribute("role", "tab");
+    t.append(icon(ic), el("span", "", label));
+    t.addEventListener("click", () => select(i, true));
+    t.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault(); const n = (i + (e.key === "ArrowRight" ? 1 : -1) + PT_TABS.length) % PT_TABS.length; select(n, true); btns[n].focus();
     });
-    c.append(el("div", "pf-note", "의견이 갈린 주제는 한쪽으로 합치지 않고 그대로 보여 줍니다."));
-    g.append(c);
+    tabs.append(t); return t;
+  });
+  b.append(tabs, panel);
+  function select(i, user) {
+    btns.forEach((t, k) => { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; });
+    panel.setAttribute("aria-labelledby", btns[i].id);
+    panel.textContent = ""; panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
+    const [key, label, ic, desc] = PT_TABS[i];
+    const hd = el("div", "pt-ph"), ht = el("div"); ht.append(el("h3", "", label), el("p", "", desc)); hd.append(icon(ic), ht);
+    const g = el("div", "pt-grid"); panel.append(hd, g);
+    PT_RENDER[key](pr, P, g, panel);
+    if (user) btns[i].scrollIntoView({ block: "nearest", inline: "nearest" });
+    if (user && b.scrollTop > tabs.offsetTop) b.scrollTop = tabs.offsetTop;
   }
-  /* 근거 구성 */
-  c = pfCard("근거 구성", "i-doc");
-  c.append(pfDonut(P.evidence_mix || {}));
-  c.append(el("div", "pf-note", "깊이는 인터뷰, 넓이는 공개 자료로 채웠습니다. LG 참고 카드 " + ((P.evidence_mix || {})["LG 참고"] || 0) + "장은 페르소나 근거로 쓰지 않아 제외했습니다."));
-  g.append(c);
-  /* 모르는 것 */
-  c = pfCard("이 페르소나가 모르는 것", "i-help", "full");
-  c.append(el("p", "lead", "아래 질문에는 Bot이 [근거 부족]으로 답하고 조사 방법을 안내합니다."));
-  const uk = el("ul", "pf-unk"); uk.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:16px";
-  (pr.unknowns || []).forEach((t) => uk.append(el("li", "", t))); c.append(uk);
-  g.append(c);
+  select(0, false);
 }
 function openCard(src, trigger) {
   $("cdkind").textContent = src.kind; $("cdtitle").textContent = src.id + " · " + src.title;

@@ -33,7 +33,8 @@ def provider_error_handler(request, exc: ProviderError):
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC_DIR / "index.html")
+    # 화면 파일이 바뀌어도 브라우저가 옛 버전을 쓰지 않도록 매번 새로 확인하게 한다
+    return FileResponse(STATIC_DIR / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/health")
