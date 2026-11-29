@@ -365,6 +365,79 @@ class CompareResponse(BaseModel):
     notice: str
 
 
+Verdict = Literal["match", "conflict", "no_evidence", "out_of_scope"]  # 근거와 맞음 / 충돌 / 근거 없음 / Mark 범위 밖
+
+
+class ReviewPrevItem(BaseModel):
+    """수정본 재검토 때 함께 보내는 이전 검토 항목(담당자 결정 포함)."""
+
+    no: int = Field(ge=1, le=30)
+    quote: str = Field(default="", max_length=400)
+    assumption: str = Field(default="", max_length=200)
+    verdict: Verdict
+    todo: str = Field(default="", max_length=300)
+    decision: Literal["", "반영", "보류", "추가 조사"] = ""
+    memo: str = Field(default="", max_length=300)
+
+
+class ReviewRequest(BaseModel):
+    """기획안(초안)을 Mark의 특성과 근거 카드에 비춰 검토해 달라는 요청."""
+
+    title: str = Field(default="", max_length=60)
+    draft: str = Field(max_length=6000)
+    round: int = Field(default=1, ge=1, le=20)
+    previous: list[ReviewPrevItem] = Field(default_factory=list, max_length=12)
+
+    @field_validator("title")
+    @classmethod
+    def strip_title(cls, value: str) -> str:
+        return value.strip()
+
+    @field_validator("draft")
+    @classmethod
+    def draft_not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 15:
+            raise ValueError("검토할 기획안 내용을 15자 이상 입력해 주세요.")
+        return value
+
+
+class ReviewItem(BaseModel):
+    no: int
+    quote: str  # 기획안 원문에서 그대로 가져온 부분 (원문에서 찾지 못하면 빈 문자열)
+    start: int = -1  # 원문에서의 위치 (화면 형광펜용)
+    end: int = -1
+    assumption: str  # 그 부분이 깔고 있는 고객 가정
+    verdict: Verdict
+    view: list[Sentence]  # Mark 관점의 검토 (라벨·근거 포함)
+    todo: str  # 실무자가 할 일
+    ask: str  # Mark에게 이어서 물어볼 질문
+    prev_no: Optional[int] = None  # 재검토 때 같은 가정인 이전 항목 번호
+
+
+class ReviewPrevStatus(BaseModel):
+    no: int
+    status: Literal["resolved", "unresolved", "dropped"]
+    note: str
+
+
+class ReviewResponse(BaseModel):
+    title: str
+    draft: str
+    round: int
+    scope: str  # 검토 기준(어떤 고객 유형의 관점인지)
+    target_fit: Literal["fit", "partial", "mismatch", "unclear"]
+    target_note: Sentence
+    summary: str
+    items: list[ReviewItem]
+    missing_info: list[str]
+    prev_status: list[ReviewPrevStatus] = []
+    sources: list[Source]
+    downgraded: int = 0  # 근거가 확인되지 않아 낮춘 문장·판정 수
+    is_sample: bool = False
+    notice: str
+
+
 class ProfileResponse(BaseModel):
     """페르소나 프로필 상세 화면용. profile은 knowledge/profile.json 그대로, sources는 프로필이 참조하는 근거 자료."""
 

@@ -24,6 +24,10 @@ from .schemas import (
     ReportRequest,
     ReportResponse,
     ResearchGuide,
+    ReviewItem,
+    ReviewPrevStatus,
+    ReviewRequest,
+    ReviewResponse,
     Scenario,
     Sentence,
     Source,
@@ -131,6 +135,33 @@ class SampleProvider:
                              intent="고민된다", conditions=[S(k + 30, "구매 조건이 표시됩니다.")]) for k, c in enumerate(req.concepts)]
         return CompareResponse(evals=evals, choice=0, choice_reason=[S(99, "고른 이유가 표시됩니다.")],
                                unknowns=["[샘플] 판단할 근거가 없는 점이 표시됩니다."], sources=[], is_sample=True, notice=SAMPLE_NOTICE)
+
+    def review(self, req: ReviewRequest) -> ReviewResponse:
+        """샘플 모드: 검토표 화면 확인용 자리표시자. 실제 검토가 아니다."""
+        from .prompts import REVIEW_SCOPE
+
+        def S(i, t, lab="ai_estimate"):
+            return Sentence(id=f"v{i}", text="[샘플] " + t, label=lab, source_ids=[])
+
+        # 원문 앞부분 두 조각을 형광펜 위치 확인용으로 쓴다
+        cuts, pos = [], 0
+        for k in range(2):
+            seg = req.draft[pos:pos + 18]
+            if len(seg.strip()) < 5:
+                break
+            cuts.append((pos, pos + len(seg), seg))
+            pos += len(seg) + 6
+        verdicts = ["conflict", "no_evidence"]
+        items = [ReviewItem(no=k + 1, quote=q, start=a, end=b, assumption="[샘플] 이 부분이 깔고 있는 고객 가정",
+                            verdict=verdicts[k], view=[S(k, "Mark 관점의 검토 의견이 표시됩니다.", "insufficient" if k else "ai_estimate")],
+                            todo="[샘플] 실무자가 확인할 일", ask="[샘플] Mark에게 이어서 물어볼 질문",
+                            prev_no=(k + 1) if req.previous and k < len(req.previous) else None)
+                 for k, (a, b, q) in enumerate(cuts)]
+        prev = [ReviewPrevStatus(no=p.no, status="unresolved", note="[샘플] 재검토 결과가 표시됩니다.") for p in req.previous]
+        return ReviewResponse(title=req.title, draft=req.draft, round=req.round, scope=REVIEW_SCOPE, target_fit="unclear",
+                              target_note=S(99, "타겟이 Mark와 맞는지 한 문장으로 표시됩니다."), summary="[샘플] 검토 결과 한 줄이 표시됩니다.",
+                              items=items, missing_info=["[샘플] 기획안에 빠진 정보"], prev_status=prev, sources=[],
+                              is_sample=True, notice=SAMPLE_NOTICE)
 
     def report(self, req: ReportRequest) -> ReportResponse:
         """샘플 모드: 문서 화면 확인용 자리표시자. 실제 분석이 아니다."""
