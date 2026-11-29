@@ -143,7 +143,7 @@ class OpenAIProvider:
                 if ready
                 else "페르소나 지식베이스 미연결"
             ),
-            persona_badge="타깃 페르소나 · 확정본 v2" if ready else "타깃 페르소나 · 초안",
+            persona_badge="타깃 페르소나" if ready else "타깃 페르소나 · 초안",
             persona_quote=self._header_quote() if ready else "",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
             default_questions=default_questions,
