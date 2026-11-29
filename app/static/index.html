@@ -1340,7 +1340,7 @@ async function init() {
   const c = state.config;
   $("modeChip").textContent = c.mode_label; $("modeChip").classList.toggle("live", c.mode !== "sample");
   $("personaName").textContent = c.persona_name;
-  $("personaCaption").textContent = c.persona_caption;
+  $("personaCaption").textContent = c.persona_caption; $("personaCaption").hidden = !c.persona_caption;
   if (c.persona_badge) $("personaBadge").textContent = c.persona_badge; if (c.persona_quote) $("personaQuote").textContent = c.persona_quote;
   $("noticeText").textContent = c.banner_strong + c.banner_rest;
   const d = $("demo"); d.textContent = ""; d.append(el("b", "", c.demo_note_title + " — "), document.createTextNode(c.demo_note_body));

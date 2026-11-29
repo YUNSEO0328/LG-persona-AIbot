@@ -155,7 +155,7 @@ class OpenAIProvider:
         src = self.kb.sources.get("W01-3")
         if not src or not src.quote:
             return ""
-        return f"“{src.quote}” — 인터뷰 응답자 Adam, 원문(영어)"
+        return f"“{src.quote}”"
 
     def _scenarios(self):
         """업무별 추천 질문(questions.json)이 있으면 그것을, 없으면 기본 샘플 시나리오를 씁니다."""
