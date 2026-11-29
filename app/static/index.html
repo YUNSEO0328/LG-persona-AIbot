@@ -933,6 +933,24 @@ dialog.wide{width:min(1020px,95vw)}
 .rv-dec button.d2[aria-pressed="true"]{background:#c27a0e;border-color:#c27a0e}
 .rv-memo{width:100%;margin-top:6px;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;padding:5px 8px;outline:0}
 .rv-memo:focus{border-color:#9a9da4}
+.rv-memo.need{border-color:#e3a02b;background:#fffaf0}
+.rv-dsum .dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.rv-dsum .dh .rpt-h{margin:0}
+.rv-chip.none{background:#f3f3f5;color:#6b6e75}
+.rv-dempty{margin:6px 0 0;font-size:13px;color:var(--sub);line-height:1.55}
+.rv-dsum .dg{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.rv-dsum .dt{font-size:14px;font-weight:800}
+.rv-dsum .ds{font-size:12px;color:var(--faint);margin:2px 0 6px}
+.rv-dsum ul{list-style:none;margin:0;padding:0}
+.rv-dsum li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px solid #f3f3f5}
+.rv-dsum li:first-child{border-top:0}
+.rv-dsum .dn{font-weight:800;color:var(--sub);font-size:13px}
+.rv-dsum .dq{font-size:13.5px;font-weight:700;line-height:1.5}
+.rv-dsum .dx{font-size:12.5px;color:var(--sub);line-height:1.5;margin-top:2px}
+.rv-dsum .dx.warn{color:#8a4b00;font-weight:700}
+.rv-dgo{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#3d3d3d;border:1px solid var(--line-strong);background:#fff;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.rv-dgo .i{width:14px;height:14px}
+.rv-dgo:hover{border-color:#9a9da4}
 .rv-pl{list-style:none;margin:0;padding:0}
 .rv-pl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-top:1px dashed var(--line);font-size:13.5px;line-height:1.5}
 .rv-pl li:first-child{border-top:0}
@@ -953,6 +971,8 @@ dialog.wide{width:min(1020px,95vw)}
   .rv-tbl td[data-h]::before{content:attr(data-h);display:block;font-size:11.5px;font-weight:700;color:var(--faint);margin:6px 0 2px}
   .rv-go2{flex-wrap:wrap}
   .rv-new{width:100%}
+  .rv-dsum li{grid-template-columns:30px minmax(0,1fr)}
+  .rv-dsum li .rv-dgo{grid-column:2;justify-self:start}
 }
 
 /* ===== 자료 첨부 ===== */
@@ -2585,6 +2605,60 @@ function rvJump(no) {
   tr.scrollIntoView({ block: "center", behavior: "smooth" });
   tr.classList.remove("flash"); void tr.offsetWidth; tr.classList.add("flash");
 }
+function rvGoSentence(it) {
+  const ta = $("rvDraft"); if (!ta) return;
+  const a = it.quote ? ta.value.indexOf(it.quote) : -1;
+  ta.scrollIntoView({ block: "center", behavior: "smooth" });
+  setTimeout(() => {
+    ta.focus({ preventScroll: true });
+    if (a >= 0) {
+      ta.setSelectionRange(a, a + it.quote.length);
+      const lh = parseFloat(getComputedStyle(ta).lineHeight) || 22, per = Math.max(10, Math.floor(ta.clientWidth / 14));
+      ta.scrollTop = Math.max(0, Math.floor(a / per) * lh - lh);
+      toast(it.no + "번 문장을 선택했습니다. 고친 뒤 '수정본 재검토'를 누르세요.");
+    } else toast("기획안 입력칸에서 이 문장을 찾지 못했습니다. 직접 찾아 고쳐 주세요.");
+  }, 380);
+}
+function rvDecGroups(V) {
+  const by = (d) => V.items.filter((it) => it._decision === d);
+  return { ap: by("반영"), ho: by("보류"), re: by("추가 조사"), none: V.items.filter((it) => !it._decision) };
+}
+function rvDecSummary(V, box) {
+  box.textContent = "";
+  const G = rvDecGroups(V);
+  const hd = el("div", "dh"); hd.append(el("div", "rpt-h", "결정 요약"));
+  const cn = el("div", "rv-counts");
+  [["반영할 것", G.ap, "ok"], ["보류", G.ho, "out"], ["추가 조사", G.re, "warn"], ["미정", G.none, "none"]].forEach(([k, arr, c]) => {
+    const ch = el("span", "rv-chip " + c); ch.append(document.createTextNode(k + " "), el("b", "", String(arr.length))); cn.append(ch);
+  });
+  hd.append(cn); box.append(hd);
+  if (!G.ap.length && !G.ho.length && !G.re.length) {
+    box.append(el("p", "rv-dempty", "검토표에서 항목마다 반영 · 보류 · 추가 조사를 고르면, 여기에 다음 할 일이 모입니다. Word로 저장할 때도 함께 들어갑니다."));
+    return;
+  }
+  const group = (title, sub, arr, fill) => {
+    if (!arr.length) return;
+    const g = el("div", "dg"); g.append(el("div", "dt", title), el("div", "ds", sub));
+    const ul = el("ul");
+    arr.forEach((it) => { const li = el("li"); li.append(el("span", "dn", "#" + it.no)); const body = el("div", "db"); li.append(body); fill(it, body, li); ul.append(li); });
+    g.append(ul); box.append(g);
+  };
+  group("반영할 것", "기획안에서 직접 고칠 문장입니다. 고친 뒤 '수정본 재검토'로 확인하세요.", G.ap, (it, b, li) => {
+    b.append(el("div", "dq", it.quote ? "“" + it.quote + "”" : it.assumption), el("div", "dx", it.todo));
+    const go = el("button", "rv-dgo"); go.type = "button"; go.append(icon("i-arrow"), document.createTextNode("문장으로 이동")); go.addEventListener("click", () => rvGoSentence(it)); li.append(go);
+  });
+  group("보류", "이번 수정에서는 고치지 않는 항목입니다.", G.ho, (it, b) => {
+    b.append(el("div", "dq", it.assumption));
+    const m = (it._memo || "").trim(); b.append(el("div", m ? "dx" : "dx warn", m ? "사유: " + m : "보류 사유를 아직 적지 않았습니다"));
+  });
+  group("추가 조사 목록", "정식 조사(인터뷰·설문)로 확인할 항목입니다.", G.re, (it, b, li) => {
+    b.append(el("div", "dq", it.todo));
+    if (it.ask) {
+      b.append(el("div", "dx", "Mark에게 먼저 물어볼 질문: " + it.ask));
+      const q = el("button", "rv-dgo"); q.type = "button"; q.append(icon("i-chat"), document.createTextNode("Mark에게 묻기")); q.addEventListener("click", () => rvAsk(it.ask)); li.append(q);
+    }
+  });
+}
 function rvAsk(q) {
   $("review").close();
   $("input").value = q; autosize(); $("cnt").textContent = q.length; $("input").focus();
@@ -2629,6 +2703,7 @@ function renderReviewResult(V) {
   const dr = el("div", "rv-box"); dr.append(el("div", "rpt-h", "기획안 원문 · 색칠된 부분을 누르면 해당 항목으로 이동합니다"), rvDraftNode(V, false));
   const lg = el("div", "rv-legend"); VERDICT_ORDER.forEach((k) => lg.append(el("span", "rv-chip " + k, VERDICT[k]))); dr.append(lg); out.append(dr);
 
+  const decBox = el("div", "rv-box rv-dsum"); decBox.id = "rvDecSum";
   const tw = el("div", "rv-tblw"), tbl = el("table", "rv-tbl");
   const cg = el("colgroup"); ["c1", "c2", "c3", "c4", "c5"].forEach((k) => cg.append(el("col", k))); tbl.append(cg);
   const th = el("thead"), hr = el("tr"); ["#", "기획안 내용", "Mark 관점의 검토", "실무자가 할 일", "담당자 결정"].forEach((h) => hr.append(el("th", "", h))); th.append(hr); tbl.append(th);
@@ -2648,17 +2723,33 @@ function renderReviewResult(V) {
     if (it.ask) { const a = el("button", "rv-ask"); a.type = "button"; a.title = "이 질문을 대화창에 넣습니다"; a.append(icon("i-chat"), document.createTextNode("Mark에게: " + it.ask)); a.addEventListener("click", () => rvAsk(it.ask)); td4.append(a); }
     const td5 = el("td"); td5.dataset.h = "담당자 결정";
     const dec = el("div", "rv-dec"); dec.setAttribute("role", "group"); dec.setAttribute("aria-label", it.no + "번 항목 결정");
+    const memo = document.createElement("input"); memo.type = "text"; memo.className = "rv-memo"; memo.maxLength = 300; memo.value = it._memo || "";
+    memo.setAttribute("aria-label", it.no + "번 항목 메모");
+    const memoState = () => {
+      const hold = it._decision === "보류";
+      memo.placeholder = hold ? "보류 사유를 적어 주세요 (필수)" : "메모 (선택)";
+      memo.classList.toggle("need", hold && !(it._memo || "").trim());
+    };
+    memo.addEventListener("input", () => { it._memo = memo.value; memoState(); rvDecSummary(V, decBox); });
+    // 결정을 누르면 바로 다음 행동으로: 반영 → 기획안 문장으로 이동, 보류 → 사유 입력, 추가 조사 → 조사 목록에 모음
     DECISIONS.forEach((d, k) => {
       const x = el("button", "d" + k, d); x.type = "button"; x.setAttribute("aria-pressed", it._decision === d ? "true" : "false");
-      x.addEventListener("click", () => { it._decision = it._decision === d ? "" : d; dec.querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", it._decision === y.textContent ? "true" : "false")); });
+      x.addEventListener("click", () => {
+        it._decision = it._decision === d ? "" : d;
+        dec.querySelectorAll("button").forEach((y) => y.setAttribute("aria-pressed", it._decision === y.textContent ? "true" : "false"));
+        memoState(); rvDecSummary(V, decBox);
+        if (it._decision === "반영") rvGoSentence(it);
+        else if (it._decision === "보류") { memo.focus(); toast("보류 사유를 메모 칸에 적어 주세요."); }
+        else if (it._decision === "추가 조사") toast(it.no + "번 항목을 아래 '추가 조사 목록'에 넣었습니다.");
+      });
       dec.append(x);
     });
-    const memo = document.createElement("input"); memo.type = "text"; memo.className = "rv-memo"; memo.maxLength = 300; memo.placeholder = "메모 (선택)"; memo.value = it._memo || "";
-    memo.setAttribute("aria-label", it.no + "번 항목 메모"); memo.addEventListener("input", () => { it._memo = memo.value; });
+    memoState();
     td5.append(dec, memo);
     tr.append(td1, td2, td3, td4, td5); tbody.append(tr);
   });
   tbl.append(tbody); tw.append(tbl); out.append(tw);
+  out.append(decBox); rvDecSummary(V, decBox);
 
   if (V.missing_info.length) {
     const bx = el("div", "rv-box"); bx.append(el("div", "rpt-h", "기획안에 빠져 있어 검토하지 못한 정보"));
@@ -2681,6 +2772,9 @@ const RV_DOC_CSS = `
 .rd-as{font-size:12px;color:#5c5f66;margin-top:3px}
 .rd-dec{font-weight:800}
 .rd-memo{font-size:12px;color:#5c5f66;margin-top:3px}
+.rd-dg,.rd-dg-kn{margin:8px 0 2px;font-size:13px}
+.rd-di,.rd-di-kn{margin:0 0 2px 14px;font-size:12.5px}
+.rd-dg-kn,.rd-di-kn{page-break-after:avoid;break-after:avoid}
 `;
 function buildReviewDoc(V) {
   const d = el("div", "rd"), srcMap = {}; V.sources.forEach((s) => { srcMap[s.id] = s; });
@@ -2708,6 +2802,21 @@ function buildReviewDoc(V) {
     tb.append(tr);
   });
   t.append(tb); d.append(t);
+  // 결정 요약은 한 덩어리로: 모든 줄을 다음 줄과 붙여(kn) 쪽 중간에서 갈라지지 않게 한다
+  const G = rvDecGroups(V);
+  const dsum = el("div", "rd-sec"); dsum.append(el("h2", "", "결정 요약"));
+  const parts = [];
+  parts.push(el("p", "", "담당자 결정: 반영 " + G.ap.length + " · 보류 " + G.ho.length + " · 추가 조사 " + G.re.length + " · 미정 " + G.none.length));
+  const grp = (title, arr, fmt) => {
+    if (!arr.length) return;
+    const h = el("p", "rd-dg"); h.append(el("b", "", title)); parts.push(h);
+    arr.forEach((it) => parts.push(el("p", "rd-di", fmt(it))));
+  };
+  grp("반영할 것 (기획안에서 고칠 문장)", G.ap, (it) => "#" + it.no + "  “" + (it.quote || it.assumption) + "” — " + it.todo);
+  grp("보류", G.ho, (it) => "#" + it.no + "  " + it.assumption + " — 사유: " + ((it._memo || "").trim() || "미입력"));
+  grp("추가 조사 목록", G.re, (it) => "#" + it.no + "  " + it.todo + (it.ask ? " (Mark에게 먼저 물어볼 질문: " + it.ask + ")" : ""));
+  parts.forEach((x, k) => { if (k < parts.length - 1) x.className = x.className ? x.className + "-kn" : "kn"; dsum.append(x); });
+  d.append(dsum);
   if (V.prev_status.length) {
     const prev = rvState().history[rvState().history.length - 1];
     const sec = el("div", "rd-sec"); sec.append(el("h2", "", (V.round - 1) + "차 검토 항목 처리 결과"));
@@ -2752,6 +2861,10 @@ async function copyReview(V) {
     it.view.forEach((s) => L.push("   - " + stripMd(s.text) + " [" + LAB_KO[s.label] + (s.source_ids.length ? " " + s.source_ids.join(",") : "") + "]"));
     L.push("   할 일: " + it.todo, "   담당자 결정: " + (it._decision || "미정") + (it._memo ? " (" + it._memo + ")" : ""));
   });
+  const G = rvDecGroups(V);
+  if (G.ap.length) { L.push("", "[반영할 것]"); G.ap.forEach((it) => L.push("- #" + it.no + " “" + (it.quote || it.assumption) + "” — " + it.todo)); }
+  if (G.ho.length) { L.push("", "[보류]"); G.ho.forEach((it) => L.push("- #" + it.no + " " + it.assumption + " — 사유: " + ((it._memo || "").trim() || "미입력"))); }
+  if (G.re.length) { L.push("", "[추가 조사 목록]"); G.re.forEach((it) => L.push("- #" + it.no + " " + it.todo + (it.ask ? " (Mark에게: " + it.ask + ")" : ""))); }
   if (V.missing_info.length) { L.push("", "[빠진 정보]"); V.missing_info.forEach((x) => L.push("- " + x)); }
   L.push("", "※ " + V.notice);
   const text = L.join("\n");
