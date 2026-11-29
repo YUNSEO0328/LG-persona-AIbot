@@ -35,6 +35,22 @@ ATTACH_TYPES = {
 ATTACH_MAX_BYTES = 5 * 1024 * 1024
 
 
+SPEC_LABELS = {"weight": "무게", "price": "가격", "gpu": "그래픽", "screen": "화면", "battery": "배터리"}
+
+
+class AttachSpec(BaseModel):
+    """사진 속 제품의 사양 한 항목. origin: photo = 사진에서 읽음, web = 웹 검색(원문 확인 전), manual = 질문자가 직접 입력."""
+
+    key: Literal["weight", "price", "gpu", "screen", "battery"]
+    value: str = Field(max_length=60)
+    origin: Literal["photo", "web", "manual"] = "manual"
+
+    @field_validator("value")
+    @classmethod
+    def strip_value(cls, value: str) -> str:
+        return value.strip()
+
+
 class Attachment(BaseModel):
     """질문과 함께 보여 주는 참고 자료 1개 (타사 스펙 시트·제품 이미지 등). 근거 카드가 아니다."""
 
@@ -46,6 +62,7 @@ class Attachment(BaseModel):
     product_status: Literal["confirmed", "ai_guess", "none"] = "none"
     product_confidence: str = Field(default="", max_length=10)
     visible: list[str] = Field(default_factory=list, max_length=8)
+    specs: list[AttachSpec] = Field(default_factory=list, max_length=5)
 
     @field_validator("product_name")
     @classmethod
@@ -116,9 +133,11 @@ class IdentifyResponse(BaseModel):
     is_product: bool
     guess: str  # 가장 가능성 높은 제품명(확실하지 않으면 시리즈 수준)
     confidence: Literal["높음", "중간", "낮음"]
+    evidence: str = ""  # 이렇게 판독한 근거
     visible: list[str]  # 사진에서 직접 보이는 특징만
     alternatives: list[str]
     note: str
+    specs: dict[str, str] = {}  # 사진에 글자로 적힌 사양 (weight/price/gpu/screen/battery)
     is_sample: bool = False
 
 
@@ -221,6 +240,38 @@ class ExternalSearch(BaseModel):
     queries: list[str] = []
     sources: list[ExternalSource] = []
     error: Optional[str] = None
+
+
+class SpecRequest(BaseModel):
+    """확인된 제품명으로 공식 사양을 웹에서 찾아 달라는 요청."""
+
+    product_name: str = Field(max_length=80)
+
+    @field_validator("product_name")
+    @classmethod
+    def name_not_blank(cls, value: str) -> str:
+        value = value.strip()
+        if len(value) < 3:
+            raise ValueError("사양을 찾을 제품명을 입력해 주세요.")
+        return value
+
+
+class SpecField(BaseModel):
+    key: Literal["weight", "price", "gpu", "screen", "battery"]
+    label: str
+    value: str
+    source_ids: list[str]  # 이 값을 뒷받침하는 웹 출처(E-번호)
+
+
+class SpecResponse(BaseModel):
+    status: Literal["ok", "failed"]
+    product: str
+    matched_product: str = ""
+    fields: list[SpecField] = []
+    sources: list[ExternalSource] = []
+    note: str = ""
+    error: Optional[str] = None
+    is_sample: bool = False
 
 
 class Answer(BaseModel):

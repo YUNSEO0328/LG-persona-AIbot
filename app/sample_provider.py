@@ -28,6 +28,9 @@ from .schemas import (
     ReviewPrevStatus,
     ReviewRequest,
     ReviewResponse,
+    SpecField,
+    SpecRequest,
+    SpecResponse,
     Scenario,
     Sentence,
     Source,
@@ -123,8 +126,14 @@ class SampleProvider:
 
     def identify(self, req: IdentifyRequest) -> IdentifyResponse:
         """샘플 모드: 판독 화면 확인용 자리표시자."""
-        return IdentifyResponse(is_product=True, guess="[샘플] 게이밍 노트북", confidence="낮음", visible=["[샘플] 보이는 특징"],
-                                alternatives=[], note="샘플 모드: 실제 판독이 아닙니다.", is_sample=True)
+        return IdentifyResponse(is_product=True, guess="[샘플] 게이밍 노트북", confidence="낮음", evidence="[샘플] 판독 근거가 표시됩니다.",
+                                visible=["[샘플] 보이는 특징"], alternatives=[], note="샘플 모드: 실제 판독이 아닙니다.", is_sample=True)
+
+    def specs(self, req: SpecRequest) -> SpecResponse:
+        """샘플 모드: 사양 카드 확인용 자리표시자. 실제 검색이 아니다."""
+        return SpecResponse(status="ok", product=req.product_name, matched_product="[샘플] " + req.product_name,
+                            fields=[SpecField(key="weight", label="무게", value="[샘플] 2.5kg", source_ids=[])],
+                            note="샘플 모드: 실제 웹 검색 결과가 아닙니다.", is_sample=True)
 
     def compare(self, req: CompareRequest) -> CompareResponse:
         """샘플 모드: 비교 화면 확인용 자리표시자. 실제 페르소나 반응이 아니다."""

@@ -18,8 +18,8 @@ from openai import OpenAI
 
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
-from .llm_schema import LLMAnswerSentence, LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMReview, LLMSentence
-from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, REVIEW_NOTICE, REVIEW_RULES, REVIEW_SCOPE, SEARCH_RULES, build_external_block, build_system_prompt
+from .llm_schema import LLMAnswerSentence, LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMReview, LLMSentence, LLMSpecs
+from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, REVIEW_NOTICE, REVIEW_RULES, REVIEW_SCOPE, SEARCH_RULES, SPEC_EXTRACT_RULES, SPEC_SEARCH_RULES, build_external_block, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -44,7 +44,11 @@ from .schemas import (
     ReviewPrevStatus,
     ReviewRequest,
     ReviewResponse,
+    SPEC_LABELS,
     Sentence,
+    SpecField,
+    SpecRequest,
+    SpecResponse,
 )
 
 VERDICT_KO = {"match": "근거와 맞음", "conflict": "근거와 충돌", "no_evidence": "근거 없음", "out_of_scope": "Mark 범위 밖"}
@@ -208,6 +212,9 @@ class OpenAIProvider:
                     info.append(f"AI가 사진으로 추정한 제품(질문자 미확인{conf}): {attachment.product_name}")
                 if attachment.visible:
                     info.append("사진에서 보이는 특징: " + ", ".join(attachment.visible))
+                if attachment.specs:
+                    ORIGIN = {"photo": "사진에서 읽음", "web": "웹 검색·원문 확인 전", "manual": "질문자가 입력"}
+                    info.append("제품 사양: " + ", ".join(f"{SPEC_LABELS[s.key]} {s.value}({ORIGIN[s.origin]})" for s in attachment.specs if s.value))
                 if info:
                     instructions += ATTACH_PRODUCT_RULES
                     parts.append({"type": "input_text", "text": "[사진 속 제품 정보] " + " / ".join(info)})
@@ -271,13 +278,58 @@ class OpenAIProvider:
             raise
         clip = lambda xs, n, m: [str(x).strip()[:m] for x in xs if str(x).strip()][:n]
         guess = out.guess.strip()[:80] if out.is_product else ""
+        specs = {}
+        if out.is_product:
+            for k in ("weight", "price", "gpu", "screen", "battery"):
+                v = str(getattr(out, "spec_" + k, "") or "").strip()[:60]
+                if v:
+                    specs[k] = v
         return IdentifyResponse(
             is_product=out.is_product and bool(guess),
             guess=guess,
             confidence=out.confidence if out.is_product else "낮음",
+            evidence=out.evidence.strip()[:80] if out.is_product else "",
             visible=clip(out.visible, 6, 40),
             alternatives=clip(out.alternatives, 2, 60) if out.is_product else [],
             note=out.note.strip()[:120],
+            specs=specs,
+        )
+
+    # ---- 제품 사양 찾기 (웹 검색 → 표로 정리, 원문 확인 전) ----
+    def specs(self, req: SpecRequest) -> SpecResponse:
+        if not self.cap.take():
+            raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
+        q = (f"노트북 '{req.product_name}'의 공식 사양을 찾아 주세요: 무게, 미국 판매 가격(달러), 그래픽카드(GPU), "
+             "화면(크기·해상도·주사율), 배터리(용량 또는 사용 시간).")
+        ext = run_search(self.client, self.model, SPEC_SEARCH_RULES, q, self.search_max_output_tokens, self.search_timeout)
+        if ext.status != "ok" or not ext.sources:
+            return SpecResponse(status="failed", product=req.product_name, error=ext.error or "출처가 있는 사양 정보를 찾지 못했습니다.")
+        clean = lambda t: str(t).replace("<external_data>", "").replace("</external_data>", "")
+        lines = ["[AI 요약]", clean(ext.summary), "[출처 목록 — E-번호만 source_ids에 쓸 수 있습니다]"]
+        for s in ext.sources:
+            lines.append(f"- {s.id} | {clean(s.domain)} | {clean(s.title)}\n  이 출처가 뒷받침하는 요약 문장: {clean(s.snippet) or '(없음)'}")
+        inp = f"[제품명] {req.product_name}\n<external_data>\n" + "\n".join(lines) + "\n</external_data>"
+        try:
+            out: LLMSpecs = self._parse(SPEC_EXTRACT_RULES, inp, LLMSpecs, 1500)
+        except ProviderError as e:
+            return SpecResponse(status="failed", product=req.product_name, error=e.message)
+        ok_ids = {s.id for s in ext.sources}
+        fields, used, seen = [], [], set()
+        for f in out.fields:
+            ids = [i for i in dict.fromkeys(f.source_ids) if i in ok_ids]
+            v = f.value.strip()[:60]
+            if not ids or not v or f.key in seen:  # 출처가 확인되지 않은 값은 버린다
+                continue
+            seen.add(f.key)
+            fields.append(SpecField(key=f.key, label=SPEC_LABELS[f.key], value=v, source_ids=ids))
+            used += [i for i in ids if i not in used]
+        order = ["weight", "price", "gpu", "screen", "battery"]
+        fields.sort(key=lambda x: order.index(x.key))
+        if not fields:
+            return SpecResponse(status="failed", product=req.product_name, error="출처로 확인되는 사양 값을 찾지 못했습니다.", sources=ext.sources)
+        return SpecResponse(
+            status="ok", product=req.product_name, matched_product=out.matched_product.strip()[:80] or req.product_name,
+            fields=fields, sources=[s for s in ext.sources if s.id in used], note=out.note.strip()[:160],
         )
 
     # ---- 컨셉 비교 ----

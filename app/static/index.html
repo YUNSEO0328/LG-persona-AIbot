@@ -1011,6 +1011,24 @@ dialog.wide{width:min(1020px,95vw)}
 .idc-b.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .idc-b.pri:hover{background:var(--brand-hover);color:#fff}
 .idc-sub{margin-top:6px;font-size:12px;color:var(--faint);line-height:1.5}
+.idc-ev{margin-top:6px;font-size:12.5px;color:var(--sub);line-height:1.5}
+.idc-tip{margin-top:6px;font-size:12px;color:#7a4a00;background:#fffaf0;border:1px solid #f0d49a;border-radius:8px;padding:5px 9px;line-height:1.5}
+.idc-spec{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.idc-spec .sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-bottom:8px}
+.idc-spec .sh b{font-size:13px}
+.idc-spec .sh span{font-size:12px;color:var(--faint)}
+.idc-spec .sg{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:6px 8px;align-items:center}
+@media (min-width:1000px){.idc-spec .sg{grid-template-columns:44px minmax(0,1fr) auto 44px minmax(0,1fr) auto;column-gap:10px}}
+.idc-spec .sl{font-size:12.5px;color:var(--sub);font-weight:600}
+.idc-spec input{width:100%;min-width:0;font:inherit;font-size:13px;border:1px solid var(--line-strong);border-radius:8px;padding:5px 9px;outline:0}
+.idc-spec input:focus{border-color:#9a9da4}
+.idc-spec .so{display:flex;align-items:center;gap:4px;min-width:0;flex-wrap:wrap}
+.idc-spec .ot{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;white-space:nowrap;background:#f1f1f3;color:#5c5f66}
+.idc-spec .ot.web{background:#e3f0fb;color:#1f6fb8}
+.idc-spec .ot.photo{background:#eaf6ef;color:#1f6b3b}
+.idc-spec .sid{font-size:11px;font-weight:700;color:#1f6fb8;border:1px solid #b9d8f3;border-radius:5px;padding:0 5px;text-decoration:none}
+.idc-spec .sid:hover{background:#eaf4fd}
+@media (max-width:520px){.idc-spec .sg{grid-template-columns:48px minmax(0,1fr)}.idc-spec .so{grid-column:2}}
 .idc-vis{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:8px}
 .idc-vis .lab{font-size:11.5px;color:var(--faint);margin-right:2px}
 .idc-vis .chipv{display:inline-flex;align-items:center;gap:2px;font-size:12px;background:#f3f3f4;border-radius:99px;padding:1px 4px 1px 9px;color:#333}
@@ -1393,13 +1411,13 @@ async function send(text) {
   const bub = el("div", "bub"); bub.append(el("i"), el("i"), el("i"), el("span", "", state.config && state.config.external_search ? " 답변 작성 중 · 외부 자료 탐색 중 (최대 1~2분)" : " 답변 작성 중")); typing.append(tl, bub); log.append(typing);
   setStatus("답변 작성 중", true); scrollDown();
   try {
-    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })), attachment: att ? { name: att.name, mime: att.mime, data_b64: att.data_b64, product_name: att.product_status === "none" ? "" : att.product_name, product_status: att.product_name ? att.product_status : "none", product_confidence: att.product_confidence || "", visible: att.visible || [] } : null }) });
+    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })), attachment: att ? { name: att.name, mime: att.mime, data_b64: att.data_b64, product_name: att.product_status === "none" ? "" : att.product_name, product_status: att.product_name ? att.product_status : "none", product_confidence: att.product_confidence || "", visible: att.visible || [], specs: specPayload(att) } : null }) });
     if (!r.ok) {
       let detail = "", v422 = ""; try { const j = await r.json(); if (typeof j.detail === "string") detail = j.detail; else if (Array.isArray(j.detail) && j.detail[0]) v422 = String(j.detail[0].msg || "").replace(/^Value error,\s*/, ""); } catch (_) {}
       throw new Error(r.status === 422 ? (att && v422 ? "첨부 파일 문제: " + v422 : "질문을 확인해 주세요. (빈 질문이거나 너무 깁니다)") : (detail || "서버 오류 (" + r.status + ")"));
     }
     const ans = await r.json();
-    typing.remove(); state.answers.set(ans.id, ans); state.turns.push({ q: text + (att ? " [첨부: " + att.name + (att.product_name && att.product_status !== "none" ? " · " + (att.product_status === "confirmed" ? "제품 " : "AI 추정 제품 ") + att.product_name : "") + "]" : ""), a: ans }); if (att && state.attach === att) { state.attach = null; renderAttach(); } $("turnCount").textContent = state.turns.length; log.append(renderAnswer(ans)); setStatus("근거 확인 중", false);
+    typing.remove(); state.answers.set(ans.id, ans); state.turns.push({ q: text + (att ? " [첨부: " + att.name + (att.product_name && att.product_status !== "none" ? " · " + (att.product_status === "confirmed" ? "제품 " : "AI 추정 제품 ") + att.product_name : "") + (specPayload(att).length ? " · 사양 " + specPayload(att).map((x) => x.value).join(", ") : "") + "]" : ""), a: ans }); if (att && state.attach === att) { state.attach = null; renderAttach(); } $("turnCount").textContent = state.turns.length; log.append(renderAnswer(ans)); setStatus("근거 확인 중", false);
   } catch (e) {
     typing.remove();
     const box = el("div", "errbox", "답변을 가져오지 못했습니다. " + (e.message || ""));
@@ -2894,7 +2912,8 @@ function attachFile(f) {
   rd.onload = () => {
     const url = String(rd.result), b64 = url.slice(url.indexOf(",") + 1);
     state.attach = { name: f.name.slice(0, 120), mime, size: f.size, data_b64: b64, preview: ATTACH_OK[mime] === "image" ? url : null,
-      product_name: "", product_status: "none", product_confidence: "", visible: [], ident: null, editing: false };
+      product_name: "", product_status: "none", product_confidence: "", visible: [], ident: null, editing: false,
+      specs: {}, specSearch: null };
     renderAttach(); $("input").focus();
     if (ATTACH_OK[mime] === "image") identifyAttach(state.attach);
   };
@@ -2935,6 +2954,7 @@ async function identifyAttach(a) {
     a.ident = { status: "done", res };
     if (res.is_product && !a.product_name) { a.product_name = res.guess; a.product_status = "ai_guess"; a.product_confidence = res.confidence; }
     a.visible = res.visible || [];
+    Object.entries(res.specs || {}).forEach(([k, v]) => { if (v && !(a.specs[k] && a.specs[k].value)) a.specs[k] = { value: v, origin: "photo", src: [] }; });
   } catch (e) {
     if (state.attach !== a) return;
     a.ident = { status: "error", msg: e.message || "" };
@@ -2961,10 +2981,13 @@ function identCard(a) {
   const line = el("div", "idc-main");
   if (a.product_status === "confirmed") {
     line.append(el("b", "", a.product_name), el("span", "idc-tag ok", "확인됨"));
-    c.append(line, el("div", "idc-acts")); c.lastChild.append(btn("수정", "", () => { a.editing = true; renderAttach(); }), btn("제품 정보 빼기", "", () => { a.product_name = ""; a.product_status = "none"; renderAttach(); }));
+    c.append(line, el("div", "idc-acts")); c.lastChild.append(btn("수정", "", () => { a.editing = true; a.specSearch = null; renderAttach(); }), btn("제품 정보 빼기", "", () => { a.product_name = ""; a.product_status = "none"; a.specs = {}; a.specSearch = null; renderAttach(); }));
+    c.append(specCard(a));
   } else if (a.product_status === "ai_guess") {
     line.append(el("b", "", a.product_name), el("span", "idc-tag", "AI 추정 · 확신 " + (a.product_confidence || "-")));
     c.append(line);
+    if (res && res.evidence) c.append(el("div", "idc-ev", "판독 근거: " + res.evidence));
+    if (a.product_confidence && a.product_confidence !== "높음") c.append(el("div", "idc-tip", "더 정확하게 알아보려면 노트북 바닥 스티커나 모델명이 보이는 사진을 올려 주세요."));
     if (res && res.alternatives && res.alternatives.length) c.append(el("div", "idc-sub", "비슷한 제품: " + res.alternatives.join(", ")));
     const acts = el("div", "idc-acts");
     acts.append(btn("맞아요", "pri", () => { a.product_status = "confirmed"; renderAttach(); }), btn("직접 수정", "", () => { a.editing = true; renderAttach(); }), btn("모르겠어요", "", () => { a.product_status = "none"; a.product_name = ""; renderAttach(); }));
@@ -2985,6 +3008,100 @@ function identCard(a) {
   }
   if (res && res.note) c.append(el("div", "idc-sub", res.note));
   return c;
+}
+const SPEC_KEYS = [["weight", "무게", "예) 2.5kg"], ["price", "가격", "예) $1,999"], ["gpu", "그래픽", "예) RTX 4070"], ["screen", "화면", "예) 16인치 240Hz"], ["battery", "배터리", "예) 90Wh"]];
+const SPEC_ORIGIN = { photo: "사진에서 읽음", web: "웹 검색 · 원문 확인 전", manual: "직접 입력" };
+function specPayload(a) {
+  return Object.entries(a.specs || {}).filter(([, v]) => v && (v.value || "").trim()).map(([k, v]) => ({ key: k, value: v.value.trim().slice(0, 60), origin: v.origin || "manual" }));
+}
+function specCard(a) {
+  const box = el("div", "idc-spec");
+  const h = el("div", "sh"); h.append(el("b", "", "제품 사양"), el("span", "", "Mark는 이 사양을 보고 반응합니다. 틀리면 고쳐 주세요. (사진 = 사진에서 읽음 · 웹 = 웹 검색, 원문 확인 전 · 직접 = 직접 입력)"));
+  box.append(h);
+  const srcs = {}; ((a.specSearch && a.specSearch.res && a.specSearch.res.sources) || []).forEach((x) => { srcs[x.id] = x; });
+  const grid = el("div", "sg");
+  SPEC_KEYS.forEach(([k, label, ph]) => {
+    const cur = a.specs[k] || { value: "", origin: "manual", src: [] };
+    const lab = el("label", "sl", label);
+    const inp = document.createElement("input"); inp.type = "text"; inp.maxLength = 60; inp.placeholder = ph; inp.value = cur.value || "";
+    inp.setAttribute("aria-label", label);
+    const org = el("span", "so");
+    const paint = () => {
+      const v = a.specs[k]; org.textContent = "";
+      if (!v || !(v.value || "").trim()) return;
+      const tg = el("span", "ot " + v.origin, { photo: "사진", web: "웹", manual: "직접" }[v.origin]); tg.title = SPEC_ORIGIN[v.origin]; org.append(tg);
+      (v.src || []).forEach((id) => {
+        const s0 = srcs[id]; if (!s0) return;
+        const ln = document.createElement("a"); ln.className = "sid"; ln.href = s0.url; ln.target = "_blank"; ln.rel = "noopener noreferrer";
+        ln.textContent = id; ln.title = s0.domain + " · " + s0.title; org.append(ln);
+      });
+    };
+    inp.addEventListener("input", () => { a.specs[k] = { value: inp.value, origin: "manual", src: [] }; paint(); });
+    paint();
+    grid.append(lab, inp, org);
+  });
+  box.append(grid);
+  const ss = a.specSearch || {};
+  const acts = el("div", "idc-acts");
+  const find = el("button", "idc-b", ss.status === "loading" ? "웹에서 찾는 중… (30~60초)" : "웹에서 사양 찾기");
+  find.type = "button"; find.disabled = ss.status === "loading";
+  find.prepend(icon("i-search")); find.firstChild.style.cssText = "width:14px;height:14px;margin-right:4px;vertical-align:-2px";
+  find.addEventListener("click", () => searchSpecs(a));
+  const toCmp = el("button", "idc-b", "컨셉 비교에 넣기"); toCmp.type = "button";
+  toCmp.prepend(icon("i-columns")); toCmp.firstChild.style.cssText = "width:14px;height:14px;margin-right:4px;vertical-align:-2px";
+  toCmp.addEventListener("click", () => specToCompare(a));
+  acts.append(find, toCmp); box.append(acts);
+  if (ss.status === "done" && ss.res) {
+    const r = ss.res;
+    if (r.status === "ok") {
+      const n = el("div", "idc-sub");
+      n.textContent = "웹 검색으로 확인한 모델: " + r.matched_product + (r.note ? " · " + stripMd(r.note) : "") + " · 원문 확인 전이니 번호(E-1 등)를 눌러 출처를 확인하세요.";
+      box.append(n);
+      const miss = SPEC_KEYS.filter(([k]) => !((a.specs[k] && a.specs[k].value) || "").trim()).map(([, l]) => l);
+      if (miss.length) box.append(el("div", "idc-tip", "아직 비어 있는 항목: " + miss.join(", ") + ". 웹에서 출처로 확인되지 않았으니, 공식 페이지를 보고 직접 적어 주세요."));
+    } else box.append(el("div", "idc-tip", "사양을 찾지 못했습니다. " + (r.error || "") + " 직접 적어 주세요."));
+  } else if (ss.status === "error") box.append(el("div", "idc-tip", "사양을 찾지 못했습니다. " + (ss.msg || "") + " 직접 적어 주세요."));
+  return box;
+}
+async function searchSpecs(a) {
+  if (!a.product_name) return;
+  a.specSearch = { status: "loading" }; renderAttach();
+  try {
+    const r = await fetch("/api/specs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ product_name: a.product_name }) });
+    if (!r.ok) { let d = ""; try { const j = await r.json(); d = typeof j.detail === "string" ? j.detail : (Array.isArray(j.detail) && j.detail[0] ? String(j.detail[0].msg || "").replace(/^Value error,\s*/, "") : ""); } catch (_) {} throw new Error(d || "검색 실패 (" + r.status + ")"); }
+    const res = await r.json();
+    if (state.attach !== a) return;
+    a.specSearch = { status: "done", res };
+    // 직접 입력한 값은 덮어쓰지 않는다
+    (res.fields || []).forEach((f) => { const cur = a.specs[f.key]; if (!cur || !(cur.value || "").trim() || cur.origin !== "manual") a.specs[f.key] = { value: f.value, origin: "web", src: f.source_ids }; });
+    if (res.status === "ok") toast("사양 " + res.fields.length + "개를 찾았습니다. 출처를 확인해 주세요.");
+  } catch (e) {
+    if (state.attach !== a) return;
+    a.specSearch = { status: "error", msg: e.message || "" };
+  }
+  renderAttach();
+}
+function specToConcept(a) {
+  const v = (k) => ((a.specs[k] && a.specs[k].value) || "").trim();
+  let w = "", pr = "";
+  const wk = v("weight").match(/([\d.]+)\s*kg/i), wl = v("weight").match(/([\d.]+)\s*(lb|lbs|파운드)/i);
+  if (wk) w = +wk[1]; else if (wl) w = Math.round(+wl[1] * 0.4536 * 100) / 100;
+  if (w && (w < 0.5 || w > 6)) w = "";
+  const pm = v("price").replace(/,/g, "").match(/\$?\s*(\d{3,5})/);
+  if (pm) { pr = +pm[1]; if (pr < 200 || pr > 8000) pr = ""; }
+  const origins = [...new Set(Object.values(a.specs).filter((x) => x && (x.value || "").trim()).map((x) => SPEC_ORIGIN[x.origin]))];
+  return { name: a.product_name.slice(0, 30), weight_kg: w, price_usd: pr, gpu: v("gpu").slice(0, 40), screen: v("screen").slice(0, 40), battery: v("battery").slice(0, 40),
+    notes: ("사진 속 경쟁 제품" + (origins.length ? " · 사양: " + origins.join(", ") : "")).slice(0, 200) };
+}
+function specToCompare(a) {
+  if (!specPayload(a).length) { toast("사양을 하나 이상 채운 뒤 넣어 주세요."); return; }
+  const form = cmpState(), c = specToConcept(a);
+  const empty = (x) => !String(x.weight_kg).trim() && !String(x.price_usd).trim() && !["gpu", "screen", "battery", "notes"].some((k) => (x[k] || "").trim());
+  const same = form.findIndex((x) => (x.name || "").trim() === c.name);
+  const blank = form.findIndex(empty);
+  if (same >= 0) form[same] = c; else if (blank >= 0) form[blank] = c; else if (form.length < 3) form.push(c); else form[2] = c;
+  openCompare($("compareNav"));
+  toast("'" + c.name + "'을(를) 컨셉 비교에 넣었습니다. 비교할 우리 안을 채워 주세요.");
 }
 $("attachBtn").addEventListener("click", () => $("attachInput").click());
 $("attachInput").addEventListener("change", (e) => { attachFile(e.target.files[0]); e.target.value = ""; });
