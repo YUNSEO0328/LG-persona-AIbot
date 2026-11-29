@@ -37,9 +37,31 @@ class LLMIdentify(BaseModel):
     is_product: bool
     guess: str
     confidence: Literal["높음", "중간", "낮음"]
+    evidence: str  # 이렇게 판독한 근거(보이는 로고·글자·디자인)
     visible: list[str]
     alternatives: list[str]
     note: str
+    # 이미지에 글자로 적혀 있는 사양만 (없으면 빈 문자열)
+    spec_weight: str
+    spec_price: str
+    spec_gpu: str
+    spec_screen: str
+    spec_battery: str
+
+
+SpecKey = Literal["weight", "price", "gpu", "screen", "battery"]
+
+
+class LLMSpecField(BaseModel):
+    key: SpecKey
+    value: str
+    source_ids: list[str]  # 이 값을 뒷받침하는 E-번호
+
+
+class LLMSpecs(BaseModel):
+    matched_product: str  # 검색으로 확인한 정확한 제품명(연식·모델 번호)
+    fields: list[LLMSpecField]
+    note: str  # 구성·지역·시점에 따라 달라지는 점
 
 
 class LLMConceptEval(BaseModel):

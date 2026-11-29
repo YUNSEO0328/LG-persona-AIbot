@@ -15,7 +15,7 @@ load_dotenv()
 from .errors import ProviderError  # noqa: E402
 from .knowledge_base import load_knowledge_base  # noqa: E402
 from .providers import get_provider  # noqa: E402  (load_dotenv 이후에 불러와야 함)
-from .schemas import Answer, AppConfig, ChatRequest, CompareRequest, CompareResponse, IdentifyRequest, IdentifyResponse, ProfileResponse, ReportRequest, ReportResponse, ReviewRequest, ReviewResponse  # noqa: E402
+from .schemas import Answer, AppConfig, ChatRequest, CompareRequest, CompareResponse, IdentifyRequest, IdentifyResponse, ProfileResponse, ReportRequest, ReportResponse, ReviewRequest, ReviewResponse, SpecRequest, SpecResponse  # noqa: E402
 
 BASE_DIR = Path(__file__).parent
 STATIC_DIR = BASE_DIR / "static"
@@ -108,3 +108,9 @@ def report(req: ReportRequest):
 def review(req: ReviewRequest):
     """기획안을 Mark의 특성과 근거 카드에 비춰 검토표로 정리한다(수정본 재검토 포함)."""
     return provider.review(req)
+
+
+@app.post("/api/specs", response_model=SpecResponse)
+def specs(req: SpecRequest):
+    """확인된 제품명으로 공식 사양을 웹에서 찾아 표로 정리한다(출처 포함, 원문 확인 전)."""
+    return provider.specs(req)

@@ -8,7 +8,7 @@ RESPONSE_MODE 환경변수로 선택합니다. (기본값: sample)
 import os
 from typing import Optional, Protocol
 
-from .schemas import Answer, AppConfig, CompareRequest, CompareResponse, IdentifyRequest, IdentifyResponse, ReportRequest, ReportResponse, ReviewRequest, ReviewResponse
+from .schemas import Answer, AppConfig, CompareRequest, CompareResponse, IdentifyRequest, IdentifyResponse, ReportRequest, ReportResponse, ReviewRequest, ReviewResponse, SpecRequest, SpecResponse
 
 
 class Provider(Protocol):
@@ -25,6 +25,8 @@ class Provider(Protocol):
     def identify(self, req: IdentifyRequest) -> IdentifyResponse: ...
 
     def review(self, req: ReviewRequest) -> ReviewResponse: ...
+
+    def specs(self, req: SpecRequest) -> SpecResponse: ...
 
 
 def get_provider() -> Provider:
