@@ -139,11 +139,11 @@ class OpenAIProvider:
             demo_note_title="OpenAI 연결 모드",
             demo_note_body=body,
             persona_caption=(
-                "1조 페르소나 확정본 v2 · 인터뷰 2건과 공개 자료 기반 가상 고객 (이름은 가칭)"
+                "38세 · 중견기업 재무팀 회계 담당 · 미국 교외 거주"
                 if ready
                 else "페르소나 지식베이스 미연결"
             ),
-            persona_badge="타깃 페르소나 · 확정본 v2" if ready else "타깃 페르소나 · 초안",
+            persona_badge="타깃 페르소나" if ready else "타깃 페르소나 · 초안",
             persona_quote=self._header_quote() if ready else "",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
             default_questions=default_questions,

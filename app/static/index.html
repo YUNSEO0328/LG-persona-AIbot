@@ -1098,7 +1098,7 @@ dialog.wide{width:min(1020px,95vw)}
     </div>
     <button class="pcard" type="button" id="profileNav" aria-label="페르소나 프로필 보기">
       <span class="avatar sm" id="sideAvatar" aria-hidden="true"></span>
-      <span class="pc-txt"><b id="sideName">Mark</b><small>인터뷰 2명 기반</small></span>
+      <span class="pc-txt"><b id="sideName">Mark</b></span>
       <span class="pc-go">프로필 <svg class="i" style="width:13px;height:13px"><use href="#i-arrow"/></svg></span>
     </button>
     <nav aria-label="메뉴">
@@ -1138,7 +1138,7 @@ dialog.wide{width:min(1020px,95vw)}
               <div class="avatar xl" id="personaAvatar" aria-hidden="true"></div>
               <div class="pinfo">
                 <h3 id="personaName">페르소나</h3>
-                <p class="sub" id="personaCaption">&nbsp;</p>
+                <p class="sub" id="personaCaption"></p>
                 <p class="quote" id="personaQuote">대표 발언 자리 — 지식베이스 연결 후 실제 인터뷰 표현이 표시됩니다.</p>
               </div>
               <div class="pright">
@@ -1340,7 +1340,8 @@ async function init() {
   const c = state.config;
   $("modeChip").textContent = c.mode_label; $("modeChip").classList.toggle("live", c.mode !== "sample");
   $("personaName").textContent = c.persona_name;
-  $("personaCaption").textContent = c.persona_caption; if (c.persona_badge) $("personaBadge").textContent = c.persona_badge; if (c.persona_quote) $("personaQuote").textContent = c.persona_quote;
+  $("personaCaption").textContent = c.persona_caption;
+  if (c.persona_badge) $("personaBadge").textContent = c.persona_badge; if (c.persona_quote) $("personaQuote").textContent = c.persona_quote;
   $("noticeText").textContent = c.banner_strong + c.banner_rest;
   const d = $("demo"); d.textContent = ""; d.append(el("b", "", c.demo_note_title + " — "), document.createTextNode(c.demo_note_body));
   const uc = $("useCases"), sc = $("scenarios");
