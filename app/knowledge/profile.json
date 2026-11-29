@@ -11,6 +11,61 @@
     "비LG 사용자",
     "Windows 게이머"
   ],
+  "facts": [
+    {
+      "label": "직업",
+      "value": "회계 담당 직장인",
+      "icon": "briefcase",
+      "sources": [
+        "W01-1"
+      ]
+    },
+    {
+      "label": "근무",
+      "value": "주 4일 출근",
+      "icon": "clock",
+      "sources": [
+        "W01-1"
+      ]
+    },
+    {
+      "label": "가족",
+      "value": "아들과 함께 게임",
+      "icon": "people",
+      "sources": [
+        "W01-6"
+      ]
+    },
+    {
+      "label": "사는 곳",
+      "value": "미국 교외 주택",
+      "icon": "home",
+      "basis": "setting",
+      "sources": []
+    }
+  ],
+  "persona_traits": [
+    {
+      "text": "그래픽 성능이 1순위",
+      "sources": [
+        "W01-3",
+        "W02-2"
+      ]
+    },
+    {
+      "text": "집에서 한 대로 다 해결",
+      "sources": [
+        "W01-1",
+        "W01-4"
+      ]
+    },
+    {
+      "text": "Reddit으로 꼼꼼히 비교",
+      "sources": [
+        "W01-8"
+      ]
+    }
+  ],
   "basics": [
     {
       "label": "나이",
@@ -145,7 +200,8 @@
       "sources": [
         "W01-2"
       ],
-      "icon": "headset"
+      "icon": "headset",
+      "hint": "노트북 무게만큼, 헤드셋·컨트롤러까지 함께 들고 다니는 방법이 휴대성 체감을 좌우할 수 있음"
     },
     {
       "text": "비싼 기기라 들고 다닐 때 파손·도난이 늘 신경 쓰인다",
@@ -153,7 +209,8 @@
       "sources": [
         "W02-1"
       ],
-      "icon": "shield"
+      "icon": "shield",
+      "hint": "들고 나갈 때의 안심(내구성·보호·보증)이 무게보다 먼저 와닿을 수 있음"
     },
     {
       "text": "외부 모니터 없이 쓸 때 화면이 작아 아쉽다",
@@ -161,7 +218,8 @@
       "sources": [
         "W01-10"
       ],
-      "icon": "monitor"
+      "icon": "monitor",
+      "hint": "외부 모니터 없이 쓸 때를 위해 화면 크기·품질은 지켜야 함"
     },
     {
       "text": "얇은 게이밍 노트북도 배터리가 짧고 충전기가 크다",
@@ -171,7 +229,8 @@
         "R-2",
         "R-3"
       ],
-      "icon": "battery"
+      "icon": "battery",
+      "hint": "밖에서 4시간 이상 쓰려면 배터리와 충전기 크기를 함께 봐야 함"
     }
   ],
   "kbf": [
@@ -278,6 +337,99 @@
       ]
     }
   ],
+  "week": {
+    "items": [
+      {
+        "label": "회사 출근",
+        "value": 4,
+        "unit": "일",
+        "plus": false,
+        "sources": [
+          "W01-1"
+        ]
+      },
+      {
+        "label": "게임",
+        "value": 4,
+        "unit": "회",
+        "plus": true,
+        "sources": [
+          "W01-6"
+        ]
+      },
+      {
+        "label": "아들과 게임",
+        "value": 2,
+        "unit": "회",
+        "plus": true,
+        "sources": [
+          "W01-6"
+        ]
+      }
+    ],
+    "note": "요일은 알 수 없어 횟수만 표시합니다. '+'는 그 이상이라는 뜻입니다."
+  },
+  "setup": {
+    "items": [
+      {
+        "name": "외부 모니터",
+        "icon": "monitor"
+      },
+      {
+        "name": "키보드",
+        "icon": "keyboard"
+      },
+      {
+        "name": "마우스",
+        "icon": "mouse"
+      },
+      {
+        "name": "헤드셋",
+        "icon": "headset"
+      },
+      {
+        "name": "컨트롤러",
+        "icon": "gamepad"
+      }
+    ],
+    "sources": [
+      "W01-12"
+    ]
+  },
+  "graphics": {
+    "levels": [
+      "낮음",
+      "중간",
+      "높음",
+      "최고"
+    ],
+    "value": "높음",
+    "note": "기본은 '높음', 게임과 전력 소모에 따라 조정",
+    "sources": [
+      "W01-7"
+    ]
+  },
+  "life_notes": [
+    {
+      "text": "집에서는 모니터·키보드·마우스·헤드셋·컨트롤러를 연결해 데스크톱처럼 써요.",
+      "sources": [
+        "W01-12"
+      ]
+    },
+    {
+      "text": "밖에 나가면 이동 포함 4시간 이상 써서 배터리를 챙겨 봐요.",
+      "sources": [
+        "W01-12",
+        "W01-3"
+      ]
+    },
+    {
+      "text": "그래픽은 기본 '높음'으로 두고, 게임과 전력 소모에 따라 조정해요.",
+      "sources": [
+        "W01-7"
+      ]
+    }
+  ],
   "games": {
     "items": [
       "GTA",
@@ -356,6 +508,32 @@
     {
       "stage": "재구매",
       "text": "같은 쪽으로 기울지만, 경쟁 모델이 앞섰는지 다시 조사",
+      "sources": [
+        "W01-11"
+      ]
+    }
+  ],
+  "traits": [
+    {
+      "title": "성능 우선",
+      "text": "그래픽 1순위,\n무게는 상위 3위 밖",
+      "icon": "chip",
+      "sources": [
+        "W01-3"
+      ]
+    },
+    {
+      "title": "오래 조사",
+      "text": "큰돈이라 Reddit·YouTube·\n리뷰 사이트를 오래 봄",
+      "icon": "search",
+      "sources": [
+        "W01-8"
+      ]
+    },
+    {
+      "title": "다시 비교",
+      "text": "재구매 때도 경쟁 모델이\n앞섰는지 다시 조사",
+      "icon": "columns",
       "sources": [
         "W01-11"
       ]
@@ -557,5 +735,6 @@
         "P-7"
       ]
     }
-  ]
+  ],
+  "hint_note": "기획 힌트는 근거 카드에서 AI가 추론한 것입니다. 결정 전에 정식 조사로 확인이 필요합니다."
 }
