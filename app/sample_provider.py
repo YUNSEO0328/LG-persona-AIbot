@@ -2,7 +2,7 @@
 
 중요: 이 파일의 문장은 모두 '화면 확인용 자리표시자'입니다.
 실제 조사 결과, 인터뷰 응답, 페르소나 발언이 아닙니다.
-페르소나 정의서 v2는 초안이며, 지식베이스 반영 승인 전이므로 실제 내용을 넣지 않았습니다.
+화면에 표시하는 이름과 기본 정보는 Mark의 페르소나 설정을 따릅니다.
 """
 import uuid
 import os
@@ -34,6 +34,7 @@ from .schemas import (
 )
 
 PERSONA_NAME = os.getenv("PERSONA_NAME", "").strip() or "Mark"  # 확정본 페르소나 이름(가칭)
+PERSONA_CAPTION = "38세 · 중견기업 재무팀 회계 담당 · 미국 교외 거주"
 SAMPLE_NOTICE = "샘플 모드: 이 내용은 화면 확인용 예시이며 실제 조사 결과나 페르소나 발언이 아닙니다."
 FIXED_NOTICE = (
     "이 분석은 조사 근거를 바탕으로 구성한 가상 반응의 근거 표시입니다. "
@@ -110,7 +111,8 @@ class SampleProvider:
                 "실제 조사 근거나 AI 생성 결과가 아닙니다. "
                 "'캐나다·보증·수리·AS·구독'이 들어간 질문은 '근거 부족' 흐름을 보여줍니다."
             ),
-            persona_caption="샘플 모드 · 페르소나 지식베이스 미연결",
+            persona_caption=PERSONA_CAPTION,
+            persona_badge="타깃 페르소나",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
             default_questions=[q for s in SCENARIOS[:2] for q in s.questions][:3],
             scenarios=SCENARIOS,
