@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 # 문장 라벨: research = 조사, ai_estimate = AI 추정, insufficient = 근거 부족
 Label = Literal["research", "ai_estimate", "insufficient"]
+AnswerLabel = Literal["research", "ai_estimate", "insufficient", "external"]  # 답변 문장용(외부 탐색 포함)
 
 # 고객군: lg_buyer = LG 구매자, other_brand_buyer = 타사 구매자, general = 제품 무관·일반
 CustomerGroup = Literal["lg_buyer", "other_brand_buyer", "general"]
@@ -145,7 +146,7 @@ class ChatRequest(BaseModel):
 class Sentence(BaseModel):
     id: str
     text: str
-    label: Label
+    label: AnswerLabel
     source_ids: list[str] = []
 
 
@@ -234,12 +235,13 @@ class Answer(BaseModel):
     analysis: Analysis
     guide: Optional[ResearchGuide] = None
     external: Optional[ExternalSearch] = None
+    external_used: bool = False  # 답변에 'external' 라벨 문장이 있는지
     disclaimer: str
 
 
 class ReportSentence(BaseModel):
     text: str = Field(max_length=2000)
-    label: Label
+    label: AnswerLabel
     source_ids: list[str] = Field(default_factory=list, max_length=20)
 
 

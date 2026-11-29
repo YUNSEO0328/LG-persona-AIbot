@@ -3,8 +3,8 @@
 OpenAI Responses API의 웹 검색 도구(web_search)로 질문 관련 외부 자료를 찾고,
 출처(url_citation)를 화면용 ExternalSearch로 변환합니다.
 
-중요: 이 결과는 지식베이스(조사 근거)가 아닙니다. 페르소나 답변에는 전달하지 않고
-근거·분석 패널의 '외부 탐색' 탭에만 표시합니다. (프로젝트 지침 R27)
+중요: 이 결과는 지식베이스(조사 근거)가 아닙니다. 페르소나에게는 '방금 찾아본 정보'로만 전달되고
+(prompts.build_external_block), 답변에서는 'external' 라벨로 구분합니다. 근거 구성(고객군·등급)에는 포함하지 않습니다.
 """
 import re
 from typing import Any, Optional

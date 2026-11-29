@@ -8,7 +8,6 @@ RESPONSE_MODE=openai 일 때만 사용됩니다. 기본값(sample)에서는 impo
 """
 import os
 import threading
-from concurrent.futures import ThreadPoolExecutor
 import uuid
 from datetime import date
 from typing import Optional
@@ -18,8 +17,8 @@ from openai import OpenAI
 
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
-from .llm_schema import LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMSentence
-from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_system_prompt
+from .llm_schema import LLMAnswerSentence, LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMSentence
+from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, SEARCH_RULES, build_external_block, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -93,7 +92,7 @@ class OpenAIProvider:
         body = (
             "OpenAI에 실제로 호출합니다(크레딧 사용). "
             + (
-                "웹 검색이 켜져 있어 질문마다 검색 비용이 추가되며, 찾은 외부 자료는 '근거·분석' 패널의 '외부 탐색' 탭에만 표시됩니다(페르소나 답변에는 반영되지 않음). "
+                "웹 검색이 켜져 있어 질문마다 검색 비용이 추가되고 응답이 더 오래 걸립니다. 찾은 외부 자료는 '외부 탐색' 탭에 표시되며, 페르소나는 이를 '방금 찾아본 정보'로 참고합니다(답변에서 '외부 탐색' 라벨로 구분). "
                 if self.web_search
                 else ""
             )
@@ -151,17 +150,15 @@ class OpenAIProvider:
             raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
         if not self.web_search:
             return self._build_answer(message, self._call_model(message, history, attachment), None)
-        # 페르소나 답변과 웹 검색은 서로 독립이라 동시에 실행합니다.
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            f_persona = pool.submit(self._call_model, message, history, attachment)
-            f_search = pool.submit(
-                run_search, self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout
-            )
-            out = f_persona.result()  # 페르소나 답변 실패는 오류로 전달
-            external = f_search.result()  # 검색 실패는 failed 상태로만 표시
+        # 검색을 먼저 하고, 성공하면 결과를 페르소나에게 '방금 찾아본 정보'로 전달합니다. (순서대로 실행되어 응답이 더 오래 걸립니다)
+        # 검색 실패는 failed 상태로만 표시하고, 페르소나는 외부 자료 없이 답합니다.
+        external = run_search(
+            self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout
+        )
+        out = self._call_model(message, history, attachment, external)  # 페르소나 답변 실패는 오류로 전달
         return self._build_answer(message, out, external)
 
-    def _call_model(self, message: str, history: Optional[list] = None, attachment=None) -> LLMOutput:
+    def _call_model(self, message: str, history: Optional[list] = None, attachment=None, external: Optional[ExternalSearch] = None) -> LLMOutput:
         # 이전 대화(최근 몇 턴)를 함께 보내 이어지는 질문의 맥락을 알게 한다. 근거 규칙은 그대로 적용된다.
         msgs = []
         for h in (history or [])[-6:]:
@@ -195,6 +192,7 @@ class OpenAIProvider:
         else:
             msgs.append({"role": "user", "content": message})
         inp = msgs if len(msgs) > 1 or attachment is not None else message
+        instructions += build_external_block(external)  # 검색 성공 시에만 붙는다. 고정 프롬프트 뒤에 붙여 앞부분이 바뀌지 않게 함
         try:
             return self._parse(instructions, inp, LLMOutput, self.max_output_tokens)
         except ProviderError as e:
@@ -327,7 +325,7 @@ class OpenAIProvider:
                 for i in ids:
                     if i not in allowed:
                         allowed.append(i)
-                tag = {"research": "조사", "ai_estimate": "AI 추정", "insufficient": "근거 부족"}[s.label]
+                tag = {"research": "조사", "ai_estimate": "AI 추정", "insufficient": "근거 부족", "external": "외부 탐색"}[s.label]
                 lines.append(f"  - ({tag}{' ' + ','.join(ids) if ids else ''}) {s.text}")
         cards = "\n".join(f"- {i}: {self.kb.sources[i].title} — {self.kb.sources[i].summary}" for i in allowed)
         inp = f"[분석 목표]\n{req.goal}\n\n[대화 기록]\n" + "\n".join(lines) + f"\n\n[대화에서 인용된 근거 카드]\n{cards or '(없음)'}"
@@ -362,14 +360,25 @@ class OpenAIProvider:
     # ---- 검증(guard) 후 화면용 Answer로 변환 ----
     def _build_answer(self, message: str, out: LLMOutput, external: Optional[ExternalSearch] = None) -> Answer:
         downgraded = 0
+        ext_downgraded = 0
+        ext_ok_ids = (
+            {s.id for s in external.sources} if external is not None and external.status == "ok" else set()
+        )
         used_ids: list[str] = []
         counter = {"n": 0}
 
-        def convert(s: LLMSentence, prefix: str) -> Sentence:
-            nonlocal downgraded
+        def convert(s: LLMAnswerSentence, prefix: str) -> Sentence:
+            nonlocal downgraded, ext_downgraded
             counter["n"] += 1
-            valid = [i for i in dict.fromkeys(s.source_ids) if i in self.kb.sources]
             label = s.label
+            if label == "external":
+                # 외부 탐색 문장은 이번 검색 결과의 E-번호만 연결할 수 있습니다. 확인되지 않으면 'AI 추정'으로 낮춥니다.
+                ext_valid = [i for i in dict.fromkeys(s.source_ids) if i in ext_ok_ids]
+                if ext_valid:
+                    return Sentence(id=f"{prefix}{counter['n']}", text=s.text, label="external", source_ids=ext_valid)
+                ext_downgraded += 1
+                return Sentence(id=f"{prefix}{counter['n']}", text=s.text, label="ai_estimate", source_ids=[])
+            valid = [i for i in dict.fromkeys(s.source_ids) if i in self.kb.sources]
             if label == "research" and not valid:
                 label = "ai_estimate"
                 downgraded += 1
@@ -400,6 +409,11 @@ class OpenAIProvider:
             unconfirmed = "연결된 조사 근거가 없습니다. " + unconfirmed
         if downgraded:
             unconfirmed += f" (모델이 '조사'로 표시한 문장 {downgraded}개는 연결 자료가 확인되지 않아 'AI 추정'으로 낮췄습니다.)"
+        if ext_downgraded:
+            unconfirmed += f" (모델이 '외부 탐색'으로 표시한 문장 {ext_downgraded}개는 이번 검색의 출처와 연결되지 않아 'AI 추정'으로 낮췄습니다.)"
+        external_used = any(x.label == "external" for x in [conclusion, *reasons, *conditions])
+        if external_used:
+            unconfirmed += " ('외부 탐색' 문장은 웹 검색 AI 요약에서 가져온 것으로 원문 확인 전 정보이며, 조사 근거가 아닙니다.)"
 
         is_unknown = out.kind == "unknown"
         has_insufficient = any(x.label == "insufficient" for x in [conclusion, *reasons, *conditions])
@@ -421,7 +435,10 @@ class OpenAIProvider:
 
         analysis = Analysis(
             question=message,
-            reading_guide="문장을 누르면 연결된 근거 자료가 강조됩니다. 라벨은 '조사 / AI 추정 / 근거 부족'입니다.",
+            reading_guide="문장을 누르면 연결된 근거 자료가 강조됩니다. 라벨은 "
+            + ("'조사 / AI 추정 / 근거 부족 / 외부 탐색'" if external_used else "'조사 / AI 추정 / 근거 부족'")
+            + "입니다."
+            + (" '외부 탐색' 문장은 웹 검색 AI 요약에서 나온 것으로, 아래 근거 구성(고객군·등급)에는 포함되지 않습니다." if external_used else ""),
             why_reaction=out.why_reaction,
             sources=sources,
             gaps=Gaps(unconfirmed=unconfirmed, mix=mix, bias_notice=bias),
@@ -443,6 +460,8 @@ class OpenAIProvider:
             tags.append("근거 부족")
         if external is not None:
             tags.append("외부 탐색 " + ("완료" if external.status == "ok" else "실패"))
+        if external_used:
+            tags.append("외부 탐색 반영")
         return Answer(
             id=uuid.uuid4().hex[:8],
             kind="unknown" if is_unknown else "answered",
@@ -455,5 +474,6 @@ class OpenAIProvider:
             analysis=analysis,
             guide=guide,
             external=external,
+            external_used=external_used,
             disclaimer=disclaimer,
         )

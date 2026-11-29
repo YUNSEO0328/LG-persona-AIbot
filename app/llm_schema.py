@@ -16,6 +16,14 @@ class LLMSentence(BaseModel):
     source_ids: list[str]
 
 
+class LLMAnswerSentence(BaseModel):
+    """페르소나 답변 문장. 'external'은 외부 탐색 자료가 주어졌을 때만 쓰며, 서버가 E-번호를 검증한다."""
+
+    text: str
+    label: Literal["research", "ai_estimate", "insufficient", "external"]
+    source_ids: list[str]
+
+
 class LLMGuide(BaseModel):
     topic: str
     why_no_evidence: str
@@ -67,9 +75,9 @@ class LLMReport(BaseModel):
 
 class LLMOutput(BaseModel):
     kind: Literal["answered", "unknown"]
-    conclusion: LLMSentence
-    reasons: list[LLMSentence]
-    purchase_conditions: list[LLMSentence]
+    conclusion: LLMAnswerSentence
+    reasons: list[LLMAnswerSentence]
+    purchase_conditions: list[LLMAnswerSentence]
     why_reaction: str
     unconfirmed: str
     followups: list[str]
