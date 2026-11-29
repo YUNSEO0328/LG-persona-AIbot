@@ -139,7 +139,7 @@ class OpenAIProvider:
             demo_note_title="OpenAI 연결 모드",
             demo_note_body=body,
             persona_caption=(
-                ""  # 헤더 설명 문구는 표시하지 않음 (지식베이스 미연결일 때만 경고)
+                "38세 · 중견기업 재무팀 회계 담당 · 미국 교외 거주"
                 if ready
                 else "페르소나 지식베이스 미연결"
             ),
