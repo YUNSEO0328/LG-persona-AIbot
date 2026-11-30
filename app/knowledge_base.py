@@ -97,6 +97,41 @@ def _card_to_source(card: dict, meta: dict) -> Optional[Source]:
     )
 
 
+def _visual_quotes(node, out: list) -> None:
+    """그래프 정의 안의 quote 계열 문구를 모은다."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in ("quote", "meta_quote") and isinstance(v, str):
+                out.append(v)
+            elif k in ("quotes", "meta_quotes") and isinstance(v, list):
+                out.extend(x for x in v if isinstance(x, str))
+            else:
+                _visual_quotes(v, out)
+    elif isinstance(node, list):
+        for x in node:
+            _visual_quotes(x, out)
+
+
+def _attach_visuals(sources: dict, cards: list, specs: dict) -> None:
+    """card_visuals.json의 그래프를 자료에 붙인다. 수치·남길 문장이 카드 본문에 그대로 없으면 그 자료의 그래프는 쓰지 않는다."""
+    text_by_id = {c["id"]: c.get("text", "") for c in cards}
+    for cid, spec in specs.items():
+        if cid.startswith("_") or cid not in sources or cid not in text_by_id:
+            continue
+        text = text_by_id[cid]
+        quotes: list = []
+        _visual_quotes(spec.get("visuals", []), quotes)
+        quotes.extend(spec.get("keep", []))
+        missing = [q for q in quotes if q not in text]
+        if missing:
+            print(f"[knowledge_base] {cid} 그래프 정의의 수치가 카드 본문과 달라 그래프를 쓰지 않습니다: {missing}")
+            continue
+        src = sources[cid]
+        src.visual = spec.get("visuals") or None
+        src.rest_text = list(spec.get("keep", []))
+        src.hide_quote = bool(spec.get("hide_quote", False))
+
+
 def _read_json(path: Path, default):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
 
@@ -114,6 +149,7 @@ def load_knowledge_base(kb_dir: Path = KB_DIR) -> KnowledgeBase:
     for item in _read_json(kb_dir / "sources.json", []):
         s = Source(**item)
         sources[s.id] = s
+    _attach_visuals(sources, cards, _read_json(kb_dir / "card_visuals.json", {}))
     questions = _read_json(kb_dir / "questions.json", None)
     profile = _read_json(kb_dir / "profile.json", None)
     return KnowledgeBase(persona_text=persona_text, sources=sources, cards=cards, questions=questions, profile=profile)

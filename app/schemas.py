@@ -181,6 +181,9 @@ class Source(BaseModel):
     original_url: Optional[str] = None  # 원문 열기 링크(없으면 '링크 미등록')
     customer_group: CustomerGroup
     grade: Grade
+    visual: Optional[list[dict]] = None  # 자료 본문의 수치를 그린 그래프 정의(card_visuals.json, 본문과 대조 검증됨)
+    rest_text: Optional[list[str]] = None  # 그래프로 표현되지 않아 본문으로 남기는 문장
+    hide_quote: bool = False  # 인용문이 그래프와 완전히 겹칠 때 숨김
 
 
 class EvidenceMix(BaseModel):

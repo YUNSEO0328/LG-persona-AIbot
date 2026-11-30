@@ -207,11 +207,21 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .qchip{font-size:12.5px;border:1px solid #b9d8f3;background:#f2f8fe;color:#174f80;border-radius:999px;padding:0 11px;line-height:1.7}
 .em{font-weight:700;color:var(--primary-ink)}
 .extsum .em,.qbox .em,blockquote .em{color:#1f6fb8}
-.extsum ul{margin:4px 0 8px;padding-left:18px}.extsum li{margin:4px 0}
-.extsum .lim{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-strong);color:var(--sub);font-size:13px}
-.extsum .lim .lab2{font-weight:700;color:var(--warn-ink);margin-right:4px}
-.extsum{font-size:13.5px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:12px}
-.extsum .lab{display:inline-block;font-size:11.5px;font-weight:700;color:#1f6fb8;margin-bottom:4px}
+.extsum{background:#fff;border:1px solid #cfe3f6;border-radius:16px;padding:14px 16px 12px;margin-bottom:14px;box-shadow:0 4px 16px rgba(31,111,184,.06)}
+.es-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.es-ic{width:30px;height:30px;border-radius:10px;background:#eaf4fd;color:#1f6fb8;display:grid;place-items:center;flex:none}.es-ic .i{width:17px;height:17px}
+.es-head b{font-size:15px;font-weight:800;color:#174f80}
+.es-n{font-size:12px;color:var(--sub)}
+.es-badge{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:2px 9px}.es-badge .i{width:12px;height:12px}
+.es-lead{margin:0 0 10px;font-size:13.5px;line-height:1.6;color:#2b3446}
+.es-rows{display:flex;flex-direction:column;gap:6px}
+.es-row{display:flex;gap:11px;align-items:flex-start;background:#f6fafe;border:1px solid #e1eefa;border-radius:12px;padding:9px 12px}
+.es-ri{width:28px;height:28px;border-radius:9px;background:#fff;border:1px solid #cfe3f6;color:#1f6fb8;display:grid;place-items:center;flex:none;margin-top:1px}.es-ri .i{width:16px;height:16px}
+.es-tx{min-width:0;font-size:13.5px;line-height:1.55;color:#2b3446}
+.es-k{display:block;font-size:12.5px;font-weight:800;color:#174f80;margin-bottom:1px}
+.es-v{display:block}
+.es-v .em,.es-k .em{color:#1f6fb8}
+.es-lim{display:flex;gap:9px;align-items:flex-start;margin-top:10px;background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.55;color:var(--warn-ink)}.es-lim .i{width:16px;height:16px;margin-top:2px}.es-lim b{font-weight:800}
 .thumb.ai_estimate{background:#eceef3;color:#7b8294}.thumb.insufficient{background:#fdf0d8;color:#b9792a}
 .thumb svg{width:26px;height:26px}
 .pills{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 2px}
@@ -1049,21 +1059,13 @@ dialog.wide{width:min(1020px,95vw)}
 .an-card h4 > .i{width:19px;height:19px;color:var(--pt-deep);stroke-width:2}
 .an-card h4 .tag{margin-left:auto}
 .an-read{font-size:13.5px;line-height:1.6;color:#3a3336;margin-top:12px}
-.an-donut{display:flex;align-items:center;gap:16px}
-.an-donut svg{flex:none;width:116px;height:116px}
-.an-donut ul{list-style:none;margin:0;padding:0;flex:1;font-size:13.5px}
-.an-donut li{display:flex;align-items:center;gap:8px;padding:4px 0}
-.an-donut li i{width:10px;height:10px;border-radius:3px;flex:none}
-.an-donut li b{margin-left:auto;font-weight:800;white-space:nowrap}
-.an-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.an-kpis.two{grid-template-columns:repeat(2,1fr);margin-top:0}
-.an-kpi{background:var(--pt-blush);border:1px solid var(--pt-line);border-radius:14px;padding:10px 12px}
-.an-kpi b{display:block;font-size:24px;line-height:1.15;font-weight:800;color:var(--pt-red);letter-spacing:-.5px}
-.an-kpi span{font-size:12px;color:var(--pt-sub)}
-.an-bar{display:grid;grid-template-columns:96px minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 0}
+.an-bar{display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:10px;padding:4px 0}
 .an-bar .bl{font-size:13px;line-height:1.3;color:#3a3336;text-align:right;word-break:keep-all}
-.an-bar .bt{height:12px;border-radius:99px;background:#f6edf0;overflow:hidden}
-.an-bar .bf{height:100%;border-radius:99px;background:linear-gradient(90deg,#efc9d5,#e1a2b6)}
+.an-bar .bt{height:12px;border-radius:99px;background:#f6edf0;overflow:hidden;display:flex}
+.an-bar .bf{height:100%;flex:none;border-radius:99px;background:linear-gradient(90deg,#efc9d5,#e1a2b6)}
+.an-bar .bx{height:100%;flex:none;background:repeating-linear-gradient(135deg,#f3cfdb 0 4px,#fbeaf0 4px 8px)}
+.an-bar .bl small{display:block;font-size:11.5px;color:var(--pt-gray);margin-top:1px}
+.an-bar.wide{grid-template-columns:minmax(0,1fr) auto;row-gap:3px}.an-bar.wide .bl{text-align:left;grid-column:1/-1}.an-bar.wide .bt{grid-column:1}
 .an-bar.hl .bf{background:linear-gradient(90deg,#c2335f,var(--pt-red))}
 .an-bar .bv{font-size:12.5px;font-weight:700;min-width:44px;color:#4a4346;white-space:nowrap}
 .an-bar.hl .bl{font-weight:800;color:var(--pt-ink)}
@@ -1089,6 +1091,23 @@ dialog.wide{width:min(1020px,95vw)}
 .an-card .sbox[data-lab=external]{border-left-color:#2f8fe0}
 .an-card .sbox:last-child{margin-bottom:0}
 .an-card .pt-slider{margin-top:20px}
+.an-card[hidden]{display:none}
+.vz-wrap:empty{display:none}
+.vz-wrap{margin:10px 0 2px}
+.vz-wrap .an-chart,.vz-wrap .an-chart + .an-chart{margin:0 0 10px;padding:12px 14px;border:1px solid var(--pt-line);border-top:1px solid var(--pt-line);border-radius:14px;background:#fff}
+.vz-wrap .an-chart h5{font-size:13.5px}
+.vz-wrap .an-chart .cs{font-size:12px;margin:2px 0 8px}
+.vz-ring{display:block;width:112px;height:112px;margin:2px auto 0}
+.vz-rank{display:flex;flex-direction:column;gap:6px}.vz-rank > div{display:flex;align-items:center;gap:10px}
+.vz-rank .md{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;background:var(--pt-red);flex:none}
+.vz-rank .r2 .md{background:var(--pt-rose)}.vz-rank .r3 .md{background:var(--pt-pink);color:#5b1028}
+.vz-rank b{font-size:14px;font-weight:700;color:var(--pt-ink)}
+.vz-lows{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--pt-line)}
+.vz-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--pt-sub);margin-top:4px}.vz-legend span{display:inline-flex;align-items:center;gap:6px}
+.vz-legend .dot{width:10px;height:10px;border-radius:50%;background:var(--pt-red)}.vz-legend .band{width:18px;height:8px;border-radius:99px;background:linear-gradient(90deg,#e7b3c2,#d98ea5)}
+.vz-wrap .pt-slider{margin-top:36px}
+.vz-wrap .pt-slider .rg{top:-26px;font-size:14px}
+blockquote.vz-rest p{margin:3px 0}
 /* 자료 번호(W01-3, E-2 등) 표시 숨김: 화면 전체. 문장·자료 클릭 동작과 근거 패널은 그대로 유지 */
 .srcpill,.rd-sid{display:none}
 </style>
@@ -1567,8 +1586,9 @@ function closePanel() {
 function setTab(tab) {
   state.tab = tab;
   $("tabs").querySelectorAll("button").forEach((b) => { const on = b.dataset.t === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); if (on) b.scrollIntoView({ inline: "nearest", block: "nearest" }); });
-  const list = $("pl"), ana = $("pa"), ext = $("pe"); if (!list) return;
-  list.hidden = tab === "analysis" || tab === "external"; ana.hidden = tab !== "analysis"; if (ext) ext.hidden = tab !== "external";
+  const list = $("pl"), ext = $("pe"); if (!list) return;
+  list.hidden = tab === "external"; if (ext) ext.hidden = tab !== "external";
+  list.querySelectorAll(".an-card").forEach((c) => { c.hidden = !c.dataset.tabs.split(",").includes(tab); });
   let shown = 0;
   list.querySelectorAll(".item").forEach((i) => { const v = tab === "all" || i.dataset.type === tab; i.hidden = !v; if (v) shown++; });
   $("pempty").hidden = shown > 0;
@@ -1604,8 +1624,18 @@ function sourceItem(a, src) {
   const pills = el("div", "pills");
   const gp = el("span", "pill"); gp.append(el("i", "sw " + GROUP_CLS[src.customer_group]), document.createTextNode("고객군: " + GROUP[src.customer_group])); pills.append(gp);
   pills.append(el("span", "pill " + src.grade, "등급 " + src.grade + " · " + GRADE[src.grade])); txt.append(pills);
-  if (src.quote_label) { const ql = el("div", "gradekey", src.quote_label); ql.style.marginTop = "8px"; txt.append(ql); }
-  txt.append(el("blockquote", "", src.quote_label && src.quote_label.indexOf("원문 인용 아님") >= 0 ? src.quote : "“" + src.quote + "”"));
+  const hasViz = Array.isArray(src.visual) && src.visual.length, isTeam = !!src.quote_label && src.quote_label.indexOf("원문 인용 아님") >= 0;
+  const gk = (t) => { const q = el("div", "gradekey", t); q.style.marginTop = "8px"; return q; };
+  if (hasViz) txt.append(vzWrap(src));  /* 수치 시각화는 항상 텍스트 위 */
+  const rest = hasViz ? (src.rest_text || []) : [];
+  if (!(hasViz && (src.hide_quote || isTeam))) {
+    if (src.quote_label) txt.append(gk(src.quote_label));
+    txt.append(el("blockquote", "", isTeam ? src.quote : "“" + src.quote + "”"));
+  }
+  if (rest.length) {  /* 그래프로 표현되지 않는 문장만 그래프 아래에 */
+    txt.append(gk(isTeam ? "그래프로 표현되지 않는 내용 · 팀 정리 요약(원문 인용 아님)" : "그래프로 표현되지 않는 내용 · 팀 정리 요약"));
+    const bq = el("blockquote", "vz-rest"); rest.forEach((t) => bq.append(el("p", "", t))); txt.append(bq);
+  }
   const usedBy = allSentences(a).filter((x) => x.source_ids.includes(src.id));
   if (usedBy.length) {
     const u = el("div", "used"); u.append(document.createTextNode("연결된 문장:"));
@@ -1613,7 +1643,7 @@ function sourceItem(a, src) {
   }
   const more = el("div", "more"), dl = el("dl");
   const add = (k, v) => dl.append(el("dt", "", k), el("dd", "", v));
-  add("자료 성격", src.nature); add("출처 유형 · 조사 기간 · 표본", src.source_meta); add("원문 요약", src.summary); more.append(dl); txt.append(more);
+  add("자료 성격", src.nature); add("출처 유형 · 조사 기간 · 표본", src.source_meta); if (!hasViz) add("원문 요약", src.summary); more.append(dl); txt.append(more);
   const bt = el("div", "ibtns");
   const vb = el("button", "vbtn"); vb.type = "button"; vb.append(document.createTextNode("자세히 보기"), icon("i-down")); vb.lastChild.style.cssText = "width:14px;height:14px";
   vb.addEventListener("click", () => { const on = more.classList.toggle("show"); vb.firstChild.textContent = on ? "접기" : "자세히 보기"; }); bt.append(vb);
@@ -1626,17 +1656,30 @@ function sourceItem(a, src) {
 }
 function callout(kind, iconId, text) { const c = el("div", "callout " + kind); c.append(icon(iconId), el("div", "", text)); return c; }
 
-/* 외부 탐색 요약: '- ' 줄은 목록, '한계:' 줄은 별도 표시, 나머지는 문단 */
-function renderSummary(box, text) {
-  let ul = null;
+/* 외부 탐색 AI 요약: '- 항목: 값' 줄은 아이콘 행, '한계:' 줄은 주의 박스, 나머지는 도입 문단.
+   아이콘은 항목 이름의 키워드로만 고르며(가격·배터리 등), 맞는 것이 없으면 문서 아이콘을 쓴다. 내용은 그대로 보여 준다. */
+const EXT_ICONS = [[/가격|달러|\$|비용|할인|출시가|price/i, "i-wallet"], [/배터리|충전|battery/i, "i-battery"], [/gpu|cpu|그래픽|성능|프로세서|rtx|칩|ram|메모리/i, "i-chipset"], [/디스플레이|화면|해상도|oled|주사율|모니터|display/i, "i-monitor"], [/무게|휴대|두께|경량|가볍|kg|이동/i, "i-feather"], [/출시|일정|날짜|시기|연도|발표|clock/i, "i-clock"], [/리뷰|평가|후기|평점|반응|불만/i, "i-chat"], [/사용자|고객|구매자|게이머|응답/i, "i-people"], [/브랜드|제품|모델|노트북|라인업|시리즈/i, "i-laptop"], [/시장|점유|판매|출하|매출|비중|통계/i, "i-chart"], [/출처|링크|자료|보고서/i, "i-link"]];
+function extIcon(key) { const hit = EXT_ICONS.find(([re]) => re.test(key)); return hit ? hit[1] : "i-doc"; }
+function renderSummary(text) {
+  const wrap = el("section", "extsum"), head = el("div", "es-head");
+  const ic = el("span", "es-ic"); ic.append(icon("i-spark"));
+  const ttl = el("b", "", "AI 요약"), bd = el("span", "es-badge"); bd.append(icon("i-warn"), document.createTextNode("원문 확인 전"));
+  head.append(ic, ttl, bd); wrap.append(head);
+  const rows = el("div", "es-rows"); let lim = null, n = 0;
   String(text).split(/\r?\n/).map((l) => l.trim()).filter(Boolean).forEach((l) => {
     const m = l.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);
-    if (m) { if (!ul) { ul = el("ul"); box.append(ul); } const li = el("li"); li.append(rich(m[1])); ul.append(li); return; }
-    ul = null;
-    const lim = l.match(/^(?:\*\*)?(한계|제한|한계점)\s*[:：](?:\*\*)?\s*(.*)$/);
-    if (lim) { const d = el("div", "lim"); d.append(el("span", "lab2", "한계"), rich(lim[2])); box.append(d); }
-    else { const p = el("p"); p.style.margin = "6px 0"; p.append(rich(l)); box.append(p); }
+    const lm = (m ? m[1] : l).match(/^(?:\*\*)?(한계|제한|한계점)\s*[:：](?:\*\*)?\s*(.*)$/);
+    if (lm) { lim = lm[2]; return; }
+    if (!m) { const p = el("p", "es-lead"); p.append(rich(l)); wrap.append(p); return; }
+    const body = m[1], kv = stripMd(body).match(/^([^:：]{1,24})\s*[:：]\s*(.+)$/), row = el("div", "es-row"), ri = el("span", "es-ri");
+    ri.append(icon(extIcon(kv ? kv[1] : body))); const tx = el("div", "es-tx"); n++;
+    if (kv) { const idx = body.search(/[:：]/); const k = el("b", "es-k"); k.append(rich(body.slice(0, idx).replace(/^\*\*|\*\*$/g, "").trim())); const v = el("span", "es-v"); v.append(rich(body.slice(idx + 1).trim())); tx.append(k, v); }
+    else { const v = el("span", "es-v"); v.append(rich(body)); tx.append(v); }
+    row.append(ri, tx); rows.append(row);
   });
+  if (n) { wrap.append(rows); ttl.after(el("span", "es-n", n + "개 항목")); }
+  if (lim !== null) { const w = el("div", "es-lim"); w.append(icon("i-warn")); const t = el("div"); t.append(el("b", "", "한계 "), rich(lim)); w.append(t); wrap.append(w); }
+  return wrap;
 }
 function labelExt() { return el("span", "tag external", "외부 탐색"); }
 function renderExternal(ex, a) {
@@ -1660,7 +1703,7 @@ function renderExternal(ex, a) {
     pe.append(el("h4", "", "검색한 질의 (" + ex.queries.length + ")"));
     const q = el("div", "qchips"); ex.queries.forEach((x) => q.append(el("span", "qchip", x))); pe.append(q);
   }
-  if (ex.summary) { const sm = el("div", "extsum"); sm.append(el("span", "lab", "AI 요약 · 원문 확인 전")); renderSummary(sm, ex.summary); pe.append(sm); }
+  if (ex.summary) pe.append(renderSummary(ex.summary));
   if (!ex.sources.length) pe.append(callout("warn", "i-warn", "연결된 출처 링크가 없습니다. 요약을 근거로 사용할 수 없습니다."));
   ex.sources.forEach((s) => {
     const it = el("div", "item"); it.dataset.type = "external"; it.dataset.src = s.id;
@@ -1679,159 +1722,80 @@ function renderExternal(ex, a) {
   });
   return pe;
 }
-/* ---------- 분석 탭: 프로필과 같은 카드·도넛·막대 시각화 ---------- */
-const AN_LAB_COL = { research: "#3b5ba5", ai_estimate: "#8b93a6", insufficient: "#e3a02b", external: "#2f8fe0" };
-const AN_GRP_COL = { lg: "#c0529a", ot: "#18808a", ge: "#7b869b" };
-function anCard(ana, title, ic, extra) {
+/* ---------- 자료별 수치 시각화 ----------
+   그래프 정의는 서버(card_visuals.json)에서 오며, 수치·문장이 자료 본문과 일치할 때만 내려온다. 화면에서 새 수치를 만들지 않는다. */
+const VZ_NF = (n) => Number.isInteger(n) ? n.toLocaleString("en-US") : String(n);
+const VZ_USD = (n) => "$" + VZ_NF(n);
+function vzBox(v) { const box = el("div", "an-chart"); box.append(el("h5", "", v.title)); if (v.subtitle) box.append(el("div", "cs", v.subtitle)); return box; }
+function vzRing(v) {
+  const box = vzBox(v), R = 42, C = 2 * Math.PI * R, txt = v.text || (VZ_NF(v.value) + (v.unit || ""));
+  const svg = document.createElementNS(SVGNS, "svg"); svg.setAttribute("viewBox", "0 0 100 100"); svg.setAttribute("class", "vz-ring"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", v.title + " " + txt);
+  const mk = (tag, at) => { const e = document.createElementNS(SVGNS, tag); Object.keys(at).forEach((k) => e.setAttribute(k, at[k])); return e; };
+  svg.append(mk("circle", { cx: 50, cy: 50, r: R, fill: "none", stroke: "#f6edf0", "stroke-width": 12 }));
+  svg.append(mk("circle", { cx: 50, cy: 50, r: R, fill: "none", stroke: "#A50034", "stroke-width": 12, "stroke-linecap": "round", "stroke-dasharray": (C * Math.min(100, v.value) / 100) + " " + C, transform: "rotate(-90 50 50)" }));
+  const t = mk("text", { x: 50, y: 56, "text-anchor": "middle", "font-size": txt.length > 5 ? 17 : 22, "font-weight": 800, fill: "#1d1a1c" }); t.textContent = txt; svg.append(t);
+  box.append(svg); return box;
+}
+function vzBars(v) {
+  const box = vzBox(v), list = el("div"); list.setAttribute("role", "list");
+  const fmt = (x) => x.text || (VZ_NF(x.value) + (v.unit === "%" ? "%" : v.unit ? " " + v.unit : ""));
+  v.items.forEach((x) => {
+    const lo = x.range ? x.range[0] : x.value, hi = x.range ? x.range[1] : x.value, max = v.max || hi;
+    const r = el("div", "an-bar" + (x.label === v.highlight ? " hl" : "") + (x.label.length > 14 || x.sub ? " wide" : "")); r.setAttribute("role", "listitem"); r.setAttribute("aria-label", x.label + " " + fmt(x));
+    const bl = el("div", "bl", x.label); if (x.sub) bl.append(el("small", "", x.sub));
+    const t = el("div", "bt"), f = el("div", "bf"); f.style.width = Math.min(100, lo / max * 100) + "%"; t.append(f);
+    if (x.range) { const g = el("div", "bx"); g.style.width = Math.min(100 - lo / max * 100, (hi - lo) / max * 100) + "%"; t.append(g); }
+    r.append(bl, t, el("div", "bv", fmt(x))); list.append(r);
+  });
+  box.append(list); if (v.caption) box.append(el("div", "an-take", "→ " + v.caption)); return box;
+}
+function vzTiles(v) {
+  const box = vzBox(v), tl = el("div", "an-tiles"); if (v.items.length === 1) tl.style.gridTemplateColumns = "1fr";
+  v.items.forEach((x) => { const t = el("div", "an-tile"); t.append(el("b", "", x.value), el("span", "", x.label)); tl.append(t); });
+  box.append(tl); return box;
+}
+function vzRank(v) {
+  const box = vzBox(v), ol = el("div", "vz-rank");
+  v.items.forEach((x) => { const r = el("div", "r" + x.rank); r.append(el("span", "md", String(x.rank)), el("b", "", x.label)); ol.append(r); });
+  box.append(ol);
+  if ((v.low || []).length) { const lw = el("div", "vz-lows"); v.low.forEach((x) => { const c = el("span", "an-chip no", x.label + " · " + x.note); lw.append(c); }); box.append(lw); }
+  return box;
+}
+function vzRange(v) {
+  const box = vzBox(v), span = v.axis_max - v.axis_min, pos = (x) => ((x - v.axis_min) / span * 100) + "%";
+  const sl = el("div", "pt-slider"); sl.setAttribute("role", "img"); sl.setAttribute("aria-label", "예산 " + VZ_USD(v.min) + "~" + VZ_USD(v.max) + ", 실제 " + VZ_USD(v.actual));
+  const band = el("div", "bd"); band.style.left = pos(v.min); band.style.width = ((v.max - v.min) / span * 100) + "%";
+  const th = el("div", "th"); th.style.left = pos(v.actual);
+  const l = el("div", "tk", VZ_USD(v.axis_min)); l.style.left = "0"; const r = el("div", "tk r", VZ_USD(v.axis_max)); r.style.left = "100%";
+  const rg = el("div", "rg", VZ_USD(v.min) + " ~ " + VZ_USD(v.max)); rg.style.left = pos((v.min + v.max) / 2);
+  sl.append(el("div", "tr"), band, th, l, r, rg); box.append(sl);
+  const lg = el("div", "vz-legend"); const a = el("span"); a.append(el("i", "dot"), document.createTextNode("실제 구매가 " + VZ_USD(v.actual))); const b = el("span"); b.append(el("i", "band"), document.createTextNode("예산 범위")); lg.append(a, b); box.append(lg);
+  return box;
+}
+const VZ_BUILD = { ring: vzRing, bars: vzBars, tiles: vzTiles, rank: vzRank, range: vzRange };
+function vzWrap(src) {
+  const w = el("div", "vz-wrap");
+  (src.visual || []).forEach((v) => { const f = VZ_BUILD[v.type]; if (f) w.append(f(v)); });
+  return w;
+}
+/* 탭 카드(문장 기반 설명): 라벨 개수·구성 같은 집계는 보여 주지 않는다. tabs: 보일 탭(쉼표 구분), setTab이 탭에 맞게 숨김/표시 */
+function anTabCard(tabs, title, ic, extra) {
   const c = el("section", "an-card"), h = el("h4"); h.append(icon(ic), document.createTextNode(title)); if (extra) h.append(extra);
-  c.append(h); ana.append(c); return c;
+  c.dataset.tabs = tabs; c.append(h); return c;
 }
-function anDonut(items, centerLab, unit) {
-  const total = items.reduce((s, x) => s + x.n, 0), live = items.filter((x) => x.n > 0);
-  const R = 46, C = 2 * Math.PI * R, gap = live.length > 1 ? 2.5 : 0;
-  const svg = document.createElementNS(SVGNS, "svg"); svg.setAttribute("viewBox", "0 0 120 120"); svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", centerLab + ": " + items.map((x) => x.label + " " + x.n + unit).join(", "));
-  const ring = (col, dash, off) => {
-    const c = document.createElementNS(SVGNS, "circle");
-    c.setAttribute("cx", 60); c.setAttribute("cy", 60); c.setAttribute("r", R); c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 16);
-    c.setAttribute("transform", "rotate(-90 60 60)"); if (dash != null) { c.setAttribute("stroke-dasharray", dash + " " + (C - dash)); c.setAttribute("stroke-dashoffset", -off); } return c;
-  };
-  svg.append(ring("#f6edf0"));
-  let off = 0;
-  live.forEach((x) => {
-    const len = x.n / total * C, c = ring(x.col, Math.max(0, len - gap), off);
-    const tt = document.createElementNS(SVGNS, "title"); tt.textContent = x.label + " " + x.n + unit; c.append(tt); svg.append(c); off += len;
-  });
-  const t1 = document.createElementNS(SVGNS, "text"); t1.setAttribute("x", 60); t1.setAttribute("y", 62); t1.setAttribute("text-anchor", "middle");
-  t1.setAttribute("font-size", "26"); t1.setAttribute("font-weight", "800"); t1.setAttribute("fill", "#1d1a1c"); t1.textContent = total;
-  const t2 = document.createElementNS(SVGNS, "text"); t2.setAttribute("x", 60); t2.setAttribute("y", 79); t2.setAttribute("text-anchor", "middle");
-  t2.setAttribute("font-size", "11"); t2.setAttribute("fill", "#6f666a"); t2.textContent = centerLab;
-  svg.append(t1, t2);
-  const wrap = el("div", "an-donut"); wrap.append(svg);
-  const ul = el("ul");
-  items.forEach((x) => { const li = el("li"), i = el("i"); i.style.background = x.col; li.append(i, document.createTextNode(x.label), el("b", "", x.n + unit + (total ? " · " + Math.round(x.n / total * 100) + "%" : ""))); ul.append(li); });
-  wrap.append(ul); return wrap;
-}
-/* rows: [{label, n, col?, hl?}], max: 막대 100%에 해당하는 값, fmt: 값 표시 */
-function anBars(rows, max, fmt) {
-  const list = el("div"); list.setAttribute("role", "list");
-  rows.forEach((x) => {
-    const r = el("div", "an-bar" + (x.hl ? " hl" : "")); r.setAttribute("role", "listitem"); r.setAttribute("aria-label", x.label + " " + fmt(x.n));
-    const t = el("div", "bt"), f = el("div", "bf"); f.style.width = (max ? Math.min(100, x.n / max * 100) : 0) + "%"; if (x.col) f.style.background = x.col; t.append(f);
-    r.append(el("div", "bl", x.label), t, el("div", "bv", fmt(x.n))); list.append(r);
-  });
-  return list;
-}
-function anCount(arr, keyFn) { const m = new Map(); arr.forEach((x) => { const k = keyFn(x); m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()]; }
-async function anLoadProfile() {
-  if (state.profile) return state.profile;
-  try { const r = await fetch("/api/profile"); if (!r.ok) throw new Error(r.status); state.profile = await r.json(); } catch (e) { return null; }
-  return state.profile;
-}
-/* 이 답변에 연결된 자료 중 프로필 지식베이스에 수치가 있는 것만 차트로 보여 준다(새 수치를 만들지 않는다) */
-function anFillStats(host, a) {
-  anLoadProfile().then((P) => {
-    host.textContent = "";
-    if (!P || !P.available) { host.append(el("div", "muted", "수치 자료를 불러오지 못했습니다.")); return; }
-    const pr = P.profile, cited = new Set(a.analysis.sources.map((s) => s.id)), hit = (ids) => (ids || []).some((i) => cited.has(i));
-    const charts = (pr.market_charts || []).filter((ch) => hit(ch.sources));
-    const stats = (pr.stats || []).filter((x) => hit(x.sources)), week = ((pr.week || {}).items || []).filter((x) => hit(x.sources));
-    const bd = pr.budget && hit(pr.budget.sources) ? pr.budget : null;
-    if (!charts.length && !stats.length && !week.length && !bd) { host.append(el("div", "muted", "이 답변에 연결된 자료 중 수치로 보여 줄 자료가 없습니다.")); return; }
-    const title = (ids) => { const s = a.analysis.sources.find((z) => (ids || []).includes(z.id)); return s ? s.title : ""; };
-    charts.forEach((ch) => {
-      const box = el("div", "an-chart");
-      const h = el("h5", "", ch.title); h.append(basisChip("public")); box.append(h, el("div", "cs", ch.subtitle));
-      box.append(anBars(ch.items.map(([lab, v]) => ({ label: lab, n: v, hl: lab === ch.highlight })), 100, (v) => v + "%"));
-      box.append(el("div", "an-take", "→ " + ch.takeaway), el("div", "an-note", ch.note + (title(ch.sources) ? " · 연결 자료: " + title(ch.sources) : "")));
-      host.append(box);
-    });
-    if (stats.length || week.length || bd) {
-      const box = el("div", "an-chart");
-      const h = el("h5", "", "인터뷰에서 확인된 수치"); h.append(basisChip("interview")); box.append(h, el("div", "cs", "인터뷰 응답에서 나온 값입니다. 응답자 수가 적어 비율·통계가 아닙니다."));
-      const tl = el("div", "an-tiles");
-      stats.forEach((x) => { const t = el("div", "an-tile"); t.append(el("b", "", x.value), el("span", "", x.label)); tl.append(t); });
-      week.forEach((x) => { const t = el("div", "an-tile"); t.append(el("b", "", x.value + (x.plus ? "+" : "") + x.unit), el("span", "", "주당 " + x.label)); tl.append(t); });
-      if (tl.children.length) box.append(tl);
-      if (bd) {
-        const span = bd.axis_max - bd.axis_min, pos = (v) => ((v - bd.axis_min) / span * 100) + "%", usd = (v) => "$" + v.toLocaleString("en-US");
-        box.append(el("div", "an-sub2", "예산 범위와 실제 구매가"));
-        const sl = el("div", "pt-slider"); sl.setAttribute("role", "img"); sl.setAttribute("aria-label", bd.note);
-        const band = el("div", "bd"); band.style.left = pos(bd.min); band.style.width = ((bd.max - bd.min) / span * 100) + "%";
-        const th = el("div", "th"); th.style.left = pos(bd.actual); th.title = "실제 구매가 " + usd(bd.actual);
-        const l = el("div", "tk", usd(bd.axis_min)); l.style.left = "0"; const r = el("div", "tk r", usd(bd.axis_max)); r.style.left = "100%";
-        const rg = el("div", "rg", usd(bd.min) + " ~ " + bd.max.toLocaleString("en-US")); rg.style.left = pos((bd.min + bd.max) / 2);
-        sl.append(el("div", "tr"), band, th, l, r, rg); box.append(sl, el("div", "an-note", bd.note));
-      }
-      host.append(box);
-    }
-  });
-}
-function buildAnalysis(a, sents) {
-  const an = a.analysis, c = labelCounts(a), total = c.research + c.ai_estimate + c.insufficient + c.external, cs = an.card_summary;
-  const ana = el("div"); ana.id = "pa"; ana.hidden = true;
-
-  let s = anCard(ana, "한눈에 보기", "i-chart");
-  s.append(anDonut(["research", "ai_estimate", "insufficient", "external"].filter((k) => k !== "external" || c.external).map((k) => ({ label: LABEL[k], n: c[k], col: AN_LAB_COL[k] })), "답변 문장", "개"));
-  const kp = el("div", "an-kpis");
-  [[cs.source_count, "연결된 자료(건)"], [total, "답변 문장(개)"], [c.research, "조사 라벨(개)"]].forEach(([n, l]) => { const t = el("div", "an-kpi"); t.append(el("b", "", String(n)), el("span", "", l)); kp.append(t); });
-  s.append(kp); const rg = richEl("div", "an-read", an.reading_guide); s.append(rg);
-
-  s = anCard(ana, "문장별 근거 구분", "i-doc");
-  sents.forEach((x) => {
-    const b = el("div", "sbox"); b.dataset.sid = x.id; b.dataset.lab = x.label; b.tabIndex = 0;
-    b.append(el("span", "where", whereLabel(a, x)), labelTag(x.label, a.is_sample), rich(x.text), document.createTextNode(" "));
-    x.source_ids.forEach((id) => { const p = el("span", "srcpill" + (srcTab(id) ? " ext" : ""), sid(id)); p.addEventListener("click", (ev) => { ev.stopPropagation(); openPanel(a.id, x.id, id, srcTab(id)); }); b.append(p); });
-    if (!x.source_ids.length) b.append(el("span", "muted", "(연결 자료 없음)"));
-    b.addEventListener("click", () => openPanel(a.id, x.id));
-    b.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPanel(a.id, x.id); } });
-    s.append(b);
-  });
-
-  s = anCard(ana, "근거 구성", "i-people");
-  s.append(richEl("div", "an-read", an.gaps.unconfirmed));
-  const m = an.gaps.mix, tot = m.lg_buyer + m.other_brand_buyer + m.general;
-  if (!tot) s.append(el("div", "muted", "연결된 자료가 없어 고객군·등급 구성을 표시할 수 없습니다."));
-  else {
-    const pct = (v) => v + "건 · " + Math.round(v / tot * 100) + "%";
-    s.append(el("div", "an-grp", "고객군 (출처 자료의 조사 대상)"));
-    s.append(anBars([{ label: "LG 구매자", n: m.lg_buyer, col: AN_GRP_COL.lg }, { label: "타사 구매자", n: m.other_brand_buyer, col: AN_GRP_COL.ot }, { label: "제품 무관·일반", n: m.general, col: AN_GRP_COL.ge }], tot, pct));
-    const GR = { A: "A · 원문 확인", B: "B · 미재확인", C: "C · 참고" }, GC = { A: "#c2335f", B: "#e1a2b6", C: "#cfcfd4" };
-    const gc = anCount(an.sources, (x) => x.grade).sort((x, y) => x[0].localeCompare(y[0]));
-    s.append(el("div", "an-grp", "근거 등급"));
-    s.append(anBars(gc.map(([g, n]) => ({ label: GR[g] || g, n, col: GC[g] })), an.sources.length, (v) => v + "건"));
-    const kc = anCount(an.sources, (x) => x.kind).sort((x, y) => y[1] - x[1]);
-    s.append(el("div", "an-grp", "자료 종류"));
-    s.append(anBars(kc.map(([k, n]) => ({ label: k, n })), an.sources.length, (v) => v + "건"));
-  }
-  if (an.gaps.bias_notice) { const bn = callout("bias", "i-info", an.gaps.bias_notice); bn.style.marginTop = "12px"; bn.style.marginBottom = "0"; s.append(bn); }
-
-  s = anCard(ana, "근거 자료 속 수치", "i-chart");
-  const sh = el("div", "an-stats"); sh.append(el("div", "muted", "불러오는 중…")); s.append(sh); anFillStats(sh, a);
-
-  if (a.external) {
-    s = anCard(ana, "외부 탐색", "i-ext", labelExt());
-    const ex = a.external, kx = el("div", "an-kpis two");
-    [[ex.status === "ok" ? ex.sources.length : 0, "찾은 자료(건)"], [c.external, "외부 탐색 문장(개)"]].forEach(([n, l]) => { const t = el("div", "an-kpi"); t.append(el("b", "", String(n)), el("span", "", l)); kx.append(t); });
-    s.append(kx, el("div", "an-read", ex.status === "ok"
-      ? "웹 검색 자료를 페르소나에게 '방금 찾아본 정보'로 전달했습니다. 이 자료에서 나온 문장에는 '외부 탐색' 라벨이 붙고, 근거 구성(고객군·등급)에는 포함하지 않았습니다."
-      : "웹 검색이 완료되지 않아 페르소나는 외부 자료 없이 답했습니다."));
-    const eb = el("button", "vbtn"); eb.type = "button"; eb.style.marginTop = "8px"; eb.append(document.createTextNode("외부 탐색 탭 보기"), icon("i-ext")); eb.lastChild.style.cssText = "width:14px;height:14px";
-    eb.addEventListener("click", () => setTab("external")); s.append(eb);
-  }
-
-  s = anCard(ana, "반응이 나온 이유", "i-spark"); s.append(richEl("div", "an-read", an.why_reaction));
-
-  s = anCard(ana, "근거 카드 요약", "i-target");
+function buildTabCards(a) {
+  const an = a.analysis, cs = an.card_summary, top = [], bottom = [];
+  let s = anTabCard("all,ai_estimate", "반응이 나온 이유", "i-spark"); s.append(richEl("div", "an-read", an.why_reaction)); s.lastChild.style.marginTop = "0"; top.push(s);
+  s = anTabCard("all,research", "확인되지 않은 부분", "i-info"); s.append(richEl("div", "an-read", an.gaps.unconfirmed)); s.lastChild.style.marginTop = "0"; top.push(s);
+  s = anTabCard("all,insufficient", "근거 카드 요약", "i-target");
   s.append(el("div", "an-grp", "응답한 주제")); const ac = el("div", "an-chips");
   if (cs.answered_topics.length) cs.answered_topics.forEach((t) => ac.append(el("span", "an-chip", t))); else ac.append(el("span", "muted", "없음"));
   s.append(ac, el("div", "an-grp", "다루지 못한 주제")); const uc = el("div", "an-chips");
   if (cs.unanswered_topics.length) cs.unanswered_topics.forEach((t) => uc.append(el("span", "an-chip no", t))); else uc.append(el("span", "muted", "없음"));
-  s.append(uc, el("div", "an-grp", "소수 의견"), el("div", "an-read", cs.minority_opinion || "없음"));
-
-  s = anCard(ana, "후속 조사 질문 후보", "i-help", labelTag("ai_estimate"));
-  const fu = el("ul", "l"); an.followups.forEach((f) => fu.append(richEl("li", "", f))); s.append(fu, el("div", "muted", "담당자 확인 필요"));
-  return ana;
+  s.append(uc, el("div", "an-grp", "소수 의견"), el("div", "an-read", cs.minority_opinion || "없음")); s.lastChild.style.marginTop = "0"; top.push(s);
+  s = anTabCard("all,ai_estimate,insufficient", "후속 조사 질문 후보", "i-help", labelTag("ai_estimate"));
+  const fu = el("ul", "l"); an.followups.forEach((f) => fu.append(richEl("li", "", f))); s.append(fu, el("div", "muted", "담당자 확인 필요")); bottom.push(s);
+  return { top, bottom };
 }
 
 function renderPanel(a) {
@@ -1845,7 +1809,7 @@ function renderPanel(a) {
   /* 탭 */
   const tabs = $("tabs"); tabs.textContent = "";
   [["all", "전체 (" + counts.all + ")"], ["research", "조사 (" + counts.research + ")"], ["ai_estimate", "AI 추정 (" + counts.ai_estimate + ")"], ["insufficient", "근거 부족 (" + counts.insufficient + ")"]]
-    .concat(a.external ? [["external", a.external.status === "ok" ? "외부 탐색 (" + a.external.sources.length + ")" : "외부 탐색 (실패)"]] : [], [["analysis", "분석"]]).forEach(([k, label]) => {
+    .concat(a.external ? [["external", a.external.status === "ok" ? "외부 탐색 (" + a.external.sources.length + ")" : "외부 탐색 (실패)"]] : []).forEach(([k, label]) => {
     const b = el("button", "", label); b.type = "button"; b.dataset.t = k; b.setAttribute("role", "tab"); b.addEventListener("click", () => setTab(k)); tabs.append(b);
   });
 
@@ -1854,9 +1818,11 @@ function renderPanel(a) {
   if (!an.sources.length) list.append(callout("warn", "i-warn", "연결된 조사 근거가 없습니다. 이 답변의 문장은 AI 추정이거나 근거 부족입니다."));
   else if (a.is_sample) list.append(callout("warn", "i-info", "샘플 자료 " + an.sources.length + "건이 연결된 화면 예시입니다. 실제 조사 근거가 아닙니다."));
   if (an.gaps.bias_notice) list.append(callout("bias", "i-info", an.gaps.bias_notice));
+  const tc = buildTabCards(a); tc.top.forEach((x) => list.append(x));
   an.sources.forEach((s) => list.append(sourceItem(a, s)));
   aiItems.forEach((s) => list.append(sentenceItem(a, s)));
   noItems.forEach((s) => list.append(sentenceItem(a, s)));
+  tc.bottom.forEach((x) => list.append(x));
   const empty = el("div", "empty", "해당하는 항목이 없습니다."); empty.id = "pempty"; empty.hidden = true; list.append(empty);
   const gk = el("details", "gk"); gk.append(el("summary", "", "근거 등급 기준"));
   const ul = el("ul", "gradekey l");
@@ -1869,8 +1835,6 @@ function renderPanel(a) {
   /* 외부 탐색 */
   if (a.external) body.append(renderExternal(a.external, a));
 
-  /* 분석 */
-  const ana = buildAnalysis(a, sents); body.append(ana);
   $("pfoot").textContent = an.fixed_notice;
 }
 

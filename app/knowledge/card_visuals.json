@@ -1,0 +1,109 @@
+{
+  "_설명": "자료 카드(cards.json)의 수치를 화면에서 그래프로 보여 주기 위한 정의입니다. 모든 수치(quote)는 해당 카드 본문에 그대로 있는 문구여야 하며, 서버가 시작할 때 확인해 어긋나면 그 자료의 그래프를 쓰지 않습니다. keep은 그래프로 표현되지 않아 본문으로 남기는 문장(카드 본문의 원문 그대로)입니다. hide_quote는 인터뷰 원문(영어)이 수치뿐이라 그래프와 겹칠 때만 true입니다.",
+  "P-1": {
+    "visuals": [{"type": "ring", "title": "1년에 두 곳 이상에서 일하는 프리랜서('anywhere worker')", "subtitle": "Fiverr 2025 조사 · n=3,500", "value": 32, "unit": "%", "quote": "프리랜서의 32%가 1년에 두 곳 이상에서 일하는 'anywhere worker'", "meta_quote": "n=3,500"}],
+    "keep": []
+  },
+  "P-2": {
+    "visuals": [{"type": "ring", "title": "전용 작업 공간 없이 식탁·소파 등에서 일하는 재택근무 경험자", "subtitle": "SSRS 2025 조사 · 미국 취업자 n=1,275", "value": 26, "unit": "%", "quote": "재택근무 경험자의 26%는 전용 작업 공간 없이 식탁·소파 등에서 일한다", "meta_quote": "n=1,275"}],
+    "keep": []
+  },
+  "P-3": {
+    "visuals": [{"type": "bars", "title": "경량 고성능 한 대 vs 두 대 구성 가격", "subtitle": "미국 공식 스토어 가격 · 2026-11 조회", "stack": true, "max": 3600, "items": [
+      {"label": "MacBook Air M5 + Acer Nitro V 16 RTX 5060 (2대)", "sub": "$1,099 + $1,299.99", "value": 2399, "text": "≈ $2,399", "quotes": ["MacBook Air M5 1,099달러", "Acer Nitro V 16 RTX 5060 1,299.99달러", "≈ 2,399달러"]},
+      {"label": "MSI Stealth A16 RTX 5070 Ti (1대)", "range": [2699, 2899.99], "text": "$2,699~2,899.99", "quote": "2,699~2,899.99달러"},
+      {"label": "ASUS Zephyrus G14 2026 RTX 5070 Ti (1대)", "value": 3599.99, "text": "$3,599.99", "quote": "3,599.99달러"}]}],
+    "keep": ["한 대가 항상 싸지는 않다."]
+  },
+  "P-4": {
+    "visuals": [{"type": "bars", "title": "Steam 사용자 운영체제 비중", "subtitle": "Steam 하드웨어 조사", "unit": "%", "max": 100, "items": [
+      {"label": "Windows", "value": 95, "text": "약 95%", "quote": "Windows는 약 95%"},
+      {"label": "macOS", "value": 2, "text": "약 2%", "quote": "macOS는 약 2%"}]}],
+    "keep": ["커널 수준 안티치트 게임(Valorant, Fortnite, Call of Duty 멀티 등)은 맥에서 실행되지 않는다."]
+  },
+  "P-6": {
+    "visuals": [{"type": "bars", "title": "가격이 오르면 먼저 낮출 사양", "subtitle": "북미 PC 구매 예정자 151명(전체 n=462) · Futurum Research 2026 · AI 진행자 음성 인터뷰", "unit": "%", "max": 100, "highlight": "CPU·RAM", "caption": "처리 성능은 가장 마지막까지 지킨다", "items": [
+      {"label": "저장공간", "value": 44, "quote": "저장공간 44%"},
+      {"label": "화면 크기", "value": 34, "quote": "화면 크기 34%"},
+      {"label": "GPU·그래픽", "value": 20, "quote": "GPU 20%"},
+      {"label": "AI 기능", "value": 19, "quote": "AI 기능 19%"},
+      {"label": "디자인·브랜드", "value": 16, "quote": "디자인·브랜드 16%"},
+      {"label": "CPU·RAM", "value": 4, "quote": "CPU·RAM 4%"}], "meta_quotes": ["n=462", "북미 151명", "AI 진행자 음성 인터뷰", "처리 성능은 가장 마지막까지 지킨다"]}],
+    "keep": []
+  },
+  "P-7": {
+    "visuals": [{"type": "bars", "title": "앞으로 더 원하는 특성", "subtitle": "Intel 의뢰 2023 노트북 구매자 조사 · 500달러 초과 Windows 게이밍 노트북", "unit": "%", "max": 100, "items": [
+      {"label": "배터리", "value": 29, "quote": "배터리 29%"},
+      {"label": "가볍고 얇은 디자인", "value": 27, "quote": "가볍고 얇은 디자인 27%"},
+      {"label": "RAM", "value": 26, "quote": "RAM 26%"},
+      {"label": "빠른 충전", "value": 24, "quote": "빠른 충전 24%"},
+      {"label": "저장공간", "value": 22, "quote": "저장공간 22%"},
+      {"label": "발열 감소", "value": 21, "quote": "발열 감소 21%"},
+      {"label": "그래픽 향상", "value": 19, "quote": "그래픽 향상 19%"},
+      {"label": "성능 향상", "value": 19, "quote": "성능 향상 19%"},
+      {"label": "저소음", "value": 15, "quote": "저소음 15%"}], "meta_quotes": ["Intel 의뢰 2023 노트북 구매자 조사", "500달러 초과 Windows 게이밍 노트북"]}],
+    "keep": ["살 때의 순위가 아니라 \"다음에 더 좋아졌으면 하는 점\"이다.", "Intel은 이를 \"최고 성능을 찾는 게이머 외에 이동성과 배터리를 원하는 게이머도 있다\"는 근거로 제시했다."]
+  },
+  "P-8": {
+    "visuals": [
+      {"type": "bars", "title": "Steam 하드웨어 조사 GPU 구성", "subtitle": "Jon Peddie Research 2023 분석에서 인용한 구성비", "unit": "%", "max": 100, "items": [
+        {"label": "데스크톱", "value": 68, "quote": "데스크톱 68%"},
+        {"label": "노트북", "value": 10, "quote": "노트북 10%"},
+        {"label": "겸용", "value": 20, "quote": "겸용 20%"}], "meta_quote": "Steam 하드웨어 조사 GPU 구성"},
+      {"type": "bars", "title": "열성 PC 게이머가 플레이하는 기기 (JPR 추정)", "subtitle": "위 구성을 재배분해 추정한 값", "unit": "%", "max": 100, "items": [
+        {"label": "데스크톱", "value": 87, "quote": "87%가 데스크톱"},
+        {"label": "노트북", "value": 13, "quote": "13%가 노트북"}]}],
+    "keep": ["게이밍 노트북은 대다수가 게임용으로 쓰이지 않을 가능성이 매우 높고, 파워유저가 워크스테이션(업무용)으로 쓸 가능성이 높다고 분석."]
+  },
+  "R-1": {
+    "visuals": [{"type": "bars", "title": "배터리 사용 시간", "subtitle": "ASUS Zephyrus G14 2026 전문 리뷰", "unit": "시간", "max": 8, "items": [
+      {"label": "일반 작업", "value": 5, "text": "약 5시간", "quote": "일반 작업 배터리 약 5시간"},
+      {"label": "절약 설정", "range": [7, 8], "text": "7~8시간", "quote": "절약 설정 7~8시간"}]}],
+    "keep": ["Zephyrus G14 2026은 휴대하기 좋은 업무·게임 하이브리드로 평가되지만 고가이고, 고부하 팬 소음이 회의실에서 눈에 띌 수 있다.", "250W 충전기가 크다."]
+  },
+  "R-2": {
+    "visuals": [
+      {"type": "tiles", "title": "무게", "subtitle": "Razer Blade 14 2025 전문 리뷰", "items": [{"value": "약 1.63kg", "label": "본체 무게", "quote": "약 1.63kg"}]},
+      {"type": "bars", "title": "배터리 사용 시간", "subtitle": "Razer Blade 14 2025 전문 리뷰", "unit": "시간", "max": 6, "items": [
+        {"label": "웹 서핑", "value": 5, "text": "약 5시간", "quote": "웹 서핑 배터리 약 5시간"},
+        {"label": "게임", "value": 2.2333, "text": "약 2시간 14분", "quote": "게임 약 2시간 14분"}]}],
+    "keep": ["휴대성이 강점"]
+  },
+  "R-3": {
+    "visuals": [{"type": "bars", "title": "배터리 테스트 시간", "subtitle": "HP OMEN Transcend 14 전문 리뷰", "unit": "시간", "max": 6, "items": [
+      {"label": "비게임", "value": 4.15, "text": "4시간 9분", "quote": "비게임 4시간 9분"},
+      {"label": "게임", "value": 0.9667, "text": "58분", "quote": "게임 58분"}]}],
+    "keep": ["업무용 노트북 같은 디자인이 장점"]
+  },
+  "W01-3": {
+    "visuals": [{"type": "rank", "title": "다음 노트북의 중요 요소 1~3순위", "subtitle": "인터뷰 응답", "items": [
+      {"label": "그래픽 성능", "rank": 1},
+      {"label": "배터리", "rank": 2},
+      {"label": "디스플레이 품질", "rank": 3}], "quote": "그래픽 성능 > 배터리 > 디스플레이 품질", "low": [{"label": "무게", "note": "3위 안에 없음", "quote": "무게는 3위 안에 없음"}]}],
+    "keep": ["가장 먼저 포기할 것은 사무실·회의실용 디자인(회사에 들고 가지 않아서)."]
+  },
+  "W01-6": {
+    "visuals": [{"type": "tiles", "title": "게임 빈도", "subtitle": "인터뷰 응답", "items": [
+      {"value": "주 4회 이상", "label": "게임", "quote": "게임은 주 4회 이상"},
+      {"value": "주 2회 이상", "label": "아들과 함께 (최소)", "quote": "최소 주 2회"}]}],
+    "keep": ["GTA, Madden, League of Legends, Fortnite.", "가장 자주 쓰는 게임 기기는 콘솔."]
+  },
+  "W01-9": {
+    "visuals": [{"type": "range", "title": "예산 범위와 실제 구매가", "subtitle": "인터뷰 응답 · 세금 포함", "axis_min": 1000, "axis_max": 2500, "min": 1600, "max": 2000, "actual": 1700, "quotes": ["예산 1,600~2,000달러", "실제 세금 포함 1,700달러"]}],
+    "keep": ["제조사 웹사이트에서 프라임데이·세일 때 구입."],
+    "hide_quote": true
+  },
+  "W01-10": {
+    "visuals": [{"type": "ring", "title": "외부 모니터 없이 쓸 때(밖에 있거나 집에서 주변기기를 끌고 다니기 싫을 때)", "subtitle": "인터뷰 응답 · 응답자 본인이 말한 대략의 비중", "value": 20, "unit": "%", "text": "약 20%", "quote": "약 20%"}],
+    "keep": ["가장 아쉬운 점은 화면 크기.", "더 큰 화면이 아쉽다."]
+  },
+  "W01-12": {
+    "visuals": [{"type": "tiles", "title": "밖에 들고 나갈 때", "subtitle": "인터뷰 응답", "items": [{"value": "4시간 이상", "label": "한 번 쓸 때 (이동 포함)", "quote": "밖에 들고 나가면 이동 포함 4시간 이상"}]}],
+    "keep": ["주 사용 장소는 집.", "헤드셋, 외부 모니터, 키보드, 컨트롤러, 마우스를 연결해 쓴다."],
+    "hide_quote": true
+  },
+  "W02-4": {
+    "visuals": [{"type": "range", "title": "예산 범위와 실제 구매가", "subtitle": "인터뷰 응답 · Amazon 구입 · 세일 아님", "axis_min": 1000, "axis_max": 2500, "min": 1200, "max": 1600, "actual": 1350, "quotes": ["예산 1,200~1,600달러", "실제 1,350달러", "(Amazon, 세일 아님)"]}],
+    "keep": ["회사 지급 기기 없음.", "게임 외 용도: 부업·프리랜서, 공부, 콘텐츠 제작.", "가장 자주 쓰는 게임 기기는 Windows 데스크톱."]
+  }
+}
