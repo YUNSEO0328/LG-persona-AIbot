@@ -59,6 +59,7 @@ class LLMSpecField(BaseModel):
 
 
 class LLMSpecs(BaseModel):
+    match_status: Literal["matched", "ambiguous", "not_found"]
     matched_product: str  # 검색으로 확인한 정확한 제품명(연식·모델 번호)
     fields: list[LLMSpecField]
     note: str  # 구성·지역·시점에 따라 달라지는 점

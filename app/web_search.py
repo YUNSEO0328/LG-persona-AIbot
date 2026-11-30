@@ -64,11 +64,11 @@ def _snippet(text: str, start: Optional[int]) -> str:
     return sent[:SNIPPET_MAX] + ("…" if len(sent) > SNIPPET_MAX else "")
 
 
-def parse_search_response(resp: Any) -> ExternalSearch:
+def parse_search_response(resp: Any, *, collect_all_snippets: bool = False) -> ExternalSearch:
     text = _get(resp, "output_text", "") or ""
     queries: list[str] = []
     sources: list[ExternalSource] = []
-    seen: set[str] = set()
+    by_url: dict[str, ExternalSource] = {}
     for item in _get(resp, "output", []) or []:
         itype = _get(item, "type")
         if itype == "web_search_call":
@@ -86,19 +86,27 @@ def parse_search_response(resp: Any) -> ExternalSearch:
                     if _get(ann, "type") != "url_citation":
                         continue
                     url = clean_url(_get(ann, "url", "") or "")
-                    if not url or url in seen or len(sources) >= MAX_SOURCES:
+                    if not url:
                         continue
-                    seen.add(url)
+                    existing = by_url.get(url)
+                    if existing is not None:
+                        if collect_all_snippets:
+                            snippet = _snippet(ptext, _get(ann, "start_index"))
+                            if snippet and snippet not in existing.snippet.splitlines():
+                                existing.snippet = "\n".join(filter(None, (existing.snippet, snippet)))
+                        continue
+                    if len(sources) >= MAX_SOURCES:
+                        continue
                     dom = domain_of(url)
-                    sources.append(
-                        ExternalSource(
-                            id=f"E-{len(sources) + 1}",
-                            title=(_get(ann, "title", "") or dom).strip(),
-                            url=url,
-                            domain=dom,
-                            snippet=_snippet(ptext, _get(ann, "start_index")),
-                        )
+                    source = ExternalSource(
+                        id=f"E-{len(sources) + 1}",
+                        title=(_get(ann, "title", "") or dom).strip(),
+                        url=url,
+                        domain=dom,
+                        snippet=_snippet(ptext, _get(ann, "start_index")),
                     )
+                    sources.append(source)
+                    by_url[url] = source
     summary = strip_citations(text)
     return ExternalSearch(status="ok", summary=summary, queries=queries, sources=sources)
 
@@ -107,7 +115,10 @@ def failed(message: str) -> ExternalSearch:
     return ExternalSearch(status="failed", error=message)
 
 
-def run_search(client: Any, model: str, instructions: str, question: str, max_output_tokens: int, timeout: float) -> ExternalSearch:
+def run_search(
+    client: Any, model: str, instructions: str, question: str, max_output_tokens: int, timeout: float,
+    *, collect_all_snippets: bool = False,
+) -> ExternalSearch:
     """웹 검색 호출. 실패해도 예외를 던지지 않고 failed 상태를 반환합니다(페르소나 답변은 유지).
 
     검색 횟수는 제한하지 않습니다(사용자 결정). 비용 통제는 하루 호출 한도(MAX_CALLS_PER_DAY)로만 합니다.
@@ -139,7 +150,7 @@ def run_search(client: Any, model: str, instructions: str, question: str, max_ou
     except Exception:
         return failed("웹 검색 중 예기치 않은 오류가 발생했습니다.")
     try:
-        result = parse_search_response(resp)
+        result = parse_search_response(resp, collect_all_snippets=collect_all_snippets)
     except Exception:
         return failed("웹 검색 결과를 해석하지 못했습니다.")
     if not result.summary and not result.sources:
