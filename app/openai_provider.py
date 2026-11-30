@@ -52,6 +52,14 @@ from .schemas import (
 )
 
 VERDICT_KO = {"match": "근거와 맞음", "conflict": "근거와 충돌", "no_evidence": "근거 없음", "out_of_scope": "Mark 범위 밖"}
+SPEC_UNIT_PATTERNS = {
+    "screen": re.compile(r'(\d+(?:[.,]\d+)?)\s*[-‑–]?\s*(?:인치|in(?:ch(?:es)?)?\b|["″])', re.I),
+    "battery": re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:w\s*hr?\b|watt[\s-]*hours?\b|와트시)", re.I),
+}
+
+
+def _spec_quantities(pattern: re.Pattern[str], text: str) -> set[float]:
+    return {float(n.replace(",", ".")) for n in pattern.findall(text)}
 
 
 def _locate(draft: str, quote: str):
@@ -300,9 +308,11 @@ class OpenAIProvider:
     def specs(self, req: SpecRequest) -> SpecResponse:
         if not self.cap.take():
             raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
-        q = (f"노트북 '{req.product_name}'의 공식 사양을 찾아 주세요: 무게, 미국 판매 가격(달러), 그래픽카드(GPU), "
-             "화면(크기·해상도·주사율), 배터리(용량 또는 사용 시간).")
-        ext = run_search(self.client, self.model, SPEC_SEARCH_RULES, q, self.search_max_output_tokens, self.search_timeout)
+        q = f"노트북 '{req.product_name}'의 공식 사양을 찾아 주세요."
+        ext = run_search(
+            self.client, self.model, SPEC_SEARCH_RULES, q, self.search_max_output_tokens, self.search_timeout,
+            collect_all_snippets=True,
+        )
         if ext.status != "ok" or not ext.sources:
             return SpecResponse(status="failed", product=req.product_name, error=ext.error or "출처가 있는 사양 정보를 찾지 못했습니다.")
         clean = lambda t: str(t).replace("<external_data>", "").replace("</external_data>", "")
@@ -314,13 +324,27 @@ class OpenAIProvider:
             out: LLMSpecs = self._parse(SPEC_EXTRACT_RULES, inp, LLMSpecs, 1500)
         except ProviderError as e:
             return SpecResponse(status="failed", product=req.product_name, error=e.message)
-        ok_ids = {s.id for s in ext.sources}
+        matched_product = out.matched_product.strip()[:80]
+        if out.match_status != "matched" or not matched_product:
+            error = "제품 구성이 여러 가지입니다." if out.match_status == "ambiguous" else "일치하는 모델을 확인하지 못했습니다."
+            return SpecResponse(
+                status="failed", product=req.product_name,
+                error=f"{error} 제품명에 모델 번호나 연식을 추가해 주세요.",
+            )
+        sources_by_id = {s.id: s for s in ext.sources}
         fields, used, seen = [], [], set()
         for f in out.fields:
-            ids = [i for i in dict.fromkeys(f.source_ids) if i in ok_ids]
+            ids = [i for i in dict.fromkeys(f.source_ids) if i in sources_by_id]
             v = f.value.strip()[:60]
             if not ids or not v or f.key in seen:  # 출처가 확인되지 않은 값은 버린다
                 continue
+            pattern = SPEC_UNIT_PATTERNS.get(f.key)
+            if pattern:
+                requested = _spec_quantities(pattern, v)
+                cited = {i: requested & _spec_quantities(pattern, sources_by_id[i].snippet) for i in ids}
+                if not requested or not requested <= set().union(*cited.values()):
+                    continue
+                ids = [i for i in ids if cited[i]]
             seen.add(f.key)
             fields.append(SpecField(key=f.key, label=SPEC_LABELS[f.key], value=v, source_ids=ids))
             used += [i for i in ids if i not in used]
@@ -329,7 +353,7 @@ class OpenAIProvider:
         if not fields:
             return SpecResponse(status="failed", product=req.product_name, error="출처로 확인되는 사양 값을 찾지 못했습니다.", sources=ext.sources)
         return SpecResponse(
-            status="ok", product=req.product_name, matched_product=out.matched_product.strip()[:80] or req.product_name,
+            status="ok", product=req.product_name, matched_product=matched_product,
             fields=fields, sources=[s for s in ext.sources if s.id in used], note=out.note.strip()[:160],
         )
 
