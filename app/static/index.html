@@ -1099,6 +1099,89 @@ dialog.wide{width:min(1020px,95vw)}
 blockquote.vz-rest p{margin:3px 0}
 /* 자료 번호(W01-3, E-2 등) 표시 숨김: 화면 전체. 문장·자료 클릭 동작과 근거 패널은 그대로 유지 */
 .srcpill,.rd-sid{display:none}
+
+/* 첫 대화 전 PC 프로필. 대화 시작 후에는 기존 채팅 헤더만 남긴다. */
+.persona-onboarding[hidden],.phead[hidden]{display:none!important}
+.chatcol.has-onboarding .inner{max-width:1040px}
+.chatcol.has-onboarding .try{display:none}
+.new-chat{font-weight:600;color:var(--sub);padding:3px 5px;border-radius:6px}
+.new-chat:hover{background:var(--brand-soft);color:var(--brand)}
+.new-chat:disabled{opacity:.55;cursor:default}
+.persona-onboarding{padding:5px 0 16px;min-width:0}
+.po-eyebrow{color:var(--brand);font-size:13px;font-weight:700;margin:0 0 7px}
+.po-title{margin:0;font-size:32px;line-height:1.25;letter-spacing:-1px}
+.po-lead{margin:9px 0 20px;color:var(--sub);font-size:15px}
+.po-sheet{padding:25px 27px 20px;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm)}
+.po-profile{display:grid;grid-template-columns:150px minmax(0,1fr);gap:29px;align-items:center}
+.po-person{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.avatar.po-avatar{width:124px;height:124px;box-shadow:var(--shadow-sm)}
+.po-name{font-size:27px;font-weight:750;line-height:1.2;letter-spacing:-.5px}
+.po-fiction{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:2px 8px}
+.po-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:21px 24px;margin:0}
+.po-fact{min-width:0}
+.po-fact dt{font-size:13px;color:var(--sub);margin-bottom:4px}
+.po-fact dd{margin:0;font-size:17px;font-weight:650;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.25px}
+.po-fact small{display:block;font-size:12px;font-weight:400;color:var(--sub);margin-top:3px}
+.po-fact .pf-src{margin-top:4px;display:inline-flex;flex-wrap:wrap;gap:3px}
+.po-fact .srcpill{font-size:10.5px;margin:0}
+.persona-onboarding .po-source{display:inline-flex;font-weight:400}
+.po-quote{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;margin:21px 0 0;border-radius:11px;background:var(--brand-soft);color:var(--brand);font-size:17px;font-weight:650;letter-spacing:-.2px}
+.po-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.po-column{min-width:0}
+.po-column+.po-column{border-left:1px solid var(--line);padding-left:27px}
+.po-column h3{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-size:18px;line-height:1.4}
+.po-column h3 small{font-size:12px;font-weight:400;color:var(--sub)}
+.po-list{display:grid;gap:13px;margin:0;padding:0;list-style:none}
+.po-list li{position:relative;padding-left:14px}
+.po-list li:before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.po-item-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px}
+.po-item-head strong{font-size:14px;font-weight:650;line-height:1.55;word-break:keep-all}
+.po-item-note{font-size:10.5px;color:var(--sub);background:var(--bg);border-radius:4px;padding:1px 5px}
+.po-list p{margin:3px 0 0;font-size:13px;line-height:1.65;color:var(--sub);word-break:keep-all}
+.po-list .pf-src{display:inline-flex;flex-wrap:wrap;gap:3px;margin-left:0}
+.po-list .srcpill{font-size:10.5px;margin:0}
+.po-context{margin:18px 0 0;padding-top:13px;border-top:1px solid var(--line);font-size:12px;line-height:1.65;color:var(--sub)}
+.po-context b{color:var(--ink);font-weight:650}
+.po-question-title{font-size:14px;font-weight:650;margin:20px 0 10px}
+.po-questions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.po-question{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;line-height:1.65;font-size:13px;word-break:keep-all;transition:border-color .15s,background .15s}
+.po-question:hover{border-color:var(--brand);background:var(--brand-soft)}
+.po-question small{color:var(--brand);font-size:11px;font-weight:650}
+.po-foot{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:12px 1px 0;color:var(--sub);font-size:11px;line-height:1.6}
+.po-foot p{margin:0;max-width:760px}
+.po-detail{flex:none;color:var(--brand);text-decoration:underline;text-underline-offset:3px;font-size:12px}
+.phead.is-compact{gap:12px;padding:4px 0 15px}
+.phead.is-compact .avatar.xl{width:48px;height:48px;box-shadow:none}
+.phead.is-compact .pinfo h3{font-size:22px}
+.phead.is-compact .pinfo .sub{font-size:13px;margin-top:3px}
+.phead.is-compact .pinfo .quote,.phead.is-compact .badge{display:none}
+.phead.is-compact .pright{align-self:center;gap:4px}
+.phead.is-compact .pfbtn{padding:4px 10px;font-size:12px}
+@media(min-width:1100px){.chatcol.has-onboarding .scroll{padding-left:28px;padding-right:28px}}
+@media(max-width:1050px){
+  .po-profile{grid-template-columns:120px minmax(0,1fr);gap:21px}
+  .avatar.po-avatar{width:108px;height:108px}
+  .po-sheet{padding:21px 22px 18px}
+  .po-facts{gap:16px 18px}.po-fact dd{font-size:16px}
+  .po-columns{gap:20px}.po-column+.po-column{padding-left:20px}
+}
+@media(max-width:720px){
+  .po-title{font-size:27px}.po-lead{font-size:14px}
+  .po-columns{grid-template-columns:minmax(0,1fr);gap:20px}
+  .po-column+.po-column{padding:18px 0 0;border-left:0;border-top:1px solid var(--line)}
+  .po-questions{grid-template-columns:minmax(0,1fr)}
+  .po-question{padding:11px 13px}.po-foot{flex-direction:column;gap:8px}
+  .po-quote{font-size:15px;align-items:flex-start}
+}
+@media(max-width:480px){
+  .po-profile{grid-template-columns:minmax(0,1fr);gap:21px}
+  .po-person{flex-direction:row;justify-content:center;flex-wrap:wrap;gap:12px}
+  .avatar.po-avatar{width:88px;height:88px}
+  .po-sheet{padding:19px 17px 16px}.po-facts{gap:18px 16px}
+  .po-fact dd{font-size:15px}.po-quote{flex-wrap:wrap}
+  .phead.is-compact .pinfo .sub{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.po-question{transition:none}}
 </style>
 </head>
 <body>
@@ -1193,7 +1276,7 @@ blockquote.vz-rest p{margin:3px 0}
   <div class="main">
     <div class="topbar">
       <button class="back soon" type="button" data-soon aria-label="뒤로 가기 (준비 중)"><svg class="i"><use href="#i-back"/></svg></button>
-      <h2>새 대화</h2>
+      <h2><button class="new-chat" id="newChat" type="button" aria-label="새 대화 시작">새 대화</button></h2>
       <span class="chip mode" id="modeChip">불러오는 중</span>
       <div class="top-right">
         <button class="rptbtn cmpbtn" type="button" id="compareTop" aria-label="컨셉 비교"><svg class="i"><use href="#i-columns"/></svg><span>컨셉 비교</span></button>
@@ -1208,7 +1291,8 @@ blockquote.vz-rest p{margin:3px 0}
       <div class="chatcol">
         <div class="scroll" id="scroll">
           <div class="inner">
-            <div class="phead">
+            <section class="persona-onboarding" id="personaIntro" aria-labelledby="personaIntroTitle" hidden></section>
+            <div class="phead" id="personaHeader">
               <div class="avatar xl" id="personaAvatar" aria-hidden="true"></div>
               <div class="pinfo">
                 <h3 id="personaName">페르소나</h3>
@@ -1330,7 +1414,7 @@ const GROUP_CLS = { lg_buyer: "lg", other_brand_buyer: "ot", general: "ge" };
 const GRADE = { A: "원문 확인", B: "원문 미재확인", C: "참고(원문 미확인)" };
 const UC_ICON = ["i-target", "i-bulb", "i-tag", "i-people"];
 const SC_ICON = { first: "i-briefcase", target: "i-target", concept: "i-bulb", price: "i-wallet", understand: "i-people" };
-const state = { attach: null, turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null };
+const state = { attach: null, turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null, profile: null, profileRequest: null, conversationStarted: false };
 
 /* ---------- 도우미 ---------- */
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -1397,8 +1481,122 @@ function loadFirst(urls) {
 /* 준비 중 요소 */
 document.addEventListener("click", (e) => { if (e.target.closest("[data-soon]")) toast("준비 중인 기능입니다."); });
 
+/* ---------- 첫 화면 프로필: /api/profile의 화면용 데이터를 재사용 ---------- */
+function syncOnboarding() {
+  const intro = $("personaIntro"), header = $("personaHeader");
+  const visible = !state.conversationStarted && !!state.profile?.available && intro.childElementCount > 0;
+  intro.hidden = !visible;
+  header.hidden = visible;
+  header.classList.toggle("is-compact", !!state.conversationStarted);
+  document.querySelector(".chatcol").classList.toggle("has-onboarding", visible);
+}
+
+async function getProfileData() {
+  if (state.profile) return state.profile;
+  if (!state.profileRequest) {
+    state.profileRequest = fetch("/api/profile", { cache: "no-cache" }).then(async (response) => {
+      if (!response.ok) throw new Error(response.status);
+      const result = await response.json();
+      state.profile = result;
+      return result;
+    }).finally(() => { state.profileRequest = null; });
+  }
+  return state.profileRequest;
+}
+
+function onboardingSources(ids, P) {
+  const chips = srcChips(ids, P);
+  const buttons = chips.querySelectorAll("button");
+  buttons.forEach((button, i) => {
+    button.classList.add("po-source");
+    button.textContent = "인터뷰 근거" + (buttons.length > 1 ? " " + (i + 1) : "");
+  });
+  return chips;
+}
+
+function renderOnboarding(P) {
+  const box = $("personaIntro"); box.replaceChildren();
+  const pr = P && P.profile, content = pr && pr.onboarding;
+  if (!P?.available || !content) { syncOnboarding(); return; }
+  box.append(el("p", "po-eyebrow", "대화를 시작하기 전에"));
+  const title = el("h1", "po-title", "안녕하세요, " + pr.name + "입니다.");
+  title.id = "personaIntroTitle";
+  box.append(title, el("p", "po-lead", pr.headline));
+  const sheet = el("div", "po-sheet"), profile = el("div", "po-profile");
+  const person = el("div", "po-person");
+  person.append(personaAvatar("po-avatar"), el("div", "po-name", pr.name), el("span", "po-fiction", "AI 가상 고객 · " + (pr.name_note || "대표 프로필")));
+  const facts = el("dl", "po-facts");
+  (content.facts || []).forEach((item) => {
+    const fact = el("div", "po-fact"), value = el("dd", "", item.value);
+    if (item.note) value.append(el("small", "", item.note));
+    if (item.sources?.length) value.append(onboardingSources(item.sources, P));
+    fact.append(el("dt", "", item.label), value); facts.append(fact);
+  });
+  profile.append(person, facts); sheet.append(profile);
+  const quote = pr.quotes && pr.quotes[0];
+  if (quote) {
+    const line = el("div", "po-quote");
+    line.append(el("span", "", "“" + quote.text + "”"), onboardingSources(quote.sources, P)); sheet.append(line);
+  }
+  const columns = el("div", "po-columns");
+  [["니즈", "원하는 것", content.needs], ["페인포인트", "불편한 것", content.pains]].forEach(([label, caption, items]) => {
+    const section = el("section", "po-column"), heading = el("h3", "", label);
+    heading.append(el("small", "", caption)); section.append(heading);
+    const list = el("ul", "po-list");
+    (items || []).forEach((item) => {
+      const li = el("li"), head = el("div", "po-item-head");
+      head.append(el("strong", "", item.title));
+      if (item.badge) head.append(el("span", "po-item-note", item.badge));
+      li.append(head, el("p", "", item.description), onboardingSources(item.sources, P)); list.append(li);
+    });
+    section.append(list); columns.append(section);
+  });
+  sheet.append(columns);
+  if (content.portability_note) {
+    const note = el("div", "po-context");
+    note.append(el("b", "", "휴대성의 포인트  "), document.createTextNode(content.portability_note), onboardingSources(content.portability_sources, P)); sheet.append(note);
+  }
+  box.append(sheet);
+  if (content.questions?.length) {
+    box.append(el("h2", "po-question-title", "이런 질문부터 시작해 보세요"));
+    const questions = el("div", "po-questions");
+    content.questions.forEach((item) => {
+      const button = el("button", "po-question"); button.type = "button";
+      button.append(el("small", "", item.topic), el("span", "", item.text));
+      button.addEventListener("click", () => send(item.text)); questions.append(button);
+    });
+    box.append(questions);
+  }
+  const foot = el("div", "po-foot"), detail = el("button", "po-detail", "프로필 전체 보기"); detail.type = "button";
+  detail.addEventListener("click", () => openProfile(detail));
+  foot.append(el("p", "", content.note || "인터뷰 2건을 바탕으로 만든 가상 고객입니다. 실제 고객 조사와 시장 검증을 대신하지 않습니다."), detail);
+  box.append(foot);
+  syncOnboarding();
+}
+
+async function loadOnboarding() {
+  try { renderOnboarding(await getProfileData()); }
+  catch (_) { syncOnboarding(); } // 프로필 조회 실패가 기존 대화 기능을 막지 않음
+}
+
+function resetConversation() {
+  if (state.busy) return;
+  closePanel();
+  state.turns = []; state.answers.clear(); state.report = null;
+  state.attach = null; state.conversationStarted = false;
+  $("log").replaceChildren(); $("turnCount").textContent = "0";
+  $("input").value = ""; $("cnt").textContent = "0";
+  renderAttach(); autosize();
+  if (state.config) setScenario(null);
+  setStatus("대기 중", false); syncOnboarding();
+  $("scroll").scrollTop = 0; $("input").focus();
+}
+$("newChat").addEventListener("click", resetConversation);
+
+
 /* ---------- 초기화 ---------- */
 async function init() {
+  loadOnboarding();
   // 로고·페르소나 이미지: app/static/assets/ 폴더에 파일이 있으면 사용, 없으면 임시 표시
   const slot = $("logoSlot");
   const fb = el("div", "logo-fallback"); fb.append(el("i", "", "AI"), document.createTextNode("Persona Bot")); slot.append(fb);
@@ -1459,7 +1657,8 @@ async function send(text) {
   const att = state.attach;
   if (!text && att) text = "첨부한 자료를 보고 어떻게 생각하는지 말해 주세요.";
   if (!text || state.busy) return;
-  state.busy = true; $("send").disabled = true;
+  state.conversationStarted = true; syncOnboarding();
+  state.busy = true; $("send").disabled = true; $("newChat").disabled = true;
   $("input").value = ""; autosize(); $("cnt").textContent = "0";
   const log = $("log");
   const u = el("div", "row-user"); const ub = el("div", "bubble-user", text); if (att) ub.append(attachChip(att, false)); u.append(ub);
@@ -1483,7 +1682,7 @@ async function send(text) {
     const retry = el("button", "", "다시 시도"); retry.type = "button";
     retry.addEventListener("click", () => { box.remove(); u.remove(); ut.remove(); if (att) { state.attach = att; renderAttach(); } send(text); });
     box.append(retry); log.append(box); setStatus("대기 중", false);
-  } finally { state.busy = false; $("send").disabled = false; scrollDown(); $("input").focus(); }
+  } finally { state.busy = false; $("send").disabled = false; $("newChat").disabled = false; scrollDown(); $("input").focus(); }
 }
 
 function sentenceNode(s, a) {
@@ -1879,10 +2078,8 @@ function pfCard(title, iconId, cls) {
   const h = el("h3"); h.append(icon(iconId), document.createTextNode(title)); c.append(h); return c;
 }
 async function openProfile(trigger) {
-  if (!state.profile) {
-    try { const r = await fetch("/api/profile"); if (!r.ok) throw new Error(r.status); state.profile = await r.json(); }
-    catch (e) { toast("프로필을 불러오지 못했습니다"); return; }
-  }
+  try { await getProfileData(); }
+  catch (e) { toast("프로필을 불러오지 못했습니다"); return; }
   if (!state.profile.available) { toast("등록된 프로필 데이터가 없습니다"); return; }
   renderProfile(state.profile);
   $("profile")._trigger = trigger; $("profile").showModal(); $("pfbody").scrollTop = 0;
