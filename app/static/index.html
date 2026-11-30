@@ -92,13 +92,6 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .dot{width:8px;height:8px;border-radius:50%;background:#9aa3b5}
 .dot.busy{background:var(--primary);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.notice{display:flex;align-items:center;gap:12px;background:#e8e6fa;color:#2c2780;border-radius:12px;padding:11px 16px;font-size:14px;margin-bottom:8px}
-.notice .ic{width:22px;height:22px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700;font-style:normal}
-.notice span{flex:1}
-.notice .x2{width:26px;height:26px;display:grid;place-items:center;border-radius:6px;color:#4a43a8}
-.notice .x2:hover{background:#d8d4f5}
-.demo{margin:0 0 6px;border:1px dashed #cfc7a4;background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:9px 16px;font-size:12.5px;line-height:1.5}
-.demo b{font-weight:700}
 
 /* 대화 */
 .row-user{display:flex;justify-content:flex-end;align-items:flex-start;gap:10px;margin:22px 0 6px;animation:rise .25s ease}
@@ -524,10 +517,6 @@ dialog.wide{width:min(1020px,95vw)}
 .chip.blue{background:#f1f1f3;color:#333}
 .badge{background:#fff;color:#333;border-color:var(--line-strong)}
 .badge .i{color:var(--brand)}
-.notice{background:#fff;color:#333;border:1px solid var(--line)}
-.notice .ic{background:var(--brand)}
-.notice .x2{color:#666}.notice .x2:hover{background:#f1f1f3}
-.demo{background:#fffaf0}
 .pfbtn{color:var(--brand);border-color:#e9c3cf}
 .pfbtn:hover{border-color:var(--brand);background:var(--brand-soft)}
 .send{background:var(--brand)}
@@ -1232,8 +1221,6 @@ blockquote.vz-rest p{margin:3px 0}
                 <span class="status"><span class="dot" id="dot"></span><span id="statusText">대기 중</span></span>
               </div>
             </div>
-            <div class="notice" id="notice"><i class="ic">i</i><span id="noticeText"></span><button class="x2" type="button" id="noticeX" aria-label="안내 닫기"><svg class="i" style="width:16px;height:16px"><use href="#i-x"/></svg></button></div>
-            <div class="demo" id="demo"></div>
             <div id="log" role="log" aria-live="polite"></div>
           </div>
         </div>
@@ -1419,7 +1406,6 @@ async function init() {
     state.config = await r.json();
   } catch (e) {
     $("modeChip").textContent = "서버 연결 실패";
-    $("noticeText").textContent = "서버에 연결하지 못했습니다. 터미널에서 서버가 실행 중인지 확인해 주세요.";
     return;
   }
   const c = state.config;
@@ -1427,8 +1413,6 @@ async function init() {
   $("personaName").textContent = c.persona_name;
   $("personaCaption").textContent = c.persona_caption; $("personaCaption").hidden = !c.persona_caption;
   if (c.persona_badge) $("personaBadge").textContent = c.persona_badge; if (c.persona_quote) $("personaQuote").textContent = c.persona_quote;
-  $("noticeText").textContent = c.banner_strong + c.banner_rest;
-  const d = $("demo"); d.textContent = ""; d.append(el("b", "", c.demo_note_title + " — "), document.createTextNode(c.demo_note_body));
   const uc = $("useCases"), sc = $("scenarios");
   $("sideName").textContent = c.persona_name; fillAvatar($("sideAvatar"));
   c.scenarios.forEach((s, i) => {
@@ -1458,7 +1442,6 @@ function renderQuestions(list) {
   list.forEach((q) => { const b = el("button", "q", q); b.type = "button"; b.addEventListener("click", () => send(q)); box.append(b); });
 }
 $("qnext").addEventListener("click", () => { $("qs").scrollBy({ left: 260, behavior: "smooth" }); });
-$("noticeX").addEventListener("click", () => { $("notice").style.display = "none"; });
 
 /* ---------- 대화 ---------- */
 function scrollDown() { const s = $("scroll"); s.scrollTop = s.scrollHeight; }
