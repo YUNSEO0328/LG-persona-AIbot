@@ -1043,8 +1043,8 @@ dialog.wide{width:min(1020px,95vw)}
 .att-prod{flex-basis:100%;font-size:12px;font-weight:600;color:#1f6b3b}
 .att-prod.ai_guess{color:#7a4a00}
 .bubble-user .att-chip{flex-wrap:wrap}
-/* 자료 번호(W01-3, E-2 등) 표시 숨김: 답변 말풍선·분석탭 문장별 근거. 문장 클릭 시 근거 패널은 그대로 열림 */
-.bubble .srcpill,.sbox .srcpill{display:none}
+/* 자료 번호(W01-3, E-2 등) 표시 숨김: 화면 전체. 문장·자료 클릭 동작과 근거 패널은 그대로 유지 */
+.srcpill,.rd-sid{display:none}
 </style>
 </head>
 <body>
@@ -1541,7 +1541,7 @@ function sentenceItem(a, s) {
   const np = el("p", "desc", note); np.style.cssText = "margin-top:6px;font-size:12.5px;color:var(--faint)"; txt.append(np);
   if (s.source_ids.length) {
     const u = el("div", "used"); u.append(document.createTextNode("참고 자료:"));
-    s.source_ids.forEach((id) => { const b = el("button", "", sid(id)); b.type = "button"; b.addEventListener("click", () => openPanel(a.id, s.id, id)); u.append(b); }); txt.append(u);
+    s.source_ids.forEach((id) => { const sv = [...(a.analysis.sources || []), ...((a.external && a.external.sources) || [])].find((z) => z.id === id); const b = el("button", "", sv ? sv.title : "자료"); b.type = "button"; b.addEventListener("click", () => openPanel(a.id, s.id, id)); u.append(b); }); txt.append(u);
   }
   if (s.label === "insufficient" && a.guide) {
     const bt = el("div", "ibtns"); const b = el("button", "vbtn"); b.type = "button"; b.append(document.createTextNode("조사 방법 안내 보기"), icon("i-ext")); b.lastChild.style.cssText = "width:14px;height:14px";
@@ -2222,7 +2222,6 @@ function buildDoc(R) {
     const t = el("div", "rd-ct"); t.append(el("span", "rd-no", String(i + 1) + " "), document.createTextNode(x.title + "  "), el("span", "rd-lab " + x.label, " " + LAB_KO[x.label] + " ")); c.append(t);
     c.append(el("p", "", x.body));
     const meta = [];
-    if (x.source_ids.length) meta.push("근거 " + x.source_ids.join(", "));
     if (x.turn_refs.length) meta.push("대화 " + x.turn_refs.join(", "));
     if (meta.length) c.append(el("div", "rd-meta", meta.join("  ·  ")));
     d.append(c);
@@ -2236,7 +2235,7 @@ function buildDoc(R) {
   };
   if (R.unconfirmed.length) section("아직 확인되지 않은 점", "ul", R.unconfirmed);
   if (R.followups.length) section("이어서 조사할 질문", "ol", R.followups);
-  if (R.sources.length) section("참고한 근거", "ul", R.sources.map((s) => s.id + "  " + s.title + "  (등급 " + s.grade + ")"));
+  if (R.sources.length) section("참고한 근거", "ul", R.sources.map((s) => s.title + "  (등급 " + s.grade + ")"));
   d.append(el("div", "rd-foot", R.notice + " 이 문서는 AI가 대화를 정리한 것이며, 라벨이 [조사]인 내용만 근거 카드로 확인된 것입니다."));
   return d;
 }
@@ -2266,7 +2265,7 @@ function printDoc(R) {
 }
 async function copyDoc(R) {
   const L = ["인사이트 문서 (" + (R._date || new Date()).toLocaleDateString("ko-KR") + " · 대화 " + R.turn_count + "개 기반)", "목표: " + R.goal, "", R.headline, "", "[핵심 인사이트]"];
-  R.insights.forEach((x, i) => { L.push((i + 1) + ". " + x.title + " [" + LAB_KO[x.label] + "]", "   " + x.body + (x.source_ids.length ? " (근거 " + x.source_ids.join(", ") + ")" : "")); });
+  R.insights.forEach((x, i) => { L.push((i + 1) + ". " + x.title + " [" + LAB_KO[x.label] + "]", "   " + x.body); });
   if (R.unconfirmed.length) { L.push("", "[아직 확인되지 않은 점]"); R.unconfirmed.forEach((t) => L.push("- " + t)); }
   if (R.followups.length) { L.push("", "[이어서 조사할 질문]"); R.followups.forEach((t, i) => L.push((i + 1) + ". " + t)); }
   L.push("", "※ " + R.notice);
@@ -2397,7 +2396,7 @@ function cmpSentence(s, srcMap, forDoc) {
   w.append(document.createTextNode(stripMd(s.text) + " "));
   w.append(el("span", forDoc ? "rd-lab " + s.label : "tag " + s.label, forDoc ? " " + LAB_KO[s.label] + " " : LABEL[s.label]));
   s.source_ids.forEach((id) => {
-    if (forDoc) { w.append(el("span", "rd-sid", " " + id)); return; }
+    if (forDoc) return;
     const p = el("button", "srcpill", id); p.type = "button";
     if (srcMap[id]) p.addEventListener("click", () => openCard(srcMap[id], p));
     w.append(p);
@@ -2476,7 +2475,7 @@ function buildCompareDoc(C) {
   if (C.downgraded) d.append(el("div", "rd-warn", "근거가 확인되지 않은 문장 " + C.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다."));
   const section = (title, items) => { const sec = el("div", "rd-sec"); sec.append(el("h2", "", title)); const l = el("ul", title === "참고한 근거" ? "rd-src" : ""); items.forEach((t, k) => l.append(el("li", k < items.length - 1 ? "kn" : "", t))); sec.append(l); d.append(sec); };
   if (C.unknowns.length) section("이 비교로 판단할 수 없는 점", C.unknowns);
-  if (C.sources.length) section("참고한 근거", C.sources.map((s) => s.id + "  " + s.title + "  (등급 " + s.grade + ")"));
+  if (C.sources.length) section("참고한 근거", C.sources.map((s) => s.title + "  (등급 " + s.grade + ")"));
   d.append(el("div", "rd-foot", C.notice + " 라벨이 [조사]인 문장만 근거 카드로 확인된 내용입니다."));
   return d;
 }
@@ -2499,7 +2498,7 @@ async function copyCompare(C) {
   C.choice_reason.forEach((s) => L.push("- " + stripMd(s.text) + " [" + LAB_KO[s.label] + "]"));
   C.evals.forEach((e) => {
     L.push("", "■ " + e.name + " (" + e.summary + ")", "구매 의향: " + e.intent, "첫 반응: " + stripMd(e.first_reaction.text) + " [" + LAB_KO[e.first_reaction.label] + "]");
-    [["끌리는 점", e.likes], ["걸리는 점", e.concerns], ["이런 조건이면", e.conditions]].forEach(([k, arr]) => arr.forEach((s) => L.push(k + ": " + stripMd(s.text) + " [" + LAB_KO[s.label] + (s.source_ids.length ? " " + s.source_ids.join(",") : "") + "]")));
+    [["끌리는 점", e.likes], ["걸리는 점", e.concerns], ["이런 조건이면", e.conditions]].forEach(([k, arr]) => arr.forEach((s) => L.push(k + ": " + stripMd(s.text) + " [" + LAB_KO[s.label] + "]")));
   });
   if (C.unknowns.length) { L.push("", "[판단할 수 없는 점]"); C.unknowns.forEach((t) => L.push("- " + t)); }
   L.push("", "※ " + C.notice);
@@ -2853,7 +2852,7 @@ function buildReviewDoc(V) {
   const section = (title, items, cls, keepLast) => { const sec = el("div", "rd-sec"); sec.append(el("h2", "", title)); const l = el("ul", cls || ""); items.forEach((x, k) => l.append(el("li", keepLast || k < items.length - 1 ? "kn" : "", x))); sec.append(l); d.append(sec); };
   if (V.missing_info.length) section("기획안에 빠져 있어 검토하지 못한 정보", V.missing_info);
   const ds = el("div"), dw = el("div", !V.sources.length && !V.downgraded ? "kn" : ""); dw.append(rvDraftNode(V, true)); ds.append(el("h2", "", "검토한 기획안 원문"), dw); d.append(ds);
-  if (V.sources.length) section("참고한 근거", V.sources.map((s) => s.id + "  " + s.title + "  (등급 " + s.grade + ")"), "rd-src", true);
+  if (V.sources.length) section("참고한 근거", V.sources.map((s) => s.title + "  (등급 " + s.grade + ")"), "rd-src", true);
   if (V.downgraded) d.append(el("div", "rd-warn", "근거 카드로 확인되지 않은 문장·판정 " + V.downgraded + "개는 [AI 추정] 또는 '근거 없음'으로 낮춰 표시했습니다."));
   d.append(el("div", "rd-foot", V.notice + " 라벨이 [조사]인 문장만 근거 카드로 확인된 내용입니다."));
   return d;
@@ -2879,7 +2878,7 @@ async function copyReview(V) {
   L.push("", V.summary, V.scope + " / " + FIT[V.target_fit]);
   V.items.forEach((it) => {
     L.push("", it.no + ". [" + VERDICT[it.verdict] + "] " + (it.quote ? "“" + it.quote + "”" : "(원문 위치 미확인)"), "   가정: " + it.assumption);
-    it.view.forEach((s) => L.push("   - " + stripMd(s.text) + " [" + LAB_KO[s.label] + (s.source_ids.length ? " " + s.source_ids.join(",") : "") + "]"));
+    it.view.forEach((s) => L.push("   - " + stripMd(s.text) + " [" + LAB_KO[s.label] + "]"));
     L.push("   할 일: " + it.todo, "   담당자 결정: " + (it._decision || "미정") + (it._memo ? " (" + it._memo + ")" : ""));
   });
   const G = rvDecGroups(V);
@@ -3039,7 +3038,7 @@ function specCard(a) {
       (v.src || []).forEach((id) => {
         const s0 = srcs[id]; if (!s0) return;
         const ln = document.createElement("a"); ln.className = "sid"; ln.href = s0.url; ln.target = "_blank"; ln.rel = "noopener noreferrer";
-        ln.textContent = id; ln.title = s0.domain + " · " + s0.title; org.append(ln);
+        ln.textContent = s0.domain; ln.title = s0.title; org.append(ln);
       });
     };
     inp.addEventListener("input", () => { a.specs[k] = { value: inp.value, origin: "manual", src: [] }; paint(); });
@@ -3061,7 +3060,7 @@ function specCard(a) {
     const r = ss.res;
     if (r.status === "ok") {
       const n = el("div", "idc-sub");
-      n.textContent = "웹 검색으로 확인한 모델: " + r.matched_product + (r.note ? " · " + stripMd(r.note) : "") + " · 원문 확인 전이니 번호(E-1 등)를 눌러 출처를 확인하세요.";
+      n.textContent = "웹 검색으로 확인한 모델: " + r.matched_product + (r.note ? " · " + stripMd(r.note) : "") + " · 원문 확인 전이니 출처 링크를 눌러 확인하세요.";
       box.append(n);
       const miss = SPEC_KEYS.filter(([k]) => !((a.specs[k] && a.specs[k].value) || "").trim()).map(([, l]) => l);
       if (miss.length) box.append(el("div", "idc-tip", "아직 비어 있는 항목: " + miss.join(", ") + ". 웹에서 출처로 확인되지 않았으니, 공식 페이지를 보고 직접 적어 주세요."));
