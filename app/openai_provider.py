@@ -21,7 +21,7 @@ from .knowledge_base import KnowledgeBase, load_knowledge_base
 from .llm_schema import LLMAnswerSentence, LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMReview, LLMSentence, LLMSpecs
 from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, REVIEW_NOTICE, REVIEW_RULES, REVIEW_SCOPE, SEARCH_RULES, SPEC_EXTRACT_RULES, SPEC_SEARCH_RULES, build_external_block, build_system_prompt
 from .web_search import run_search
-from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
+from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_CAPTION, PERSONA_NAME, SCENARIOS
 from .schemas import (
     Scenario,
     Analysis,
@@ -150,11 +150,7 @@ class OpenAIProvider:
             banner_rest=" 실제 고객의 발언이 아니며, 실제 조사와 시장 검증을 대체하지 않습니다.",
             demo_note_title="OpenAI 연결 모드",
             demo_note_body=body,
-            persona_caption=(
-                "38세 · 중견기업 재무팀 회계 담당 · 미국 교외 거주"
-                if ready
-                else "페르소나 지식베이스 미연결"
-            ),
+            persona_caption=PERSONA_CAPTION if ready else "페르소나 지식베이스 미연결",
             persona_badge="타깃 페르소나" if ready else "타깃 페르소나 · 초안",
             persona_quote=self._header_quote() if ready else "",
             scenario_caption="업무 상황을 고르면 질문 예시가 나타납니다.",
