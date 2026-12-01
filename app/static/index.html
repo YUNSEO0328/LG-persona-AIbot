@@ -1227,11 +1227,13 @@ blockquote.vz-rest p{margin:3px 0}
 .histbtn b{background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:0 8px;font-size:12px}
 .histbtn:hover,.histbtn[aria-expanded="true"]{border-color:var(--brand);color:var(--brand)}
 .call{position:relative;flex:1;min-height:380px;margin:0 22px;border-radius:20px;overflow:hidden;background:#2b2e36;box-shadow:var(--shadow-md);isolation:isolate}
-.call-bg{position:absolute;inset:0;z-index:0;background:#2b2e36 url(/static/assets/avatar_stage.jpg) 50% 30%/cover no-repeat;transform-origin:50% 40%;animation:breathe 7s ease-in-out infinite}
+.call-bg{position:absolute;inset:0;z-index:0;background:#2b2e36 url(/static/assets/avatar_stage.jpg) 50% 30%/cover no-repeat;transform-origin:50% 40%;animation:breathe 7s ease-in-out infinite;will-change:transform}
 @keyframes breathe{0%,100%{transform:scale(1.02)}50%{transform:scale(1.035) translateY(-3px)}}
-@keyframes talk{0%,100%{transform:scale(1.025) translateY(0)}35%{transform:scale(1.034) translateY(-3px)}70%{transform:scale(1.03) translateY(-1px)}}
-.call.thinking .call-bg{animation-duration:11s}
-.call.speaking .call-bg{animation:talk 1.3s ease-in-out infinite}
+@keyframes ponder{0%,100%{transform:scale(1.04) translate(0,0) rotate(0)}25%,40%{transform:scale(1.045) translate(-2px,2px) rotate(-.35deg)}65%,80%{transform:scale(1.04) translate(2px,-1px) rotate(.2deg)}}
+@keyframes talk{0%,100%{transform:scale(1.035) translateY(0) rotate(0)}28%{transform:scale(1.04) translateY(2px) rotate(.15deg)}48%{transform:scale(1.038) translateY(-1px) rotate(-.12deg)}72%{transform:scale(1.04) translateY(1px) rotate(0)}}
+.call.thinking .call-bg{animation:ponder 8.5s ease-in-out infinite}
+.call.speaking .call-bg{animation:talk 2.8s ease-in-out infinite}
+.call.viewing-past .call-bg{animation:breathe 7s ease-in-out infinite}
 .call-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.28),transparent 22%),linear-gradient(to top,rgba(0,0,0,.62),transparent 40%)}
 .call-state,.call-q,.call-hint{background:rgba(18,18,20,.7);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .call-state{position:absolute;z-index:3;top:16px;left:16px;display:flex;align-items:center;gap:8px;border-radius:12px;padding:8px 14px;font-size:14px;font-weight:600}
@@ -1259,6 +1261,13 @@ blockquote.vz-rest p{margin:3px 0}
 .call-bubble-slot .typing{display:block;margin:0;align-self:center}
 .call-bubble-slot .typing .left{display:none}
 .call-bubble-slot .typing .bub{display:inline-flex;background:rgba(255,255,255,.97);border:0;border-radius:18px;padding:14px 22px;box-shadow:0 10px 34px rgba(0,0,0,.32);font-size:15px;color:var(--ink)}
+.call-bubble-slot .typing .waiting-bubble{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:7px;max-width:min(440px,calc(100vw - 48px));padding:15px 21px;border:1px solid rgba(255,255,255,.16);border-radius:18px;background:rgba(24,25,29,.82);color:#fff;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:waitIn .25s ease-out}
+.waiting-bubble:before{content:"";position:absolute;left:50%;top:-6px;width:10px;height:10px;background:rgba(24,25,29,.9);border-top:1px solid rgba(255,255,255,.16);border-left:1px solid rgba(255,255,255,.16);transform:rotate(45deg)}
+.waiting-speaker{font-size:11px;font-weight:650;color:rgba(255,255,255,.6);letter-spacing:.3px}
+.waiting-line{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:500;line-height:1.5;word-break:keep-all}
+.waiting-dots{display:inline-flex;align-items:center;gap:4px;flex:none}
+.typing .waiting-dots i{width:4px;height:4px;background:rgba(255,255,255,.7)}
+@keyframes waitIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .call-bubble-slot .errbox{margin:0;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.32)}
 .call-hint{align-self:center;border-radius:999px;padding:9px 18px;font-size:14px;text-align:center}
 .call-bottom{position:absolute;z-index:3;left:22px;right:22px;bottom:14px;display:flex;align-items:flex-end;gap:20px}
@@ -1331,52 +1340,53 @@ blockquote.vz-rest p{margin:3px 0}
 .call-name{display:none!important}
 
 /* ===== 첫 화면: 화상 인터뷰 대기실 (통화 연결 중 UI) ===== */
-.call-intro{padding:0;overflow:hidden;color:#f3f6f3;background:radial-gradient(120% 90% at 50% 36%,#34483b 0%,#223027 48%,#151e18 100%);-webkit-backdrop-filter:none;backdrop-filter:none;scroll-behavior:auto}
+.call-intro{padding:0;overflow:hidden;color:#f4f4f6;background:linear-gradient(145deg,rgba(43,44,49,.84),rgba(13,14,17,.94));-webkit-backdrop-filter:blur(24px) saturate(.45);backdrop-filter:blur(24px) saturate(.45);scroll-behavior:auto}
 .call.is-intro .call-bottom{display:none!important}
 .call-intro .persona-onboarding{display:flex;flex-direction:column;height:100%;padding:0;min-width:0}
-.ci-top{flex:none;display:flex;align-items:center;gap:9px;padding:18px 24px 6px;font-size:14px;font-weight:650;color:#e8efe9}
+.ci-top{flex:none;display:flex;align-items:center;gap:9px;padding:18px 24px 6px;font-size:14px;font-weight:650;color:#e6e6eb}
 .ci-top .i{width:18px;height:18px}
 .ci-main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:6px 24px 18px}
 .ci-main>:first-child{margin-top:auto}
 .ci-main>:last-child{margin-bottom:auto}
 .ci-ring{position:relative;width:216px;height:216px;display:grid;place-items:center;flex:none}
-.ci-ring:before,.ci-ring:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(190,225,200,.24);animation:ciPulse 3.4s ease-out infinite}
-.ci-ring:after{inset:18px;border-color:rgba(190,225,200,.36);animation-delay:1.2s}
-.avatar.ci-avatar{width:164px;height:164px;border:5px solid #a9cfb5;box-shadow:0 0 0 7px rgba(169,207,181,.16),0 14px 40px rgba(0,0,0,.45)}
+.ci-ring:before,.ci-ring:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,255,255,.14);animation:ciPulse 3.4s ease-out infinite}
+.ci-ring:after{inset:18px;border-color:rgba(255,255,255,.23);animation-delay:1.2s}
+.avatar.ci-avatar{width:164px;height:164px;border:5px solid rgba(255,255,255,.68);box-shadow:0 0 0 7px rgba(255,255,255,.07),0 14px 40px rgba(0,0,0,.45);animation:ciAvatarIdle 7.5s ease-in-out infinite}
 .ci-title{margin:12px 0 0;font-size:34px;line-height:1.25;font-weight:800;letter-spacing:-1px;color:#fff;text-align:center}
 .ci-dots{display:flex;gap:7px;margin:11px 0 16px}
 .ci-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);animation:ciDot 1.2s ease-in-out infinite}
 .ci-dots i:nth-child(2){animation-delay:.2s}.ci-dots i:nth-child(3){animation-delay:.4s}
 .ci-who{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:14.5px;font-weight:650;color:#fff}
-.ci-pill{font-size:11px;font-weight:650;color:#cfe3d5;border:1px solid rgba(207,227,213,.45);border-radius:5px;padding:1px 7px;background:rgba(255,255,255,.06)}
-.ci-line{margin:6px 0 0;font-size:16px;line-height:1.5;color:#dfe8e1;text-align:center;word-break:keep-all}
+.ci-pill{font-size:11px;font-weight:650;color:#dedee5;border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:1px 7px;background:rgba(255,255,255,.06)}
+.ci-line{margin:6px 0 0;font-size:16px;line-height:1.5;color:#dddde3;text-align:center;word-break:keep-all}
 .ci-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(680px,100%);margin:20px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 .ci-col{padding:2px 16px;text-align:center;min-width:0}
 .ci-col+.ci-col{border-left:1px solid rgba(255,255,255,.14)}
-.ci-col small{display:block;font-size:12px;color:#aebdb2;margin-bottom:6px}
+.ci-col small{display:block;font-size:12px;color:#b9bac4;margin-bottom:6px}
 .ci-col ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .ci-col li{font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;word-break:keep-all}
-.ci-more{margin-top:12px;display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:#e6eee8;font-size:13px;font-weight:650;padding:6px 10px;border-radius:8px}
+.ci-more{margin-top:12px;display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:#e5e5eb;font-size:13px;font-weight:650;padding:6px 10px;border-radius:8px}
 .ci-more:hover{background:rgba(255,255,255,.08)}
 .ci-more .i{width:14px;height:14px;transition:transform .2s}
 .ci-more[aria-expanded=true] .i{transform:rotate(180deg)}
-.ci-detail{width:min(680px,100%);margin-top:6px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#e8efe9}
+.ci-detail{width:min(680px,100%);margin-top:6px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#e6e6ec}
 .ci-detail[hidden]{display:none}
 .ci-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;margin:0}
-.ci-facts dt{font-size:11.5px;color:#aebdb2;margin-bottom:2px}
+.ci-facts dt{font-size:11.5px;color:#b9bac4;margin-bottom:2px}
 .ci-facts dd{margin:0;font-size:14px;font-weight:650;line-height:1.5;word-break:keep-all}
-.ci-facts small{display:block;font-size:11.5px;font-weight:400;color:#c3d0c7;margin-top:1px}
+.ci-facts small{display:block;font-size:11.5px;font-weight:400;color:#c8c8d1;margin-top:1px}
 .ci-detail .pf-src{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:3px}
-.ci-detail .po-source{background:rgba(255,255,255,.12);color:#d9e8dd;border-color:rgba(255,255,255,.22)}
-.ci-port{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.65;color:#d5e0d8}
+.ci-detail .po-source{background:rgba(255,255,255,.12);color:#dedee6;border-color:rgba(255,255,255,.22)}
+.ci-port{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.65;color:#d8d8e0}
 .ci-port b{color:#fff}
-.ci-full{margin-top:10px;background:none;border:0;padding:2px 0;color:#bfe0c9;font-size:12.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.ci-bar{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 24px 16px;border-top:1px solid rgba(255,255,255,.1);background:rgba(0,0,0,.16)}
-.ci-join{display:inline-flex;align-items:center;gap:9px;background:#2e9e63;color:#fff;border:0;border-radius:12px;padding:12px 28px;font-size:15px;font-weight:750;box-shadow:0 6px 18px rgba(46,158,99,.35);transition:background .15s,transform .15s}
-.ci-join:hover{background:#38b072}.ci-join:active{transform:translateY(1px)}
+.ci-full{margin-top:10px;background:none;border:0;padding:2px 0;color:#e0e0e8;font-size:12.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.ci-bar{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 24px 16px;border-top:1px solid rgba(255,255,255,.1);background:rgba(10,11,14,.3)}
+.ci-join{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.92);color:#1b1c20;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 28px;font-size:15px;font-weight:750;box-shadow:0 6px 22px rgba(0,0,0,.25);transition:background .15s,transform .15s}
+.ci-join:hover{background:#fff}.ci-join:active{transform:translateY(1px)}
 .ci-join:focus-visible,.ci-more:focus-visible,.ci-full:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ci-join .i{width:19px;height:19px}
-.ci-note{margin:0;max-width:720px;font-size:11.5px;line-height:1.55;color:#aebdb2;text-align:center}
+.ci-note{margin:0;max-width:720px;font-size:11.5px;line-height:1.55;color:#b9bac4;text-align:center}
+@keyframes ciAvatarIdle{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-2px) rotate(-.4deg)}70%{transform:translateY(-1px) rotate(.2deg)}}
 @keyframes ciPulse{0%{transform:scale(.93);opacity:.95}70%{opacity:.3}100%{transform:scale(1.07);opacity:0}}
 @keyframes ciDot{0%,100%{background:rgba(255,255,255,.3)}40%{background:#fff}}
 @media (max-height:860px){.ci-ring{width:176px;height:176px}.avatar.ci-avatar{width:132px;height:132px}.ci-title{font-size:30px}.ci-sum{margin-top:14px}}
@@ -1636,7 +1646,7 @@ const GROUP_CLS = { lg_buyer: "lg", other_brand_buyer: "ot", general: "ge" };
 const GRADE = { A: "원문 확인", B: "원문 미재확인", C: "참고(원문 미확인)" };
 const UC_ICON = ["i-target", "i-bulb", "i-tag", "i-people"];
 const SC_ICON = { first: "i-briefcase", target: "i-target", concept: "i-bulb", price: "i-wallet", understand: "i-people" };
-const state = { attach: null, turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null, profile: null, profileRequest: null, conversationStarted: false, joined: false, cur: -1, panelAid: null, pending: null, fresh: false, spT: null, st: { text: "대기 중", busy: false } };
+const state = { attach: null, turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null, profile: null, profileRequest: null, conversationStarted: false, joined: false, cur: -1, panelAid: null, pending: null, fresh: false, spT: null, waitT: null, waitLast: -1, st: { text: "듣고 있어요", busy: false } };
 
 /* ---------- 도우미 ---------- */
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -1810,6 +1820,7 @@ async function loadOnboarding() {
 
 function resetConversation() {
   if (state.busy) return;
+  stopWaiting();
   closePanel();
   state.turns = []; state.answers.clear(); state.report = null;
   state.pending = null; state.cur = -1; clearTimeout(state.spT); $("call").classList.remove("speaking"); closeHist();
@@ -1818,7 +1829,7 @@ function resetConversation() {
   $("input").value = ""; $("cnt").textContent = "0";
   renderAttach(); autosize();
   if (state.config) setScenario(null);
-  setStatus("대기 중", false); syncOnboarding();
+  setStatus("듣고 있어요", false); syncOnboarding();
   renderStage(); $("scroll").scrollTop = 0; $("introWrap").scrollTop = 0;
   { const m = document.querySelector(".ci-main"), d = $("ciDetail"); if (m) m.scrollTop = 0; if (d && !d.hidden) { d.hidden = true; document.querySelector(".ci-more")?.setAttribute("aria-expanded", "false"); } }
   $("input").focus();
@@ -1881,6 +1892,40 @@ $("qnext").addEventListener("click", () => { $("qs").scrollBy({ left: 260, behav
 
 /* ---------- 대화 ---------- */
 /* ---------- 화상 통화형 무대: 현재 문답을 말풍선으로, 지난 문답은 대화 기록 패널로 ---------- */
+const WAITING_LINES = Object.freeze([
+  "잠시만요, 생각 좀 해볼게요.",
+  "음… 제 생각을 정리해 볼게요.",
+  "어떻게 말씀드리면 좋을까요…",
+  "조금만요, 곧 말씀드릴게요.",
+  "그 질문은 잠깐 고민해 볼게요."
+]);
+const WAITING_INTERVAL_MS = 7500;
+function stopWaiting() {
+  clearTimeout(state.waitT); state.waitT = null;
+}
+function startWaiting(pending) {
+  stopWaiting();
+  const next = () => {
+    if (state.pending !== pending || pending.err || !state.busy) { stopWaiting(); return; }
+    const choices = WAITING_LINES.map((_, i) => i).filter((i) => i !== state.waitLast);
+    const index = choices[Math.floor(Math.random() * choices.length)];
+    state.waitLast = index; pending.waitText = WAITING_LINES[index];
+    document.querySelectorAll("[data-wait-copy]").forEach((node) => { node.textContent = pending.waitText; });
+    state.waitT = setTimeout(next, WAITING_INTERVAL_MS);
+  };
+  next();
+}
+function waitingCopy(pending) {
+  const text = el("span", "waiting-copy", pending.waitText || WAITING_LINES[0]);
+  text.setAttribute("data-wait-copy", ""); return text;
+}
+function waitingBubble(pending) {
+  const typing = el("div", "typing"), bubble = el("div", "bub waiting-bubble");
+  bubble.append(el("span", "waiting-speaker", $("personaName").textContent || "페르소나"));
+  const line = el("div", "waiting-line"), dots = el("span", "waiting-dots");
+  dots.setAttribute("aria-hidden", "true"); dots.append(el("i"), el("i"), el("i"));
+  line.append(waitingCopy(pending), dots); bubble.append(line); typing.append(bubble); return typing;
+}
 const turnTotal = () => state.turns.length + (state.pending ? 1 : 0);
 function setStatus(text, busy) { state.st = { text, busy: !!busy }; updatePill(); }
 function updatePill() {
@@ -1898,6 +1943,7 @@ function renderStage() {
   state.cur = total ? Math.max(0, Math.min(state.cur, total - 1)) : -1;
   const onPending = !!state.pending && state.cur === state.turns.length;
   const t = onPending ? null : state.turns[state.cur];
+  call.classList.toggle("viewing-past", total > 0 && state.cur < total - 1);
   call.classList.toggle("thinking", onPending && !state.pending.err);
   if (onPending) {
     stageQ(state.pending.q, state.pending.att);
@@ -1905,15 +1951,14 @@ function renderStage() {
       const box = el("div", "errbox", "답변을 가져오지 못했습니다. " + state.pending.err.msg);
       const retry = el("button", "", "다시 시도"); retry.type = "button"; retry.addEventListener("click", state.pending.err.retry); box.append(retry); slot.append(box);
     } else {
-      const typing = el("div", "typing"), bub = el("div", "bub");
-      bub.append(el("i"), el("i"), el("i"), el("span", "", state.config && state.config.external_search ? " 답변 작성 중 · 외부 자료 탐색 중 (최대 1~2분)" : " 답변 작성 중")); typing.append(bub); slot.append(typing);
+      slot.append(waitingBubble(state.pending));
     }
   } else if (t) {
     stageQ(t.qd, t.att); slot.append(renderAnswer(t.a));
     if (state.fresh && state.cur === state.turns.length - 1) speak(t.a);
   } else {
     $("callQ").hidden = true;
-    slot.append(el("div", "call-hint", ($("personaName").textContent || "페르소나") + "와의 1:1 대화입니다. 아래 추천 질문을 누르거나 직접 입력해 시작해 보세요."));
+    slot.append(el("div", "call-hint", "편하게 물어봐 주세요. 제 생각을 말씀드릴게요."));
   }
   state.fresh = false;
   const nav = $("turnNav"); nav.hidden = total < 1;
@@ -1923,9 +1968,9 @@ function renderStage() {
   updatePill(); renderHistory();
 }
 function speak(a) {
-  clearTimeout(state.spT); $("call").classList.add("speaking"); setStatus("답변 중", false);
+  clearTimeout(state.spT); $("call").classList.add("speaking"); setStatus("이야기하는 중", false);
   const len = allSentences(a).reduce((n, s) => n + s.text.length, 0), ms = Math.max(2500, Math.min(9000, len * 40));
-  state.spT = setTimeout(() => { $("call").classList.remove("speaking"); if (!state.busy) setStatus("대기 중", false); }, ms);
+  state.spT = setTimeout(() => { $("call").classList.remove("speaking"); if (!state.busy) setStatus("듣고 있어요", false); }, ms);
 }
 function histText(a) { return stripMd([a.conclusion.text, ...a.reasons.map((s) => s.text), ...a.purchase_conditions.map((s) => s.text)].join(" ")); }
 function showTurn(i) { state.cur = i; closeHist(); renderStage(); }
@@ -1946,7 +1991,9 @@ function renderHistory() {
   if (state.pending) {
     const u = el("div", "h-u"); u.append(el("div", "h-ub", state.pending.q)); log.append(u, el("div", "h-t h-tr", state.pending.qt || ""));
     const b = el("div", "h-b pend"); b.append(personaAvatar("md"));
-    const r = el("div"); r.append(el("div", "nm", $("personaName").textContent || ""), el("div", "tx", state.pending.err ? "답변을 가져오지 못했습니다." : "답변 작성 중…")); b.append(r);
+    const r = el("div"), tx = el("div", "tx");
+    if (state.pending.err) tx.textContent = "답변을 가져오지 못했습니다."; else tx.append(waitingCopy(state.pending));
+    r.append(el("div", "nm", $("personaName").textContent || ""), tx); b.append(r);
     log.append(b);
   }
   $("histEmpty").hidden = n > 0 || !!state.pending;
@@ -1972,8 +2019,9 @@ async function send(text) {
   $("input").value = ""; autosize(); $("cnt").textContent = "0";
   clearTimeout(state.spT); $("call").classList.remove("speaking");
   state.pending = { q: text, att, qt: nowTime(), err: null };
+  startWaiting(state.pending);
   state.cur = state.turns.length; closeHist();
-  setStatus("답변 작성 중", true); renderStage();
+  setStatus("잠시 생각 중", true); renderStage();
   try {
     const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })), attachment: att ? { name: att.name, mime: att.mime, data_b64: att.data_b64, product_name: att.product_status === "none" ? "" : att.product_name, product_status: att.product_name ? att.product_status : "none", product_confidence: att.product_confidence || "", visible: att.visible || [], specs: specPayload(att) } : null }) });
     if (!r.ok) {
@@ -1987,8 +2035,8 @@ async function send(text) {
     state.pending = null; state.cur = state.turns.length - 1; state.fresh = true; renderStage();
   } catch (e) {
     state.pending.err = { msg: e.message || "", retry: () => { state.pending = null; if (att) { state.attach = att; renderAttach(); } send(text); } };
-    setStatus("대기 중", false); renderStage();
-  } finally { state.busy = false; $("send").disabled = false; $("newChat").disabled = false; $("input").focus(); }
+    setStatus("다시 말씀해 주시겠어요?", false); renderStage();
+  } finally { stopWaiting(); state.busy = false; $("send").disabled = false; $("newChat").disabled = false; $("input").focus(); }
 }
 
 function sentenceNode(s, a) {
