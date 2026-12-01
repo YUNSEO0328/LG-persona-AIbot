@@ -856,6 +856,58 @@ dialog.wide{width:min(1020px,95vw)}
 .cmp-pick .ph .i{color:var(--brand);width:17px;height:17px}
 .cmp-unk{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 @media (max-width:860px){.cmp-grid.cols2,.cmp-grid.cols3{grid-template-columns:1fr}}
+/* Comparison output only: keep the form, call screen and avatar video untouched. */
+#cmpOut .cmp-review{margin-top:8px;padding:20px;border:1px solid #efdce3;border-radius:20px;background:linear-gradient(145deg,#fff 55%,#fff8fa);box-shadow:0 4px 18px rgba(120,36,64,.05);min-width:0}
+#cmpOut .cr-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+#cmpOut .cr-title{display:flex;align-items:center;gap:9px;margin:0;font-size:20px;font-weight:750;line-height:1.4}
+#cmpOut .cr-title>.i{color:var(--brand);width:21px;height:21px;fill:var(--brand)}
+#cmpOut .cr-sample{font-size:11px;font-weight:600;color:var(--sub);background:#f3f3f5;padding:2px 8px;border-radius:99px}
+#cmpOut .cr-save{position:relative;flex:none}
+#cmpOut .cr-save summary{display:flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid #ecc4d1;border-radius:99px;background:#fff;color:var(--brand);font-size:12.5px;font-weight:650;cursor:pointer;list-style:none}
+#cmpOut .cr-save summary::-webkit-details-marker{display:none}
+#cmpOut .cr-save-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:8;min-width:155px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-md)}
+#cmpOut .cr-save-menu .abtn{display:flex;align-items:center;gap:7px;width:100%;border:0;text-align:left;padding:8px 10px}
+#cmpOut .cr-verdict{margin:0 0 12px;font-size:13px;color:var(--brand);font-weight:650;overflow-wrap:anywhere}
+#cmpOut .cr-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+#cmpOut .cr-tab{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:8px 13px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13px;text-align:left;max-width:100%;overflow-wrap:anywhere}
+#cmpOut .cr-tab[aria-selected=true]{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);font-weight:700}
+#cmpOut .cr-tab-pick{font-size:10px;color:var(--brand);border-radius:99px;background:#f8e4eb;padding:1px 6px;white-space:nowrap}
+#cmpOut .cr-hero{display:grid;grid-template-columns:165px 165px minmax(0,1fr);align-items:center;gap:22px;margin-bottom:20px}
+#cmpOut .cr-product{align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:160px;padding:14px;border:1px solid #efdee4;border-radius:15px;background:linear-gradient(145deg,#fcf7f9,#f6e8ee);text-align:center}
+#cmpOut .cr-product>.i{width:118px;height:87px;color:#735966;stroke-width:1.1}
+#cmpOut .cr-product small{font-size:10.5px;color:var(--sub)}
+#cmpOut .cr-product strong{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+#cmpOut .cr-intent{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:160px;height:160px;border:11px solid var(--brand);border-radius:50%;color:var(--brand);text-align:center;background:#fff}
+#cmpOut .cr-intent.maybe{border-color:#d6ac60;color:#805b22}
+#cmpOut .cr-intent.no,#cmpOut .cr-intent.unknown{border-color:#bbb7be;color:#65606a}
+#cmpOut .cr-intent strong{max-width:112px;font-size:22px;font-weight:800;line-height:1.3;word-break:keep-all}
+#cmpOut .cr-intent span{font-size:12px;font-weight:650;color:var(--ink)}
+#cmpOut .cr-summary{min-width:0}
+#cmpOut .cr-summary h4{margin:0 0 8px;font-size:20px;font-weight:750;line-height:1.45;overflow-wrap:anywhere}
+#cmpOut .cr-summary .cr-spec{font-size:12px;line-height:1.65;color:var(--sub);margin:0 0 10px;overflow-wrap:anywhere}
+#cmpOut .cr-summary .cs-line{font-size:14px;line-height:1.7}
+#cmpOut .cr-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#cmpOut .cr-section{min-width:0;padding:15px;border:1px solid #f0dfe6;border-radius:14px;background:#fcf1f5}
+#cmpOut .cr-section.good{background:#fff6f9}
+#cmpOut .cr-section.caution{background:#fdf0f3}
+#cmpOut .cr-section h4{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13.5px;font-weight:750}
+#cmpOut .cr-section h4>.i{width:16px;height:16px;color:var(--brand)}
+#cmpOut .cr-section.good h4>.i{color:#356b91}
+#cmpOut .cr-section.caution h4>.i{color:#bb713d}
+#cmpOut .cr-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+#cmpOut .cr-list li{position:relative;padding-left:13px;min-width:0;overflow-wrap:anywhere}
+#cmpOut .cr-list li:before{content:"";position:absolute;width:4px;height:4px;left:1px;top:9px;border-radius:50%;background:var(--brand)}
+#cmpOut .cr-list .cs-line{font-size:12.5px;line-height:1.7}
+#cmpOut .cr-subtitle{font-size:11.5px;font-weight:700;margin:12px 0 7px;padding-top:10px;border-top:1px solid #eddae2}
+#cmpOut .cr-empty{font-size:12px;line-height:1.65;color:var(--sub);margin:0}
+#cmpOut .cr-unknowns{margin-top:14px;border-top:1px solid var(--line);padding-top:11px;font-size:12px;color:var(--sub)}
+#cmpOut .cr-unknowns summary{cursor:pointer;font-weight:650}
+#cmpOut .cr-unknown-list{padding-left:18px;margin:8px 0 0;line-height:1.75}
+#cmpOut .cr-notice{margin:13px 0 0;font-size:11.5px;line-height:1.65;color:var(--sub)}
+#cmpOut .cr-warning{margin-top:12px}
+@media(max-width:800px){#cmpOut .cr-hero{grid-template-columns:140px 145px minmax(0,1fr);gap:14px}#cmpOut .cr-intent{width:140px;height:140px;border-width:9px}#cmpOut .cr-intent strong{font-size:20px}#cmpOut .cr-product{min-height:140px}#cmpOut .cr-summary h4{font-size:18px}}
+@media(max-width:640px){#cmpOut .cmp-review{padding:16px}#cmpOut .cr-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#cmpOut .cr-intent{justify-self:center}#cmpOut .cr-summary{grid-column:1/-1}#cmpOut .cr-columns{grid-template-columns:minmax(0,1fr)}#cmpOut .cr-title{font-size:18px}#cmpOut .cr-tab{font-size:12px}}
+
 /* ===== 기획안 검토 (rv-) ===== */
 :root{--rv-ok:#1f6b3b;--rv-ok-bg:#e4f4ea;--rv-bad:#A50034;--rv-bad-bg:#fbe4eb;--rv-warn:#7a4a00;--rv-warn-bg:#fdf0d8;--rv-out:#4a5263;--rv-out-bg:#eceef3}
 .rv-in{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
@@ -3194,23 +3246,103 @@ function buildCompareTable(C, forDoc) {
   t.append(tbody);
   return t;
 }
+/* Result-card presentation consumes the existing qualitative comparison response. */
+function compareReviewSection(title, iconId, items, srcMap, emptyText, cls) {
+  const section = el("section", "cr-section" + (cls ? " " + cls : ""));
+  const heading = el("h4"); heading.append(icon(iconId), document.createTextNode(title)); section.append(heading);
+  if (!items.length) section.append(el("p", "cr-empty", emptyText));
+  else {
+    const list = el("ul", "cr-list");
+    items.forEach((sentence) => { const item = el("li"); item.append(cmpSentence(sentence, srcMap, false)); list.append(item); });
+    section.append(list);
+  }
+  return section;
+}
+function compareReviewPanel(C, index, choice, srcMap) {
+  const result = el("div"), evaluation = C.evals[index];
+  const hero = el("div", "cr-hero");
+  const product = el("div", "cr-product");
+  const productIcon = icon("i-laptop"); productIcon.setAttribute("aria-hidden", "true");
+  product.append(productIcon, el("small", "", "제품 컨셉"), el("strong", "", evaluation.name));
+  const intent = el("div", "cr-intent " + (INTENT_CLS[evaluation.intent] || "unknown"));
+  intent.append(el("strong", "", evaluation.intent || "판단 보류"), el("span", "", "구매 의향"));
+  const summary = el("div", "cr-summary");
+  summary.append(el("h4", "", evaluation.name + " 검토 결과"), el("p", "cr-spec", evaluation.summary));
+  if (evaluation.first_reaction) summary.append(cmpSentence(evaluation.first_reaction, srcMap, false));
+  hero.append(product, intent, summary); result.append(hero);
+
+  const chosen = index === choice, undecided = choice === null;
+  const reasons = chosen || undecided ? (C.choice_reason || []) : (evaluation.conditions || []);
+  const title = undecided ? "판단 근거" : chosen ? "주요 근거" : "구매 조건";
+  const reason = compareReviewSection(title, "i-check", reasons, srcMap, "별도로 제시된 내용이 없어요.");
+  if ((chosen || undecided) && evaluation.conditions?.length) {
+    reason.append(el("p", "cr-subtitle", "이런 조건이면"));
+    const list = el("ul", "cr-list");
+    evaluation.conditions.forEach((sentence) => { const item = el("li"); item.append(cmpSentence(sentence, srcMap, false)); list.append(item); });
+    reason.append(list);
+  }
+  const columns = el("div", "cr-columns");
+  columns.append(reason,
+    compareReviewSection("장점", "i-check", evaluation.likes || [], srcMap, "별도로 언급된 장점이 없어요.", "good"),
+    compareReviewSection("고려할 점", "i-warn", evaluation.concerns || [], srcMap, "별도로 언급된 고려사항이 없어요.", "caution"));
+  result.append(columns); return result;
+}
 function renderCompareResult(C) {
   const out = $("cmpOut"); if (!out) return; out.textContent = "";
-  const bar = el("div", "rpt-bar"); bar.append(el("span", "rpt-ok", "비교 결과" + (C.is_sample ? " · 샘플" : "")));
-  const mk = (ic, label, fn) => { const b = el("button", "abtn"); b.type = "button"; b.append(icon(ic), document.createTextNode(label)); b.addEventListener("click", fn); bar.append(b); };
-  mk("i-copy", "복사", () => copyCompare(C)); mk("i-doc", "Word로 저장", () => saveCompareWord(C)); mk("i-ext", "PDF로 저장", () => printCompare(C));
-  out.append(bar);
-  const wrap = el("div", "cmp-scroll"); wrap.append(buildCompareTable(C, false)); out.append(wrap);
-  const srcMap = {}; C.sources.forEach((s) => { srcMap[s.id] = s; });
-  const pick = el("div", "cmp-pick");
-  const ph = el("div", "ph"); ph.append(icon("i-star"), document.createTextNode(C.choice === null || C.choice === undefined ? "Mark는 어느 쪽도 고르지 않았습니다" : "Mark의 선택: " + C.evals[C.choice].name));
-  pick.append(ph); C.choice_reason.forEach((s) => pick.append(cmpSentence(s, srcMap, false)));
-  out.append(pick);
-  if (C.downgraded) out.append(callout("warn", "i-info", "근거가 확인되지 않은 문장 " + C.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다."));
-  if (C.unknowns.length) { const u = el("div", "cmp-unk"); u.append(el("div", "rpt-h", "이 비교로 판단할 수 없는 점")); const ul = el("ul", "pf-unk"); C.unknowns.forEach((x) => ul.append(el("li", "", x))); u.append(ul); out.append(u); }
-  out.append(el("p", "rpt-hint", C.notice));
+  const card = el("section", "cmp-review"); card.setAttribute("aria-labelledby", "cmpReviewTitle");
+  const header = el("div", "cr-head"), heading = el("h3", "cr-title"); heading.id = "cmpReviewTitle";
+  heading.append(icon("i-star"), document.createTextNode("검토 결과"));
+  if (C.is_sample) heading.append(el("span", "cr-sample", "샘플"));
+  const save = el("details", "cr-save"), saveLabel = el("summary");
+  saveLabel.append(icon("i-doc"), document.createTextNode("결과 저장"));
+  const menu = el("div", "cr-save-menu");
+  [["i-doc", "Word로 저장", () => saveCompareWord(C)], ["i-ext", "PDF로 저장", () => printCompare(C)], ["i-copy", "복사", () => copyCompare(C)]].forEach(([ic, label, fn]) => {
+    const button = el("button", "abtn"); button.type = "button"; button.append(icon(ic), document.createTextNode(label));
+    button.addEventListener("click", () => { save.open = false; fn(); }); menu.append(button);
+  });
+  save.append(saveLabel, menu); header.append(heading, save); card.append(header);
+  const evaluations = C.evals || [];
+  const choice = Number.isInteger(C.choice) && C.choice >= 0 && C.choice < evaluations.length ? C.choice : null;
+  const persona = state.config?.persona_name || "Mark";
+  card.append(el("p", "cr-verdict", choice === null ? persona + "는 아직 하나를 고르지 않았어요." : persona + "의 선택: " + evaluations[choice].name));
+  if (evaluations.length) {
+    const srcMap = Object.create(null); (C.sources || []).forEach((source) => { srcMap[source.id] = source; });
+    const tabs = el("div", "cr-tabs"); tabs.setAttribute("role", "tablist"); tabs.setAttribute("aria-label", "제품별 검토 결과");
+    const panel = el("div", "cr-panel"); panel.id = "cmpReviewPanel"; panel.tabIndex = 0; panel.setAttribute("role", "tabpanel");
+    const buttons = [];
+    const select = (index, focus) => {
+      buttons.forEach((button, i) => { button.setAttribute("aria-selected", String(i === index)); button.tabIndex = i === index ? 0 : -1; });
+      panel.setAttribute("aria-labelledby", buttons[index].id);
+      panel.replaceChildren(compareReviewPanel(C, index, choice, srcMap));
+      if (focus) buttons[index].focus();
+    };
+    evaluations.forEach((evaluation, index) => {
+      const button = el("button", "cr-tab"); button.type = "button"; button.id = "cmpReviewTab" + index;
+      button.setAttribute("role", "tab"); button.setAttribute("aria-controls", panel.id); button.append(document.createTextNode(evaluation.name));
+      if (index === choice) button.append(el("span", "cr-tab-pick", persona + "의 선택"));
+      button.addEventListener("click", () => select(index, false));
+      button.addEventListener("keydown", (event) => {
+        let next;
+        if (event.key === "ArrowRight") next = (index + 1) % evaluations.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + evaluations.length) % evaluations.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = evaluations.length - 1;
+        else return;
+        event.preventDefault(); select(next, true);
+      });
+      buttons.push(button); tabs.append(button);
+    });
+    card.append(tabs, panel); select(choice ?? 0, false);
+  } else card.append(el("p", "cr-empty", "표시할 비교 결과가 없어요. 제품 정보를 확인하고 다시 비교해 주세요."));
+  if (C.downgraded) { const warning = el("div", "cr-warning"); warning.append(callout("warn", "i-info", "근거가 확인되지 않은 문장 " + C.downgraded + "개는 [AI 추정]으로 낮춰 표시했습니다.")); card.append(warning); }
+  if (C.unknowns?.length) {
+    const unknowns = el("details", "cr-unknowns"); unknowns.append(el("summary", "", "추가 확인이 필요한 점 · " + C.unknowns.length + "개"));
+    const list = el("ul", "cr-unknown-list"); C.unknowns.forEach((text) => list.append(el("li", "", text))); unknowns.append(list); card.append(unknowns);
+  }
+  card.append(el("p", "cr-notice", C.notice)); out.append(card);
   setTimeout(() => out.scrollIntoView({ block: "start", behavior: "smooth" }), 50);
 }
+
 const CMP_DOC_CSS = `
 .rd-tbl{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:13px;table-layout:fixed}
 .rd-tbl th,.rd-tbl td{border:1px solid #e6e6e8;padding:8px 10px;vertical-align:top;text-align:left}
