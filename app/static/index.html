@@ -1339,6 +1339,13 @@ blockquote.vz-rest p{margin:3px 0}
 @media (max-width:900px){.call-intro{padding:16px 14px 150px}.chatcol.has-onboarding .call-bottom{padding:30px 12px 12px}}
 .call-name{display:none!important}
 
+/* ===== 아바타 영상 레이어: 정지 이미지와 같은 위치·크기로 겹쳐 재생 (모든 클립이 정지 이미지와 같은 자세에서 시작·종료) ===== */
+.call-bg,.call.thinking .call-bg,.call.speaking .call-bg,.call.viewing-past .call-bg{animation:none;transform:none;will-change:auto}
+.call-vids{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.call-vids video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .25s ease;background:transparent}
+.call-vids video.on{opacity:1}
+@media (max-width:900px){.call-vids video{object-position:50% 16%}}
+
 /* ===== 첫 화면: 화상 인터뷰 대기실 (통화 연결 중 UI) ===== */
 .call-intro{padding:0;overflow:hidden;color:#f4f4f6;background:rgba(86,86,88,.88);-webkit-backdrop-filter:blur(28px) saturate(.2);backdrop-filter:blur(28px) saturate(.2);scroll-behavior:auto}
 .call.is-intro .call-bottom{display:none!important}
@@ -1515,6 +1522,7 @@ blockquote.vz-rest p{margin:3px 0}
 
         <div class="call" id="call">
           <div class="call-bg" role="img" aria-label="Mark 아바타(AI 생성 이미지)"></div>
+          <div class="call-vids" id="callVids" aria-hidden="true"></div>
           <div class="call-shade"></div>
           <div class="call-intro" id="introWrap"><section class="persona-onboarding" id="personaIntro" aria-labelledby="personaIntroTitle" hidden></section></div>
           <div class="call-state" id="callState"><span class="dot" id="dot"></span><span id="statusText">대기 중</span></div>
@@ -1742,6 +1750,7 @@ function renderSideTags(P) {
 
 function joinInterview() {
   state.joined = true; syncOnboarding(); renderStage();
+  vidWarm(); vidReset(); vidPlay("hello");
   $("input").focus({ preventScroll: true });
 }
 
@@ -1811,7 +1820,7 @@ function resetConversation() {
   closePanel();
   state.turns = []; state.answers.clear(); state.report = null;
   state.pending = null; state.cur = -1; clearTimeout(state.spT); $("call").classList.remove("speaking"); closeHist();
-  state.attach = null; state.conversationStarted = false; state.joined = false;
+  state.attach = null; state.conversationStarted = false; state.joined = false; vidReset();
   $("log").replaceChildren(); $("turnCount").textContent = "0";
   $("input").value = ""; $("cnt").textContent = "0";
   renderAttach(); autosize();
@@ -1826,6 +1835,7 @@ $("newChat").addEventListener("click", resetConversation);
 
 /* ---------- 초기화 ---------- */
 async function init() {
+  vidInit();
   loadOnboarding();
   // 로고·페르소나 이미지: app/static/assets/ 폴더에 파일이 있으면 사용, 없으면 임시 표시
   const slot = $("logoSlot");
@@ -1994,10 +2004,68 @@ function renderStage() {
   $("histCount").textContent = state.turns.length;
   updatePill(); renderHistory();
 }
+/* ---------- 아바타 영상: 인사·고민·대화 ----------
+   - 클립은 폴더별 랜덤(직전과 같은 클립은 피함), 재생 중인 클립은 항상 끝까지 재생한다.
+   - 인사: 대기실에서 연결할 때 1회 / 고민: 답변이 올 때까지 이어서 반복 / 대화: 새 답변이 나올 때 1회.
+   - 고민 재생 중 답변이 도착하면 그 클립이 끝난 뒤에 답변을 보여준다(vidGate). */
+const CLIPS = { hello: ["hello_1", "hello_2"], think: ["think_1", "think_2", "think_3", "think_4"], talk: ["talk_1", "talk_2", "talk_3", "talk_4"] };
+const avatarVid = { els: {}, cur: null, want: "idle", queue: [], waiters: [], last: {}, wd: null, warmed: false,
+  reduce: !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) };
+function vidInit() {
+  const box = $("callVids"); if (!box) return;
+  Object.entries(CLIPS).forEach(([kind, names]) => names.forEach((n) => {
+    const v = document.createElement("video");
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = false; v.controls = false;
+    v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
+    v.preload = kind === "hello" ? "auto" : "metadata"; v.src = "/static/assets/video/" + n + ".mp4";
+    v.addEventListener("playing", () => { if (v === avatarVid.cur) v.classList.add("on"); });
+    v.addEventListener("ended", () => vidDone(v));
+    v.addEventListener("error", () => vidDone(v));
+    box.append(v); avatarVid.els[n] = v;
+  }));
+}
+function vidWarm() {
+  if (avatarVid.warmed) return; avatarVid.warmed = true;
+  Object.values(avatarVid.els).forEach((v) => { if (v.preload !== "auto") { v.preload = "auto"; try { v.load(); } catch (_) {} } });
+}
+function vidPick(kind) {
+  const list = CLIPS[kind], last = avatarVid.last[kind]; let n;
+  do { n = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && n === last);
+  avatarVid.last[kind] = n; return avatarVid.els[n];
+}
+function vidStart(kind) {
+  const v = vidPick(kind);
+  if (!v || avatarVid.reduce) { vidNext(); return; }
+  avatarVid.cur = v;
+  try { v.currentTime = 0; } catch (_) {}
+  const pr = v.play(); if (pr && pr.catch) pr.catch(() => vidDone(v));
+  clearTimeout(avatarVid.wd); avatarVid.wd = setTimeout(() => vidDone(v), 7500); // 재생이 멈춰도 흐름이 막히지 않게
+}
+function vidDone(v) {
+  if (v !== avatarVid.cur) return;
+  clearTimeout(avatarVid.wd); v.classList.remove("on"); avatarVid.cur = null;
+  const ws = avatarVid.waiters.splice(0);
+  vidNext(); ws.forEach((f) => f());
+  setTimeout(() => { if (v !== avatarVid.cur) { try { v.pause(); } catch (_) {} } }, 300);
+}
+function vidNext() {
+  if (avatarVid.cur) return;
+  if (avatarVid.want === "think") vidStart("think");
+  else if (avatarVid.queue.length) vidStart(avatarVid.queue.shift());
+}
+function vidPlay(kind) { avatarVid.queue.push(kind); vidNext(); }
+function vidThink(on) { avatarVid.want = on ? "think" : "idle"; if (on) vidNext(); }
+function vidGate() { return new Promise((res) => { if (!avatarVid.cur) res(); else avatarVid.waiters.push(res); }); }
+function vidReset() {
+  avatarVid.want = "idle"; avatarVid.queue = []; clearTimeout(avatarVid.wd);
+  const v = avatarVid.cur; avatarVid.cur = null;
+  if (v) { v.classList.remove("on"); try { v.pause(); } catch (_) {} }
+  avatarVid.waiters.splice(0).forEach((f) => f());
+}
 function speak(a) {
-  clearTimeout(state.spT); $("call").classList.add("speaking"); setStatus("이야기하는 중", false);
-  const len = allSentences(a).reduce((n, s) => n + s.text.length, 0), ms = Math.max(2500, Math.min(9000, len * 40));
-  state.spT = setTimeout(() => { $("call").classList.remove("speaking"); if (!state.busy) setStatus("듣고 있어요", false); }, ms);
+  clearTimeout(state.spT); setStatus("이야기하는 중", false);
+  vidPlay("talk");
+  vidGate().then(() => { if (!state.busy) setStatus("듣고 있어요", false); });
 }
 function histText(a) { return stripMd([a.conclusion.text, ...a.reasons.map((s) => s.text), ...a.purchase_conditions.map((s) => s.text)].join(" ")); }
 function showTurn(i) { state.cur = i; closeHist(); renderStage(); }
@@ -2048,7 +2116,7 @@ async function send(text) {
   state.pending = { q: text, att, qt: nowTime(), err: null };
   startWaiting(state.pending);
   state.cur = state.turns.length; closeHist();
-  setStatus("잠시 생각 중", true); renderStage();
+  setStatus("잠시 생각 중", true); vidThink(true); renderStage();
   try {
     const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })), attachment: att ? { name: att.name, mime: att.mime, data_b64: att.data_b64, product_name: att.product_status === "none" ? "" : att.product_name, product_status: att.product_name ? att.product_status : "none", product_confidence: att.product_confidence || "", visible: att.visible || [], specs: specPayload(att) } : null }) });
     if (!r.ok) {
@@ -2059,8 +2127,10 @@ async function send(text) {
     state.answers.set(ans.id, ans); state.turns.push({ q: text + (att ? " [첨부: " + att.name + (att.product_name && att.product_status !== "none" ? " · " + (att.product_status === "confirmed" ? "제품 " : "AI 추정 제품 ") + att.product_name : "") + (specPayload(att).length ? " · 사양 " + specPayload(att).map((x) => x.value).join(", ") : "") + "]" : ""), a: ans, qd: text, att, qt: state.pending.qt, at: nowTime() });
     if (att && state.attach === att) { state.attach = null; renderAttach(); }
     $("turnCount").textContent = state.turns.length;
+    vidThink(false); await vidGate(); // 재생 중인 고민 영상이 끝난 뒤 답변 표시
     state.pending = null; state.cur = state.turns.length - 1; state.fresh = true; renderStage();
   } catch (e) {
+    vidThink(false);
     state.pending.err = { msg: e.message || "", retry: () => { state.pending = null; if (att) { state.attach = att; renderAttach(); } send(text); } };
     setStatus("다시 말씀해 주시겠어요?", false); renderStage();
   } finally { stopWaiting(); state.busy = false; $("send").disabled = false; $("newChat").disabled = false; $("input").focus(); }
