@@ -105,5 +105,82 @@
   "W02-4": {
     "visuals": [{"type": "range", "title": "예산 범위와 실제 구매가", "subtitle": "인터뷰 응답 · Amazon 구입 · 세일 아님", "axis_min": 1000, "axis_max": 2500, "min": 1200, "max": 1600, "actual": 1350, "quotes": ["예산 1,200~1,600달러", "실제 1,350달러", "(Amazon, 세일 아님)"]}],
     "keep": ["회사 지급 기기 없음.", "게임 외 용도: 부업·프리랜서, 공부, 콘텐츠 제작.", "가장 자주 쓰는 게임 기기는 Windows 데스크톱."]
+  },
+  "W01-1": {
+    "visuals": [
+      {"type": "vs", "title": "밀린 업무는 어느 기기로 하나", "subtitle": "인터뷰 응답", "left": {"label": "회사 노트북", "note": "있음", "quote": "회사 노트북이 있지만"}, "right": {"label": "개인 게이밍 노트북", "note": "집에서 밀린 업무(계정 대사, 현금 흐름 예측)", "quote": "개인 게이밍 노트북으로 한다", "meta_quote": "집에서 밀린 업무(계정 대사, 현금 흐름 예측)"}, "chosen": "right", "verdict": {"text": "회사 기기로 하기 싫어서가 아니라 편해서", "quote": "회사 기기로 하기 싫어서가 아니라 편해서다"}}
+    ],
+    "keep": []
+  },
+  "W01-2": {
+    "visuals": [
+      {"type": "proscons", "title": "들고 다닐 때 불편한 점", "subtitle": "인터뷰 응답", "left_title": "불편하지 않은 것", "right_title": "불편한 것", "pros": [{"label": "노트북 본체", "quote": "노트북 자체는 들고 다니기 불편하지 않은데"}], "cons": [{"label": "헤드셋과 컨트롤러가 노트북 가방에 안 들어감", "quote": "헤드셋과 컨트롤러가 노트북 가방에 안 들어가서 이동이 불편하다"}], "foot": {"label": "대응: 튼튼한 케이스에 넣어 다닌다", "quote": "튼튼한 케이스에 넣어 다닌다"}}
+    ],
+    "keep": []
+  },
+  "W01-4": {
+    "visuals": [
+      {"type": "flow", "title": "한 대로 쓰는 이유", "subtitle": "인터뷰 응답", "steps": [{"label": "사무실 밖에서 업무 때문에 따로 해야 할 일이 없다", "quote": "사무실 밖에서 업무 때문에 따로 해야 할 일이 없기 때문"}, {"label": "업무와 게임을 한 노트북으로 해도 불편했던 적은 없다", "quote": "업무와 게임을 한 노트북으로 하는 게 불편했던 적은 없고"}, {"label": "한 대가 더 좋다", "quote": "한 대가 더 좋다", "highlight": true}]}
+    ],
+    "keep": []
+  },
+  "W01-5": {
+    "visuals": [
+      {"type": "flow", "title": "구매 계기", "subtitle": "인터뷰 응답", "steps": [{"label": "이전 노트북이 메모리와 GPU 부족으로 느렸다", "quote": "이전 노트북이 메모리와 GPU 부족으로 느렸고"}, {"label": "업그레이드할 가치가 없었다", "quote": "업그레이드할 가치가 없었다"}, {"label": "고사양 노트북을 원했다", "quote": "고사양 노트북을 원했다", "highlight": true}]},
+      {"type": "chips", "title": "새 노트북으로 하고 싶었던 것", "items": [{"label": "아들과 같이 게임", "quote": "아들과 같이 게임도 하고"}, {"label": "평소에도 사용", "quote": "평소에도 쓸"}]}
+    ],
+    "keep": []
+  },
+  "W01-7": {
+    "visuals": [
+      {"type": "stance", "title": "그래픽 설정", "subtitle": "인터뷰 응답", "chips": [{"label": "기본 설정: 높음", "quote": "그래픽 기본 설정은 높음", "highlight": true}, {"label": "게임과 전력 소모에 따라 조정", "quote": "게임과 전력 소모에 따라 조정한다"}], "rows": [{"label": "GTA", "tone": "up", "text": "높을수록 좋다", "quote": "GTA는 높을수록 좋고"}, {"label": "Madden", "tone": "ease", "text": "최고일 필요가 없다", "quote": "Madden은 최고일 필요가 없다"}]}
+    ],
+    "keep": []
+  },
+  "W01-8": {
+    "visuals": [
+      {"type": "chips", "title": "조사에 쓴 정보원", "subtitle": "인터뷰 응답", "items": [{"label": "YouTube", "quote": "YouTube"}, {"label": "Reddit", "quote": "Reddit", "highlight": true, "note": "가장 믿은 곳", "meta_quote": "가장 믿은 곳은 Reddit"}, {"label": "제조사 사이트", "quote": "제조사 사이트"}, {"label": "판매처 후기", "quote": "판매처 후기"}, {"label": "Tom's Hardware", "quote": "Tom's Hardware"}, {"label": "PCMag", "quote": "PCMag"}]},
+      {"type": "flow", "title": "구매 결정 과정", "steps": [{"label": "큰돈이라 조사를 많이 했다", "quote": "큰돈이라 조사를 많이 했다"}, {"label": "고른 이유", "items": [{"label": "고객 리뷰", "quote": "고객 리뷰"}, {"label": "부품 품질", "quote": "부품 품질"}, {"label": "Dell의 평판과 고객 지원", "quote": "Dell의 평판과 고객 지원"}]}, {"label": "Alienware를 골랐다", "quote": "Alienware를 골랐다", "highlight": true}]}
+    ],
+    "keep": []
+  },
+  "W01-11": {
+    "visuals": [
+      {"type": "flow", "title": "다시 산다면", "subtitle": "인터뷰 응답", "steps": [{"label": "같은 모델 쪽으로 기운다", "quote": "같은 모델 쪽으로 기울지만"}, {"label": "경쟁 모델이 앞섰는지 다시 조사하겠다", "quote": "경쟁 모델이 앞섰는지 다시 조사하겠다", "highlight": true}]},
+      {"type": "checklist", "title": "다시 조사할 때 볼 것", "items": [{"label": "그래픽", "quote": "그래픽"}, {"label": "RAM", "quote": "RAM"}, {"label": "저장 용량", "quote": "저장 용량"}, {"label": "배터리", "quote": "배터리"}, {"label": "디스플레이", "quote": "디스플레이"}, {"label": "부팅 속도", "quote": "부팅 속도"}, {"label": "가격", "quote": "가격"}]}
+    ],
+    "keep": []
+  },
+  "W02-1": {
+    "visuals": [
+      {"type": "flow", "title": "들고 다닐 때 불편한 점", "subtitle": "인터뷰 응답", "steps": [{"label": "비싼 기기", "quote": "비싼 기기라"}, {"label": "망가지거나 도난당할까 봐 늘 신경 쓰인다", "quote": "망가지거나 도난당할까 봐 늘 신경 쓰이는 것"}, {"label": "패드·지퍼가 있는 튼튼한 게이밍 가방을 쓴다", "quote": "패드·지퍼가 있는 튼튼한 게이밍 가방을 쓴다", "highlight": true}]}
+    ],
+    "keep": []
+  },
+  "W02-2": {
+    "visuals": [
+      {"type": "rank", "title": "중요한 요소 순위", "subtitle": "인터뷰 응답", "items": [{"label": "그래픽 성능", "rank": 1}, {"label": "디스플레이 품질", "rank": 2}, {"label": "발열·쿨링", "rank": 3}], "quote": "그래픽 성능 > 디스플레이 품질 > 발열·쿨링"},
+      {"type": "flow", "title": "원하는 제품", "steps": [{"label": "게임이 점점 더 높은 성능을 요구한다", "quote": "게임이 점점 더 높은 성능을 요구하니"}, {"label": "비싼 노트북을 2년마다 새로 사지 않아도 되는 제품을 원한다", "quote": "비싼 노트북을 2년마다 새로 사지 않아도 되는 제품을 원한다", "highlight": true}]}
+    ],
+    "keep": []
+  },
+  "W02-3": {
+    "visuals": [
+      {"type": "vs", "title": "한 대 vs 기기 분리", "subtitle": "인터뷰 응답", "left": {"label": "한 대로", "quote": "한 대로 하든"}, "right": {"label": "기기를 나눠서", "quote": "기기를 나누든"}, "chosen": "none", "verdict": {"text": "상관없다", "quote": "상관없다"}},
+      {"type": "checklist", "title": "중요한 것", "items": [{"label": "필요를 충족하고 잘 돌아가는 것", "quote": "필요를 충족하고 잘 돌아가면 된다"}, {"label": "가능한 최고 성능", "quote": "가능한 최고 성능", "highlight": true}]}
+    ],
+    "keep": []
+  },
+  "P-5": {
+    "visuals": [
+      {"type": "flow", "title": "여러 기기를 오가며 일할 때", "steps": [{"label": "여러 기기를 오가며 일한다", "quote": "여러 기기를 오가며 일하면"}, {"label": "작업 맥락을 다시 맞추는 번거로움", "quote": "작업 맥락을 다시 맞추는 번거로움", "highlight": true, "meta": "context re-establishment", "meta_quote": "context re-establishment"}]}
+    ],
+    "keep": []
+  },
+  "R-4": {
+    "visuals": [
+      {"type": "proscons", "title": "MSI Stealth A16 AI+", "left_title": "내세우는 점", "right_title": "단점", "pros": [{"label": "게임·제작·업무 겸용", "quote": "게임·제작·업무 겸용을 내세우지만"}], "cons": [{"label": "고부하에서 발열·팬 소음", "quote": "고부하에서 발열·팬 소음"}, {"label": "짧은 배터리", "quote": "짧은 배터리"}, {"label": "높은 가격", "quote": "높은 가격"}]}
+    ],
+    "keep": []
   }
 }
