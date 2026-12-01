@@ -1340,7 +1340,7 @@ blockquote.vz-rest p{margin:3px 0}
 .call-name{display:none!important}
 
 /* ===== 첫 화면: 화상 인터뷰 대기실 (통화 연결 중 UI) ===== */
-.call-intro{padding:0;overflow:hidden;color:#f4f4f6;background:linear-gradient(145deg,rgba(43,44,49,.84),rgba(13,14,17,.94));-webkit-backdrop-filter:blur(24px) saturate(.45);backdrop-filter:blur(24px) saturate(.45);scroll-behavior:auto}
+.call-intro{padding:0;overflow:hidden;color:#f4f4f6;background:rgba(86,86,88,.88);-webkit-backdrop-filter:blur(28px) saturate(.2);backdrop-filter:blur(28px) saturate(.2);scroll-behavior:auto}
 .call.is-intro .call-bottom{display:none!important}
 .call-intro .persona-onboarding{display:flex;flex-direction:column;height:100%;padding:0;min-width:0}
 .ci-top{flex:none;display:flex;align-items:center;gap:9px;padding:18px 24px 6px;font-size:14px;font-weight:650;color:#e6e6eb}
@@ -1362,7 +1362,7 @@ blockquote.vz-rest p{margin:3px 0}
 .ci-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(680px,100%);margin:20px 0 0;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
 .ci-col{padding:2px 16px;text-align:center;min-width:0}
 .ci-col+.ci-col{border-left:1px solid rgba(255,255,255,.14)}
-.ci-col small{display:block;font-size:12px;color:#b9bac4;margin-bottom:6px}
+.ci-col small{display:block;font-size:12px;color:#d5d5db;margin-bottom:6px}
 .ci-col ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .ci-col li{font-size:15.5px;font-weight:700;color:#fff;line-height:1.4;word-break:keep-all}
 .ci-more{margin-top:12px;display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:#e5e5eb;font-size:13px;font-weight:650;padding:6px 10px;border-radius:8px}
@@ -1372,20 +1372,18 @@ blockquote.vz-rest p{margin:3px 0}
 .ci-detail{width:min(680px,100%);margin-top:6px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:13px;color:#e6e6ec}
 .ci-detail[hidden]{display:none}
 .ci-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 20px;margin:0}
-.ci-facts dt{font-size:11.5px;color:#b9bac4;margin-bottom:2px}
+.ci-facts dt{font-size:11.5px;color:#d5d5db;margin-bottom:2px}
 .ci-facts dd{margin:0;font-size:14px;font-weight:650;line-height:1.5;word-break:keep-all}
-.ci-facts small{display:block;font-size:11.5px;font-weight:400;color:#c8c8d1;margin-top:1px}
-.ci-detail .pf-src{display:inline-flex;flex-wrap:wrap;gap:3px;margin-top:3px}
-.ci-detail .po-source{background:rgba(255,255,255,.12);color:#dedee6;border-color:rgba(255,255,255,.22)}
+.ci-facts small{display:block;font-size:11.5px;font-weight:400;color:#d2d2d8;margin-top:1px}
 .ci-port{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);font-size:12.5px;line-height:1.65;color:#d8d8e0}
 .ci-port b{color:#fff}
 .ci-full{margin-top:10px;background:none;border:0;padding:2px 0;color:#e0e0e8;font-size:12.5px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
-.ci-bar{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 24px 16px;border-top:1px solid rgba(255,255,255,.1);background:rgba(10,11,14,.3)}
+.ci-bar{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 24px 16px;border-top:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.025)}
 .ci-join{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.92);color:#1b1c20;border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px 28px;font-size:15px;font-weight:750;box-shadow:0 6px 22px rgba(0,0,0,.25);transition:background .15s,transform .15s}
 .ci-join:hover{background:#fff}.ci-join:active{transform:translateY(1px)}
 .ci-join:focus-visible,.ci-more:focus-visible,.ci-full:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .ci-join .i{width:19px;height:19px}
-.ci-note{margin:0;max-width:720px;font-size:11.5px;line-height:1.55;color:#b9bac4;text-align:center}
+.ci-note{margin:0;max-width:720px;font-size:11.5px;line-height:1.55;color:#d5d5db;text-align:center}
 @keyframes ciAvatarIdle{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-2px) rotate(-.4deg)}70%{transform:translateY(-1px) rotate(.2deg)}}
 @keyframes ciPulse{0%{transform:scale(.93);opacity:.95}70%{opacity:.3}100%{transform:scale(1.07);opacity:0}}
 @keyframes ciDot{0%,100%{background:rgba(255,255,255,.3)}40%{background:#fff}}
@@ -1646,7 +1644,7 @@ const GROUP_CLS = { lg_buyer: "lg", other_brand_buyer: "ot", general: "ge" };
 const GRADE = { A: "원문 확인", B: "원문 미재확인", C: "참고(원문 미확인)" };
 const UC_ICON = ["i-target", "i-bulb", "i-tag", "i-people"];
 const SC_ICON = { first: "i-briefcase", target: "i-target", concept: "i-bulb", price: "i-wallet", understand: "i-people" };
-const state = { attach: null, turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null, profile: null, profileRequest: null, conversationStarted: false, joined: false, cur: -1, panelAid: null, pending: null, fresh: false, spT: null, waitT: null, waitLast: -1, st: { text: "듣고 있어요", busy: false } };
+const state = { attach: null, turns: [], report: null, config: null, answers: new Map(), busy: false, lastFocus: null, personaUrl: null, tab: "all", scenario: null, profile: null, profileRequest: null, conversationStarted: false, joined: false, cur: -1, panelAid: null, pending: null, fresh: false, spT: null, waitT: null, waitLast: null, st: { text: "듣고 있어요", busy: false } };
 
 /* ---------- 도우미 ---------- */
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
@@ -1736,16 +1734,6 @@ async function getProfileData() {
   return state.profileRequest;
 }
 
-function onboardingSources(ids, P) {
-  const chips = srcChips(ids, P);
-  const buttons = chips.querySelectorAll("button");
-  buttons.forEach((button, i) => {
-    button.classList.add("po-source");
-    button.textContent = "인터뷰 근거" + (buttons.length > 1 ? " " + (i + 1) : "");
-  });
-  return chips;
-}
-
 function renderSideTags(P) {
   const box = $("sideTags"); if (!box) return;
   box.replaceChildren();
@@ -1792,12 +1780,11 @@ function renderOnboarding(P) {
   (content.facts || []).forEach((item) => {
     const f = el("div"), dd = el("dd", "", item.value);
     if (item.note) dd.append(el("small", "", item.note));
-    if (item.sources?.length) dd.append(onboardingSources(item.sources, P));
     f.append(el("dt", "", item.label), dd); facts.append(f);
   });
   detail.append(facts);
   if (content.portability_note) {
-    const port = el("p", "ci-port"); port.append(el("b", "", "휴대성의 포인트  "), document.createTextNode(content.portability_note), onboardingSources(content.portability_sources, P)); detail.append(port);
+    const port = el("p", "ci-port"); port.append(el("b", "", "휴대성의 포인트  "), document.createTextNode(content.portability_note)); detail.append(port);
   }
   const full = el("button", "ci-full", "프로필 전체 보기"); full.type = "button"; full.addEventListener("click", () => openProfile(full)); detail.append(full);
   more.addEventListener("click", () => { const open = detail.hidden; detail.hidden = !open; more.setAttribute("aria-expanded", String(open)); if (open) detail.scrollIntoView({ block: "nearest" }); });
@@ -1893,23 +1880,63 @@ $("qnext").addEventListener("click", () => { $("qs").scrollBy({ left: 260, behav
 /* ---------- 대화 ---------- */
 /* ---------- 화상 통화형 무대: 현재 문답을 말풍선으로, 지난 문답은 대화 기록 패널로 ---------- */
 const WAITING_LINES = Object.freeze([
-  "잠시만요, 생각 좀 해볼게요.",
-  "음… 제 생각을 정리해 볼게요.",
-  "어떻게 말씀드리면 좋을까요…",
-  "조금만요, 곧 말씀드릴게요.",
-  "그 질문은 잠깐 고민해 볼게요."
+  "음… 잠시 생각 좀 해볼게요.",
+  "그러니까요… 제 생각을 좀 정리해 볼게요.",
+  "흠… 어떻게 말씀드리면 좋을까요.",
+  "어… 제 입장에서는 어떨지 생각해 볼게요.",
+  "잠깐만요. 뭐부터 말씀드릴지 생각 중이에요."
+]);
+const WAITING_CONTEXT_LINES = Object.freeze({
+  compare: [
+    "음… 제 기준으로 어떤 쪽이 나을지 생각해 볼게요.",
+    "흠… 뭘 더 중요하게 보는지부터 생각해 볼게요.",
+    "잠시만요. 제 기준으로 한번 비교해 볼게요."
+  ],
+  price: [
+    "음… 가격 얘기라면, 제 기준을 좀 생각해 볼게요.",
+    "흠… 얼마까지 괜찮을지 잠깐 생각해 볼게요.",
+    "잠시만요. 가격이랑 제가 원하는 걸 같이 생각해 볼게요."
+  ],
+  usage: [
+    "음… 평소에 어떻게 쓰는지 떠올려 볼게요.",
+    "어… 실제로 쓸 때 어떤 점이 신경 쓰이는지 생각해 볼게요.",
+    "흠… 제가 자주 쓰는 상황으로 생각해 볼게요."
+  ],
+  followup: [
+    "음… 방금 얘기에서 조금 더 생각해 볼게요.",
+    "그러니까요… 앞에서 말씀드린 걸 이어서 생각해 볼게요.",
+    "잠시만요. 그 부분을 어떻게 설명하면 좋을까요."
+  ]
+});
+const WAITING_LONG_LINES = Object.freeze([
+  "음… 잠깐만 더 생각해 볼게요.",
+  "기다리게 했네요. 조금만 더 생각을 정리해 볼게요.",
+  "흠… 뭐부터 말씀드리면 좋을지 생각하고 있어요."
 ]);
 const WAITING_INTERVAL_MS = 7500;
+function waitingContext(question, hasHistory) {
+  const text = String(question || "");
+  if (/비교|차이|둘\s*중|고르|고른|선택|어느\s*쪽|어떤\s*쪽|\bvs\b/i.test(text)) return "compare";
+  if (/가격|예산|비싸|비싼|저렴|가성비|얼마|달러|원대|\$\s*\d/.test(text)) return "price";
+  if (/평소|사용|쓰는|쓸\s*때|휴대|들고|이동|외출|집에서|불편/.test(text)) return "usage";
+  if (hasHistory && /^(그럼|그러면|그런데|근데|왜|좀\s*더|그\s*부분)|아까|방금|이어서/.test(text.trim())) return "followup";
+  return "general";
+}
 function stopWaiting() {
   clearTimeout(state.waitT); state.waitT = null;
 }
 function startWaiting(pending) {
   stopWaiting();
+  pending.waitContext = waitingContext(pending.q, state.turns.length > 0);
+  pending.waitStartedAt = performance.now(); pending.waitStep = 0;
   const next = () => {
     if (state.pending !== pending || pending.err || !state.busy) { stopWaiting(); return; }
-    const choices = WAITING_LINES.map((_, i) => i).filter((i) => i !== state.waitLast);
-    const index = choices[Math.floor(Math.random() * choices.length)];
-    state.waitLast = index; pending.waitText = WAITING_LINES[index];
+    const contextLines = WAITING_CONTEXT_LINES[pending.waitContext];
+    const pool = performance.now() - pending.waitStartedAt >= 30000 ? WAITING_LONG_LINES
+      : contextLines && pending.waitStep % 2 === 0 ? contextLines : WAITING_LINES;
+    const choices = pool.filter((text) => text !== state.waitLast);
+    pending.waitText = choices[Math.floor(Math.random() * choices.length)];
+    state.waitLast = pending.waitText; pending.waitStep++;
     document.querySelectorAll("[data-wait-copy]").forEach((node) => { node.textContent = pending.waitText; });
     state.waitT = setTimeout(next, WAITING_INTERVAL_MS);
   };
