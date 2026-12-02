@@ -1035,6 +1035,27 @@ dialog.wide{width:min(1020px,95vw)}
 .inputbox.drag{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
 @media (max-width:520px){.att-note{width:100%}.att-name{max-width:170px}}
 
+#competitor .competitor-body{padding:16px 22px 24px;background:#faf9fa}
+#competitor .competitor-lead{margin:0 0 14px;font-size:14px;line-height:1.7;color:var(--sub)}
+#competitor .competitor-upload{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:15px;border:1px dashed #d8c2cb;border-radius:12px;background:#fff}
+#competitor .competitor-upload>span{font-size:12px;color:var(--sub)}
+#competitor .competitor-type{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:13px;font-weight:650}
+#competitor select{font:inherit;background:#fff;border:1px solid var(--line-strong);border-radius:8px;padding:7px 10px;min-width:160px}
+#competitor .attach-row[hidden],#competitor .competitor-skip[hidden],#competitor .competitor-sample[hidden]{display:none!important}
+#competitor .attach-row{padding:14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#competitor .att-note{width:100%;line-height:1.6}
+#competitor .competitor-skip{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin:12px 0;line-height:1.65}
+#competitor .competitor-skip input{margin-top:5px;accent-color:var(--brand)}
+#competitor .competitor-status{font-size:12.5px;color:var(--sub);margin:8px 0 14px;line-height:1.6}
+#competitor .competitor-sample{padding:10px 12px;border-radius:9px;background:#fff5df;color:#73501e;font-size:12px;line-height:1.65}
+#competitor .competitor-question{display:block;font-size:13px;font-weight:700;margin:15px 0 7px}
+#competitor #competitorQuestion{width:100%;resize:vertical;font:inherit;font-size:14px;line-height:1.65;min-height:90px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:#fff}
+#competitor .competitor-presets{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0 15px}
+#competitor .competitor-presets button{font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:99px;background:#fff;color:var(--sub)}
+#competitor .competitor-presets button:hover{border-color:var(--brand);color:var(--brand)}
+#competitor .rpt-go:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){#competitor .competitor-body{padding:14px}#competitor .idc-by{margin-left:0;width:100%}}
+
 /* ===== 사진 속 제품 판독 ===== */
 .attach-row .idc{flex-basis:100%}
 .idc{background:#fff;border:1px solid var(--line-strong);border-radius:12px;padding:10px 12px;font-size:13px}
@@ -1534,6 +1555,7 @@ blockquote.vz-rest p{margin:3px 0}
       <button class="nav-item active" type="button" aria-current="page"><svg class="i"><use href="#i-chat"/></svg>대화</button>
       <button class="nav-item" type="button" id="compareNav"><svg class="i"><use href="#i-columns"/></svg><span class="nv-txt">제품 비교</span></button>
       <button class="nav-item" type="button" id="reviewNav"><svg class="i"><use href="#i-doc"/></svg><span class="nv-txt">기획안 검토</span></button>
+      <button class="nav-item" type="button" id="competitorNav"><svg class="i"><use href="#i-clip"/></svg><span class="nv-txt">경쟁사 자료 반응</span></button>
     </nav>
     <div class="side-grow"></div>
     <div class="about">
@@ -1551,6 +1573,7 @@ blockquote.vz-rest p{margin:3px 0}
       <div class="top-right">
         <button class="rptbtn cmpbtn" type="button" id="compareTop" aria-label="제품 비교"><svg class="i"><use href="#i-columns"/></svg><span>제품 비교</span></button>
         <button class="rptbtn cmpbtn" type="button" id="reviewTop" aria-label="기획안 검토"><svg class="i"><use href="#i-doc"/></svg><span>기획안 검토</span></button>
+        <button class="rptbtn cmpbtn" type="button" id="competitorTop" aria-label="경쟁사 자료 반응"><svg class="i"><use href="#i-clip"/></svg><span>경쟁사 자료</span></button>
         <button class="rptbtn" type="button" id="reportBtn"><svg class="i"><use href="#i-doc"/></svg><span>인사이트 문서</span><b id="turnCount">0</b></button>
         <button class="search soon" type="button" data-soon aria-label="검색 (준비 중)"><svg class="i"><use href="#i-search"/></svg><span>검색 (준비 중)</span><kbd>⌘ K</kbd></button>
         <button class="userbtn soon" type="button" data-soon aria-label="사용자 메뉴 (준비 중)"><span class="u"><svg class="i"><use href="#i-user"/></svg></span><svg class="i" style="width:16px;height:16px"><use href="#i-down"/></svg></button>
@@ -1592,6 +1615,7 @@ blockquote.vz-rest p{margin:3px 0}
             </div>
             <div class="call-dock">
               <div class="try"><span class="lbl">추천 질문</span><div class="qs" id="qs"></div><button class="qnext" id="qnext" type="button" aria-label="다음 질문 보기"><svg class="i"><use href="#i-right"/></svg></button></div>
+              <span id="attachmentHome" hidden></span>
               <div class="attach-row" id="attachRow" hidden></div>
               <div class="inputbox">
                 <button class="iconbtn" type="button" id="attachBtn" title="자료 첨부 (PDF·이미지·TXT, 5MB 이하)" aria-label="자료 첨부 (PDF·이미지·TXT, 5MB 이하)"><svg class="i"><use href="#i-clip"/></svg></button>
@@ -1669,6 +1693,34 @@ blockquote.vz-rest p{margin:3px 0}
   </div>
   <div class="d-body rpt" id="rvbody"></div>
 </dialog>
+<dialog id="competitor" class="wide" aria-labelledby="competitorTitle">
+  <div class="d-head">
+    <div><span class="chip blue">자료를 보여 주고 반응 받기</span><h2 id="competitorTitle">경쟁사 자료 반응</h2></div>
+    <button class="x" id="closeCompetitor" type="button" aria-label="경쟁사 자료 반응 닫기"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="d-body competitor-body">
+    <p class="competitor-lead">스펙 시트, 제품 사진, 제품 페이지나 리뷰 캡처를 보여 주세요. 제품명을 확인한 뒤 Mark의 관점에서 반응을 들어볼 수 있어요.</p>
+    <div class="competitor-upload">
+      <button class="abtn" id="chooseCompetitorFile" type="button"><svg class="i"><use href="#i-clip"/></svg>자료 선택</button>
+      <input id="competitorFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,application/pdf,image/png,image/jpeg,image/webp,text/plain" hidden>
+      <span>PDF · PNG · JPG · WEBP · TXT / 파일 1개, 5MB 이하</span>
+    </div>
+    <label class="competitor-type">자료 유형
+      <select id="competitorType"><option value="other">기타 자료</option><option value="spec_sheet">스펙 시트</option><option value="product_photo">제품 사진</option><option value="product_page">제품 페이지</option><option value="review">리뷰·후기</option></select>
+    </label>
+    <div id="competitorMaterials"></div>
+    <label class="competitor-skip" id="competitorSkipWrap" hidden><input id="competitorSkip" type="checkbox">제품명을 특정하지 않고 자료에 보이는 내용만으로 반응 받기</label>
+    <p id="competitorStatus" class="competitor-status" role="status"></p>
+    <p id="competitorSample" class="competitor-sample" hidden>샘플 모드에서는 자료 전달 흐름만 보여 줍니다. 실제 파일 분석과 페르소나 반응은 OpenAI 모드에서 확인해 주세요.</p>
+    <label class="competitor-question" for="competitorQuestion">어떤 점을 물어보고 싶으세요?</label>
+    <textarea id="competitorQuestion" rows="3" maxlength="2000" placeholder="예) 이 자료에서 어떤 점이 눈에 들어오고, 어떤 점은 더 확인하고 싶으세요?"></textarea>
+    <div class="competitor-presets" id="competitorPresets"></div>
+    <p id="competitorError" class="cmp-err" role="alert" hidden></p>
+    <button class="rpt-go" id="competitorGo" type="button" disabled>Mark에게 반응 묻기</button>
+    <p class="rpt-hint">자료에 적힌 주장과 페르소나의 판단을 구분해서 보여 줍니다. 첨부 자료는 지식베이스 근거 카드에 추가되지 않습니다.</p>
+  </div>
+</dialog>
+
 <dialog id="compare" class="wide" aria-labelledby="cmptitle">
   <div class="d-head">
     <div><span class="chip blue">페르소나 Mark의 반응 · AI 가상 고객</span><h2 id="cmptitle">제품 비교</h2></div>
@@ -1872,6 +1924,7 @@ function resetConversation() {
   closePanel();
   state.turns = []; state.answers.clear(); state.report = null;
   state.pending = null; state.cur = -1; clearTimeout(state.spT); $("call").classList.remove("speaking"); closeHist();
+  state.attachReadVersion = (state.attachReadVersion || 0) + 1; state.competitorReading = false;
   state.attach = null; state.conversationStarted = false; state.joined = false; vidReset();
   $("log").replaceChildren(); $("turnCount").textContent = "0";
   $("input").value = ""; $("cnt").textContent = "0";
@@ -2161,6 +2214,7 @@ async function send(text) {
   const att = state.attach;
   if (!text && att) text = "첨부한 자료를 보고 어떻게 생각하는지 말해 주세요.";
   if (!text || state.busy) return;
+  if (att?.purpose === "competitor") { const issue = competitorIssue(att); if (issue) { toast(issue); openCompetitor($("attachBtn")); return; } }
   state.conversationStarted = true; syncOnboarding();
   state.busy = true; $("send").disabled = true; $("newChat").disabled = true;
   $("input").value = ""; autosize(); $("cnt").textContent = "0";
@@ -2170,7 +2224,7 @@ async function send(text) {
   state.cur = state.turns.length; closeHist();
   setStatus("잠시 생각 중", true); vidThink(true); renderStage();
   try {
-    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })), attachment: att ? { name: att.name, mime: att.mime, data_b64: att.data_b64, product_name: att.product_status === "none" ? "" : att.product_name, product_status: att.product_name ? att.product_status : "none", product_confidence: att.product_confidence || "", visible: att.visible || [], specs: specPayload(att) } : null }) });
+    const r = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text, scenario_id: state.scenario, history: state.turns.slice(-6).map((t) => ({ question: t.q, answer: answerText(t.a) })), attachment: attachmentPayload(att) }) });
     if (!r.ok) {
       let detail = "", v422 = ""; try { const j = await r.json(); if (typeof j.detail === "string") detail = j.detail; else if (Array.isArray(j.detail) && j.detail[0]) v422 = String(j.detail[0].msg || "").replace(/^Value error,\s*/, ""); } catch (_) {}
       throw new Error(r.status === 422 ? (att && v422 ? "첨부 파일 문제: " + v422 : "질문을 확인해 주세요. (빈 질문이거나 너무 깁니다)") : (detail || "서버 오류 (" + r.status + ")"));
@@ -3802,23 +3856,101 @@ const ATTACH_OK = { "application/pdf": "pdf", "image/png": "image", "image/jpeg"
 const EXT_MIME = { pdf: "application/pdf", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", txt: "text/plain" };
 const ATTACH_MAX = 5 * 1024 * 1024;
 const fmtSize = (n) => n >= 1048576 ? (n / 1048576).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB";
-function attachFile(f) {
+/* ---------- 경쟁사 자료 반응: 기존 첨부·판독·대화 경로 공유 ---------- */
+const COMPETITOR_QUESTIONS = [
+  "이 자료에서 어떤 점이 눈에 들어오고, 어떤 점은 더 확인하고 싶으세요?",
+  "이 제품을 본인의 사용 상황에 비춰 보면 어떻게 느끼세요?",
+  "자료만으로 판단하기 어려운 점은 무엇인가요?"
+];
+function competitorIssue(a) {
+  if (state.competitorReading) return "자료를 읽고 있어요. 잠시 기다려 주세요.";
+  if (!a) return "먼저 자료를 선택해 주세요.";
+  if (a.editing) return "수정한 제품명을 ‘확인’ 버튼으로 저장해 주세요.";
+  if (ATTACH_OK[a.mime] === "image" && a.product_status !== "confirmed" && !a.content_only)
+    return "사진 속 제품명을 확인·수정하거나 ‘자료에 보이는 내용만으로 반응 받기’를 선택해 주세요.";
+  return "";
+}
+function syncCompetitor() {
+  const dialog = $("competitor"); if (!dialog) return;
+  const a = state.attach, issue = competitorIssue(a);
+  $("competitorGo").disabled = state.busy || !!issue;
+  $("competitorStatus").textContent = state.busy ? "현재 답변을 받은 뒤 다시 이용해 주세요." : issue || "이 자료와 확인한 제품 정보를 바탕으로 반응을 받을 수 있어요.";
+  $("competitorSkipWrap").hidden = !a || ATTACH_OK[a.mime] !== "image";
+  $("competitorSkip").checked = !!a?.content_only;
+  $("competitorSample").hidden = state.config?.mode !== "sample";
+}
+function openCompetitor(trigger) {
+  if (state.busy) { toast("현재 답변을 받은 뒤 자료를 보여 주세요."); return; }
+  const dialog = $("competitor"); dialog._trigger = trigger;
+  $("competitorError").hidden = true;
+  $("competitorMaterials").append($("attachRow"));
+  if (state.attach?.purpose === "competitor") $("competitorType").value = state.attach.material_type || "other";
+  renderAttach(); dialog.showModal();
+}
+function restoreCompetitorAttachment() {
+  $("attachmentHome").after($("attachRow"));
+  renderAttach();
+}
+async function runCompetitorReaction() {
+  const a = state.attach, error = $("competitorError");
+  const issue = state.busy ? "현재 답변을 받은 뒤 다시 이용해 주세요." : competitorIssue(a);
+  if (issue) { error.textContent = issue; error.hidden = false; return; }
+  const question = $("competitorQuestion").value.trim() || COMPETITOR_QUESTIONS[0];
+  if (question.length > 2000) { error.textContent = "질문은 2,000자 이하로 입력해 주세요."; error.hidden = false; return; }
+  a.purpose = "competitor"; a.material_type = $("competitorType").value;
+  a.productRevision = (a.productRevision || 0) + 1; // 전송 후 늦게 온 판독이 확인한 정보를 바꾸지 않음
+  if (a.content_only) { a.product_name = ""; a.product_status = "none"; a.product_confidence = ""; }
+  $("competitor").close(); restoreCompetitorAttachment();
+  joinInterview(); await send(question);
+}
+function attachmentPayload(a) {
+  if (!a) return null;
+  return { name: a.name, mime: a.mime, data_b64: a.data_b64,
+    purpose: a.purpose || "reference", material_type: a.material_type || "other",
+    product_name: a.product_status === "none" ? "" : a.product_name,
+    product_status: a.product_name ? a.product_status : "none", product_confidence: a.product_confidence || "",
+    visible: a.visible || [], specs: specPayload(a) };
+}
+$("competitorNav").addEventListener("click", (e) => openCompetitor(e.currentTarget));
+$("competitorTop").addEventListener("click", (e) => openCompetitor(e.currentTarget));
+$("chooseCompetitorFile").addEventListener("click", () => $("competitorFile").click());
+$("competitorFile").addEventListener("change", (e) => { attachFile(e.target.files[0], "competitor"); e.target.value = ""; });
+$("competitorSkip").addEventListener("change", (e) => { if (state.attach) state.attach.content_only = e.target.checked; syncCompetitor(); });
+$("competitorGo").addEventListener("click", runCompetitorReaction);
+$("closeCompetitor").addEventListener("click", () => $("competitor").close());
+$("competitor").addEventListener("click", (e) => { if (e.target === $("competitor")) $("competitor").close(); });
+$("competitor").addEventListener("close", () => {
+  restoreCompetitorAttachment();
+  const trigger = $("competitor")._trigger; if (trigger && document.contains(trigger)) trigger.focus();
+});
+COMPETITOR_QUESTIONS.forEach((question) => {
+  const button = el("button", "", question); button.type = "button";
+  button.addEventListener("click", () => { $("competitorQuestion").value = question; $("competitorQuestion").focus(); });
+  $("competitorPresets").append(button);
+});
+
+function attachFile(f, purpose = "reference") {
   if (!f) return;
   const ext = (f.name.split(".").pop() || "").toLowerCase();
   const mime = ATTACH_OK[f.type] ? f.type : EXT_MIME[ext];
   if (!mime) { toast("PDF, PNG, JPG, WEBP, TXT 파일만 올릴 수 있습니다"); return; }
   if (f.size > ATTACH_MAX) { toast("파일은 5MB 이하만 올릴 수 있습니다 (" + fmtSize(f.size) + ")"); return; }
   if (!f.size) { toast("빈 파일입니다"); return; }
+  const revision = state.attachReadVersion = (state.attachReadVersion || 0) + 1;
+  state.competitorReading = purpose === "competitor"; syncCompetitor();
   const rd = new FileReader();
   rd.onload = () => {
+    if (revision !== state.attachReadVersion) return;
+    state.competitorReading = false;
     const url = String(rd.result), b64 = url.slice(url.indexOf(",") + 1);
     state.attach = { name: f.name.slice(0, 120), mime, size: f.size, data_b64: b64, preview: ATTACH_OK[mime] === "image" ? url : null,
       product_name: "", product_status: "none", product_confidence: "", visible: [], ident: null, editing: false,
-      specs: {}, specSearch: null, specModel: "" };
-    renderAttach(); $("input").focus();
+      specs: {}, specSearch: null, specModel: "", productRevision: 0, content_only: false,
+      purpose, material_type: purpose === "competitor" ? $("competitorType").value : "other" };
+    renderAttach(); ($("competitor").open ? $("competitorQuestion") : $("input")).focus();
     if (ATTACH_OK[mime] === "image") identifyAttach(state.attach);
   };
-  rd.onerror = () => toast("파일을 읽지 못했습니다");
+  rd.onerror = () => { if (revision !== state.attachReadVersion) return; state.competitorReading = false; syncCompetitor(); toast("파일을 읽지 못했습니다"); };
   rd.readAsDataURL(f);
 }
 function attachChip(a, removable) {
@@ -3832,26 +3964,32 @@ function attachChip(a, removable) {
   }
   if (removable) {
     const x = el("button", "att-x"); x.type = "button"; x.setAttribute("aria-label", "첨부 빼기"); x.append(icon("i-x"));
-    x.addEventListener("click", () => { state.attach = null; renderAttach(); $("input").focus(); }); c.append(x);
+    x.addEventListener("click", () => { state.attachReadVersion = (state.attachReadVersion || 0) + 1; state.competitorReading = false; state.attach = null; renderAttach(); $("input").focus(); }); c.append(x);
   }
   return c;
 }
 function renderAttach() {
   const row = $("attachRow"); row.textContent = "";
   $("attachBtn").classList.toggle("on", !!state.attach);
-  if (!state.attach) { row.hidden = true; return; }
+  if (!state.attach) { row.hidden = true; syncCompetitor(); return; }
   row.hidden = false;
   row.append(attachChip(state.attach, true), el("span", "att-note", "공개된 타사 자료만 올려 주세요 · 사내 기밀 금지 · 근거 카드가 아닌 참고 자료로만 씁니다"));
   const a = state.attach;
-  if (ATTACH_OK[a.mime] === "image") row.append(identCard(a));
+  if (a.purpose === "competitor" && row.parentElement !== $("competitorMaterials")) {
+    const edit = el("button", "idc-b", "자료 확인·수정"); edit.type = "button";
+    edit.addEventListener("click", () => openCompetitor(edit)); row.append(edit);
+  } else row.append(identCard(a));
+  syncCompetitor();
 }
 async function identifyAttach(a) {
+  const revision = a.productRevision || 0;
   a.ident = { status: "loading" }; renderAttach();
   try {
     const r = await fetch("/api/identify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ attachment: { name: a.name, mime: a.mime, data_b64: a.data_b64 } }) });
     if (!r.ok) { let d = ""; try { const j = await r.json(); d = typeof j.detail === "string" ? j.detail : (Array.isArray(j.detail) && j.detail[0] ? String(j.detail[0].msg || "").replace(/^Value error,\s*/, "") : ""); } catch (_) {} throw new Error(d || "판독 실패 (" + r.status + ")"); }
     const res = await r.json();
     if (state.attach !== a) return;  // 그사이 첨부를 바꿨으면 버림
+    if ((a.productRevision || 0) !== revision) { a.ident = { status: "done", res: null }; renderAttach(); return; }
     a.ident = { status: "done", res };
     if (res.is_product && !a.product_name) { a.product_name = res.guess; a.product_status = "ai_guess"; a.product_confidence = res.confidence; }
     a.visible = res.visible || [];
@@ -3865,10 +4003,10 @@ async function identifyAttach(a) {
 function identCard(a) {
   const c = el("div", "idc");
   const id = a.ident || {};
-  const head = el("div", "idc-h"); head.append(icon("i-search"), document.createTextNode("사진 속 제품"));
-  head.append(el("span", "idc-by", "AI 판독 · Mark의 답변 아님"));
+  const isImage = ATTACH_OK[a.mime] === "image";
+  const head = el("div", "idc-h"); head.append(icon("i-search"), document.createTextNode(isImage ? "사진 속 제품" : "자료 속 제품 (선택)"));
+  head.append(el("span", "idc-by", isImage ? "AI 판독 · Mark의 답변 아님" : "자료에서 확인한 제품명을 직접 입력할 수 있어요"));
   c.append(head);
-  if (id.status === "loading") { c.append(el("div", "idc-loading", "사진을 보고 어떤 제품인지 알아보는 중…")); return c; }
   const btn = (label, cls, fn) => { const b = el("button", "idc-b " + cls, label); b.type = "button"; b.addEventListener("click", fn); return b; };
   if (a.editing) {
     const f = el("div", "idc-edit");
@@ -3880,6 +4018,7 @@ function identCard(a) {
         a.specSearch = null;
         a.specModel = "";
       }
+      a.productRevision = (a.productRevision || 0) + 1;
       a.product_name = name;
       a.product_status = name ? "confirmed" : "none";
       a.product_confidence = "";
@@ -3891,6 +4030,7 @@ function identCard(a) {
     f.append(inp, btn("확인", "pri", save), btn("취소", "", () => { a.editing = false; renderAttach(); }));
     c.append(f); setTimeout(() => inp.focus(), 0); return c;
   }
+  if (id.status === "loading" && a.product_status !== "confirmed") { c.append(el("div", "idc-loading", "사진을 보고 어떤 제품인지 알아보는 중…"), btn("제품명 직접 입력", "", () => { a.editing = true; renderAttach(); })); return c; }
   const res = id.res;
   const line = el("div", "idc-main");
   if (a.product_status === "confirmed") {
@@ -3912,14 +4052,14 @@ function identCard(a) {
     if (a.product_confidence && a.product_confidence !== "높음") c.append(el("div", "idc-tip", "더 정확하게 알아보려면 노트북 바닥 스티커나 모델명이 보이는 사진을 올려 주세요."));
     if (res && res.alternatives && res.alternatives.length) c.append(el("div", "idc-sub", "비슷한 제품: " + res.alternatives.join(", ")));
     const acts = el("div", "idc-acts");
-    acts.append(btn("맞아요", "pri", () => { a.product_status = "confirmed"; renderAttach(); }), btn("직접 수정", "", () => { a.editing = true; renderAttach(); }), btn("모르겠어요", "", () => { a.product_status = "none"; a.product_name = ""; renderAttach(); }));
+    acts.append(btn("맞아요", "pri", () => { a.productRevision = (a.productRevision || 0) + 1; a.product_status = "confirmed"; renderAttach(); }), btn("직접 수정", "", () => { a.editing = true; renderAttach(); }), btn("모르겠어요", "", () => { a.product_status = "none"; a.product_name = ""; renderAttach(); }));
     c.append(acts, el("div", "idc-sub", "확인하지 않고 보내면 Mark는 '이게 " + a.product_name + "라면'처럼 가정으로 답합니다."));
     // 확인 전에도 다음 단계(사양 카드)가 있다는 걸 알려 준다
     const nPhoto = Object.values(a.specs || {}).filter((x) => x && (x.value || "").trim()).length;
     const nx = el("div", "idc-next"); nx.append(icon("i-arrow"), document.createTextNode("'맞아요'나 '직접 수정'으로 제품을 확인하면 사양 카드가 열립니다" + (nPhoto ? " (사진에서 읽은 사양 " + nPhoto + "개 포함)" : "") + ". 웹에서 사양을 찾고 제품 비교에 넣을 수 있어요."));
     c.append(nx);
   } else {
-    line.append(el("span", "idc-none", id.status === "error" ? "사진을 판독하지 못했습니다. " + (id.msg || "") : (res && !res.is_product ? "사진에서 노트북·PC를 찾지 못했습니다." : "제품 정보 없이 사진만 보냅니다.")));
+    line.append(el("span", "idc-none", id.status === "error" ? "사진을 판독하지 못했습니다. " + (id.msg || "") : (res && !res.is_product ? "사진에서 노트북·PC를 찾지 못했습니다." : (isImage ? "제품 정보 없이 사진만 보냅니다." : "제품명을 알면 직접 입력해 주세요. 모르면 자료 내용만으로 반응합니다."))));
     c.append(line, el("div", "idc-acts")); c.lastChild.append(btn("제품명 직접 입력", "", () => { a.editing = true; renderAttach(); }));
   }
   if (a.visible && a.visible.length) {
@@ -4081,7 +4221,7 @@ $("input").addEventListener("keydown", (e) => {
 $("send").addEventListener("click", () => send());
 $("closePanel").addEventListener("click", closePanel);
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open && !$("compare").open && !$("review").open && !$("report").open) closePanel();
+  if (e.key === "Escape" && $("stage").classList.contains("open") && !$("guide").open && !$("about").open && !$("profile").open && !$("cardDlg").open && !$("compare").open && !$("review").open && !$("report").open && !$("competitor").open) closePanel();
 });
 init();
 </script>
