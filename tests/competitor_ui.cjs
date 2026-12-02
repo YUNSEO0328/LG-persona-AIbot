@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const html=fs.readFileSync(path.join(__dirname,'../app/static/index.html'),'utf8');
 const section=(a,b)=>{const i=html.indexOf(a),j=html.indexOf(b,i);assert(i>=0&&j>i,a);return html.slice(i,j);};
 const production=[html.match(/const state = [^\n]+/)[0],section('function el(','const SVGNS'),
-  section('const ATTACH_OK =','const SPEC_KEYS ='),section('function specPayload(','function specCard('),
+  section('const ATTACH_OK =','const SPEC_KEYS ='),section('const SPEC_KEYS =','$("attachBtn").addEventListener'),section('const blankConcept =','function renderCompareForm('),
   section('async function send(','function sentenceNode(')].join('\n');
 
 function setup(fetch){
@@ -15,6 +15,7 @@ function setup(fetch){
     get textContent(){return this._text+this.children.map(x=>x.textContent).join('');}set textContent(x){this.replaceChildren();this._text=String(x??'');}
     get firstChild(){return this.children[0];}get lastChild(){return this.children.at(-1);}get childElementCount(){return this.children.filter(x=>x.tagName!=='#text').length;}
     append(...items){for(let n of items){if(typeof n==='string'){const x=new Node('#text');x._text=n;n=x;}n.remove();n.parentElement=this;this.children.push(n);}}
+    prepend(n){n.remove();n.parentElement=this;this.children.unshift(n);}
     after(n){const p=this.parentElement;assert(p);n.remove();p.children.splice(p.children.indexOf(this)+1,0,n);n.parentElement=p;}
     remove(){if(this.parentElement)this.parentElement.children=this.parentElement.children.filter(x=>x!==this);this.parentElement=null;}
     replaceChildren(...items){for(const x of this.children)x.parentElement=null;this.children=[];this._text='';this.append(...items);}
@@ -30,13 +31,13 @@ function setup(fetch){
   const $=id=>{const n=document.getElementById(id);assert(n,'DOM id '+id);return n;};
   const readers=[];class FileReader{constructor(){readers.push(this);}readAsDataURL(file){this.file=file;}finish(){this.result='data:'+this.file.type+';base64,'+Buffer.from('fixture').toString('base64');this.onload();}}
   const requests=[],messages=[];let joined=0;
-  const context=vm.createContext({document,$,FileReader,console,setTimeout:fn=>{fn();return 1;},clearTimeout:()=>{},
+  const context=vm.createContext({document,$,FileReader,URL,console,setTimeout:fn=>{fn();return 1;},clearTimeout:()=>{},
     fetch:async(url,options)=>{requests.push({url,body:JSON.parse(options.body)});return fetch(url,options);},
-    icon:()=>new Node('svg'),toast:t=>messages.push(t),specCard:()=>new Node(),startWaiting:()=>{},stopWaiting:()=>{},syncOnboarding:()=>{},
+    stripMd:x=>x,renderCompareForm:()=>{},renderCompareResult:()=>{},icon:()=>new Node('svg'),toast:t=>messages.push(t),specCard:()=>new Node(),startWaiting:()=>{},stopWaiting:()=>{},syncOnboarding:()=>{},
     joinInterview:()=>joined++,renderStage:()=>{},setStatus:()=>{},closeHist:()=>{},autosize:()=>{},nowTime:()=>'',answerText:()=>'',
     setAvatarMode:()=>{},clearAvatarSpeaking:()=>{},vidThink:()=>{},vidGate:async()=>{}
   });
-  vm.runInContext(production+'\nthis.test={state,openCompetitor,runCompetitorReaction,competitorIssue,attachmentPayload,attachFile,renderAttach,identifyAttach,send};',context);
+  vm.runInContext(production+'\nthis.test={state,openCompetitor,runCompetitorReaction,competitorIssue,attachmentPayload,attachFile,renderAttach,identifyAttach,send,searchSpecs,specToConcept,specToCompare,cmpState};',context);
   const api={...context.test,$,readers,requests,messages,joined:()=>joined};api.state.config={mode:'openai'};$('competitorType').value='other';return api;
 }
 const ok=x=>({ok:true,json:async()=>x});
@@ -107,5 +108,32 @@ const clickText=async(root,text)=>{const b=root.querySelectorAll('button').find(
   j.attachFile(file('retry.txt','text/plain'),'competitor');j.readers[0].finish();await j.runCompetitorReaction();
   j.state.pending.err.retry();await flush();
   check('reaction retry retains competitor context and the same material',()=>{assert.equal(j.requests.length,2);assert(j.requests.every(x=>x.body.attachment.purpose==='competitor'&&x.body.attachment.name==='retry.txt'));assert.equal(j.state.turns.length,1);});
+  const specResult={status:'ok',matched_product:'Acer Nitro V 15 ANV15-52-776G',sources:[{id:'E-1',url:'https://acer.com/spec',domain:'acer.com',title:'Acer specs'}],fields:[
+    {key:'weight',value:'2.113kg',source_ids:['E-1']},{key:'price',value:'$1199',source_ids:['E-1']},
+    {key:'gpu',value:'RTX 5050',source_ids:['E-1']},{key:'screen',value:'15.6인치 · 144Hz',source_ids:['E-1']},
+    {key:'battery',value:'57Wh',source_ids:['E-1']}]};
+  const k=setup(async url=>url==='/api/identify'?ok({...guess,guess:specResult.matched_product}):ok(specResult));
+  k.attachFile(file('acer.png','image/png'),'competitor');k.readers[0].finish();await flush();
+  await clickText(k.$('attachRow'),'맞아요');
+  check('confirming in conversation opens the real spec card inline',()=>assert(k.$('attachRow').textContent.includes('웹에서 사양 찾기')));
+  const material=k.state.attach;material.specs.price={value:'1,499,000원',origin:'photo',sources:[]};
+  await k.searchSpecs(material);
+  check('web search fills missing fields with linked sources and keeps photo price',()=>{
+    assert.equal(material.specs.weight.value,'2.113kg');assert.equal(material.specs.battery.value,'57Wh');assert.equal(material.specs.screen.origin,'web');
+    assert.equal(material.specs.weight.sources[0].url,'https://acer.com/spec');assert.equal(material.specs.price.value,'1,499,000원');
+  });
+  k.openCompetitor(k.$('competitorNav'));k.specToCompare(material,k.$('competitorGo'));
+  check('material dialog closes and transferred product opens in comparison',()=>{assert(!k.$('competitor').open);assert(k.$('compare').open);const product=k.cmpState()[0];assert.equal(product.weight_kg,2.113);assert.equal(product.gpu,'RTX 4060');assert.equal(product.battery,'57Wh');assert.equal(product.price_usd,'');assert(product.notes.includes('1,499,000원'));});
+  check('USD is imported but unknown or other currencies never become dollars',()=>{
+    for(const price of ['1,499,000원','C$1999','CAD 1999','1999','€1999','₩1999']){material.specs.price.value=price;assert.equal(k.specToConcept(material).price_usd,'',price);}
+    for(const price of ['$1,999','USD 1999','1999 USD']){material.specs.price.value=price;assert.equal(k.specToConcept(material).price_usd,1999,price);}
+  });
+  const wait=deferred();const m=setup(async()=>wait.promise);m.state.attach={...material,specs:{},specSearch:null};
+  const searching=m.searchSpecs(m.state.attach);m.state.attach.specs.weight={value:'2.4kg',origin:'manual',sources:[]};m.state.attach.specs.battery={value:'',origin:'manual',sources:[]};wait.resolve(ok(specResult));await searching;
+  check('edits and deliberate clearing while searching are preserved',()=>{assert.equal(m.state.attach.specs.weight.value,'2.4kg');assert.equal(m.state.attach.specs.battery.value,'');});
+  const late=deferred();const n=setup(async()=>late.promise);n.state.attach={...material,specs:{},specSearch:null};const lookup=n.searchSpecs(n.state.attach);n.state.attach.product_name='Different model';n.state.attach.productRevision++;late.resolve(ok(specResult));await lookup;
+  check('late spec results cannot populate a corrected product',()=>assert.equal(Object.keys(n.state.attach.specs).length,0));
+  const fail=setup(async()=>({ok:false,status:503,json:async()=>({detail:'검색 실패'})}));fail.state.attach={...material,specs:{},specSearch:null};await fail.searchSpecs(fail.state.attach);
+  check('failed lookup keeps manual entry available with a visible error',()=>assert(fail.$('attachRow').textContent.includes('검색 실패')));
   console.log(`${count} competitor UI checks passed; no live API calls.`);
 })().catch(e=>{console.error(e);process.exitCode=1;});
