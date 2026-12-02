@@ -17,10 +17,10 @@ class LLMSentence(BaseModel):
 
 
 class LLMAnswerSentence(BaseModel):
-    """페르소나 답변 문장. 'external'은 외부 탐색 자료가 주어졌을 때만 쓰며, 서버가 E-번호를 검증한다."""
+    """페르소나 답변 문장. 'none'은 카드가 없는 프로필 항목(이름·나이·거주 국가·LG 미사용·성격) 전용이다. 'external'은 외부 탐색 자료가 주어졌을 때만 쓰며, 서버가 E-번호를 검증한다."""
 
     text: str
-    label: Literal["research", "ai_estimate", "insufficient", "external"]
+    label: Literal["research", "ai_estimate", "insufficient", "external", "none"]
     source_ids: list[str]
 
 

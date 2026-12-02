@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 # 문장 라벨: research = 조사, ai_estimate = AI 추정, insufficient = 근거 부족
 Label = Literal["research", "ai_estimate", "insufficient"]
-AnswerLabel = Literal["research", "ai_estimate", "insufficient", "external"]  # 답변 문장용(외부 탐색 포함)
+AnswerLabel = Literal["research", "ai_estimate", "insufficient", "external", "none"]  # 답변 문장용(외부 탐색 포함, none = 카드 없는 프로필 항목이라 라벨 없음)
 
 # 고객군: lg_buyer = LG 구매자, other_brand_buyer = 타사 구매자, general = 제품 무관·일반
 CustomerGroup = Literal["lg_buyer", "other_brand_buyer", "general"]

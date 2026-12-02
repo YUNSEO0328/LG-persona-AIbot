@@ -151,7 +151,7 @@ class OpenAIProvider:
             demo_note_title="OpenAI 연결 모드",
             demo_note_body=body,
             persona_caption=(
-                "38세 · 중견기업 재무팀 회계 담당 · 미국 교외 거주"
+                "38세 · 회계사 · 미국 거주"
                 if ready
                 else "페르소나 지식베이스 미연결"
             ),
@@ -511,7 +511,7 @@ class OpenAIProvider:
                 for i in ids:
                     if i not in allowed:
                         allowed.append(i)
-                tag = {"research": "조사", "ai_estimate": "AI 추정", "insufficient": "근거 부족", "external": "외부 탐색"}[s.label]
+                tag = {"research": "조사", "ai_estimate": "AI 추정", "insufficient": "근거 부족", "external": "외부 탐색", "none": "프로필 설정(라벨 없음)"}[s.label]
                 lines.append(f"  - ({tag}{' ' + ','.join(ids) if ids else ''}) {s.text}")
         cards = "\n".join(f"- {i}: {self.kb.sources[i].title} — {self.kb.sources[i].summary}" for i in allowed)
         inp = f"[분석 목표]\n{req.goal}\n\n[대화 기록]\n" + "\n".join(lines) + f"\n\n[대화에서 인용된 근거 카드]\n{cards or '(없음)'}"
@@ -565,11 +565,13 @@ class OpenAIProvider:
                 ext_downgraded += 1
                 return Sentence(id=f"{prefix}{counter['n']}", text=s.text, label="ai_estimate", source_ids=[])
             valid = [i for i in dict.fromkeys(s.source_ids) if i in self.kb.sources]
+            if label == "none" and valid:
+                label = "research"  # 카드와 겹치는 내용은 카드를 우선해 라벨을 붙인다(카드 없는 프로필 항목만 라벨 없음)
             if label == "research" and not valid:
                 label = "ai_estimate"
                 downgraded += 1
-            if label != "research" and label != "ai_estimate":
-                valid = []  # 근거 부족 문장에는 자료를 붙이지 않음
+            if label not in ("research", "ai_estimate"):
+                valid = []  # 근거 부족·라벨 없음 문장에는 자료를 붙이지 않음
             for i in valid:
                 if i not in used_ids:
                     used_ids.append(i)
@@ -598,6 +600,7 @@ class OpenAIProvider:
         if ext_downgraded:
             unconfirmed += f" (모델이 '외부 탐색'으로 표시한 문장 {ext_downgraded}개는 이번 검색의 출처와 연결되지 않아 'AI 추정'으로 낮췄습니다.)"
         external_used = any(x.label == "external" for x in [conclusion, *reasons, *conditions])
+        none_used = any(x.label == "none" for x in [conclusion, *reasons, *conditions])
         if external_used:
             unconfirmed += " ('외부 탐색' 문장은 웹 검색 AI 요약에서 가져온 것으로 원문 확인 전 정보이며, 조사 근거가 아닙니다.)"
 
@@ -624,6 +627,7 @@ class OpenAIProvider:
             reading_guide="문장을 누르면 연결된 근거 자료가 강조됩니다. 라벨은 "
             + ("'조사 / AI 추정 / 근거 부족 / 외부 탐색'" if external_used else "'조사 / AI 추정 / 근거 부족'")
             + "입니다."
+            + (" 라벨이 없는 문장은 카드가 없는 프로필 설정(이름·나이·거주 국가·LG 미사용·성격)이며, 인터뷰로 확인된 내용이 아닙니다." if none_used else "")
             + (" '외부 탐색' 문장은 웹 검색 AI 요약에서 나온 것으로, 아래 근거 구성(고객군·등급)에는 포함되지 않습니다." if external_used else ""),
             why_reaction=out.why_reaction,
             sources=sources,
