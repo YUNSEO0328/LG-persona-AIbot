@@ -49,31 +49,31 @@ SCENARIOS = [
         id="target",
         label="타겟 검증",
         questions=[
-            "[샘플 질문] 이 제품은 어떤 사용자를 위한 제품이라고 생각하시나요?",
+            "[샘플 질문] 이 제품을 검토할 때 어떤 정보를 살펴보겠어요?",
         ],
     ),
     Scenario(
         id="concept",
         label="컨셉 검토",
         questions=[
-            "[샘플 질문] 새 콘셉트의 무게가 1.5kg이라면 어떻게 느끼시나요?",
-            "[샘플 질문] 디자인이 얇고 심플한 제품은 어떤가요?",
+            "[샘플 질문] 무게가 1.5kg인 제품을 검토한다면 어떤 점을 확인하고 싶나요?",
+            "[샘플 질문] 노트북의 외관과 디자인은 구매 판단에 어떤 영향을 주나요?",
         ],
     ),
     Scenario(
         id="price",
         label="가격 확인",
         questions=[
-            "[샘플 질문] 이 제품이 $1,700이라면 구매를 고려하시겠어요?",
-            "[샘플 질문] 무엇이 있어야 구매를 결정하시나요?",
+            "[샘플 질문] 가격이 1,700달러인 제품을 검토한다면 어떤 정보가 더 필요한가요?",
+            "[샘플 질문] 구매 여부를 판단할 때 어떤 기준을 살펴보나요?",
         ],
     ),
     Scenario(
         id="understanding",
         label="고객 이해",
         questions=[
-            "[샘플 질문] '게임도 업무도 한 대로'라는 문구를 보면 어떤 생각이 드세요?",
-            "[샘플 질문] 캐나다에서 구매할 때 보증은 어떻게 생각하세요?",
+            "[샘플 질문] 업무용 기기와 게임용 기기를 어떻게 구성해서 사용하나요?",
+            "[샘플 질문] 사용 경험이 확인되지 않은 지역의 보증 조건은 어떤 점을 더 확인해야 할까요?",
         ],
     ),
 ]
@@ -120,9 +120,31 @@ class SampleProvider:
         )
 
     def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None, attachment=None) -> Answer:
+        if attachment is not None and attachment.purpose == "competitor":
+            return self._competitor_sample(message, attachment)
         if any(k in message for k in UNKNOWN_KEYWORDS):
             return self._unknown(message)
         return self._answered(message)
+
+    def _competitor_sample(self, message: str, attachment) -> Answer:
+        """파일을 분석하지 않고 자료 반응 흐름만 확인하는 샘플."""
+        s = lambda sid, text: Sentence(id=sid, text="[샘플] " + text, label="ai_estimate", source_ids=[])
+        name = attachment.product_name if attachment.product_status == "confirmed" else "제품명 미확인"
+        return Answer(
+            id=uuid.uuid4().hex[:8], kind="answered", is_sample=True, persona_name=PERSONA_NAME,
+            tags=["샘플 모드", "경쟁사 자료 반응"],
+            conclusion=s("c1", f"'{attachment.name}' 자료를 받았어요. 실제 모드에서 이 자료에 대한 반응이 표시됩니다."),
+            reasons=[s("r1", "전달된 제품 정보: " + name), s("r2", "이 예시는 파일 내용을 분석한 결과가 아닙니다.")],
+            purchase_conditions=[s("p1", "실제 자료 분석과 페르소나 반응은 OpenAI 모드에서 확인해 주세요.")],
+            analysis=Analysis(
+                question=message, reading_guide="첨부 자료는 근거 카드가 아닙니다.",
+                why_reaction="샘플 모드의 자료 전달·제품 확인 흐름을 보여 주는 예시입니다.", sources=[],
+                gaps=Gaps(unconfirmed="파일 내용과 실제 제품 성능은 분석하지 않았습니다.", mix=EvidenceMix(), bias_notice=None),
+                card_summary=CardSummary(source_count=0, answered_topics=[], unanswered_topics=["실제 첨부 자료 분석"], minority_opinion=None),
+                followups=[], fixed_notice=FIXED_NOTICE,
+            ),
+            disclaimer=DISCLAIMER + " " + SAMPLE_NOTICE,
+        )
 
     def identify(self, req: IdentifyRequest) -> IdentifyResponse:
         """샘플 모드: 판독 화면 확인용 자리표시자."""

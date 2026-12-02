@@ -57,7 +57,9 @@ class Attachment(BaseModel):
     name: str = Field(max_length=120)
     mime: str
     data_b64: str = Field(max_length=7_200_000)  # base64 (원본 5MB 이하)
-    # 사진 속 제품 정보 (이미지일 때만). confirmed = 질문자가 확인·입력, ai_guess = AI 추정(미확인), none = 모름
+    purpose: Literal["reference", "competitor"] = "reference"
+    material_type: Literal["spec_sheet", "product_photo", "product_page", "review", "other"] = "other"
+    # 모든 첨부 형식의 제품 정보. confirmed = 질문자가 확인·입력, ai_guess = AI 추정(미확인), none = 모름
     product_name: str = Field(default="", max_length=80)
     product_status: Literal["confirmed", "ai_guess", "none"] = "none"
     product_confidence: str = Field(default="", max_length=10)

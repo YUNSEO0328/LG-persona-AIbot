@@ -19,7 +19,7 @@ from openai import OpenAI
 from .errors import ProviderError
 from .knowledge_base import KnowledgeBase, load_knowledge_base
 from .llm_schema import LLMAnswerSentence, LLMCompare, LLMIdentify, LLMOutput, LLMReport, LLMReview, LLMSentence, LLMSpecs
-from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, REVIEW_NOTICE, REVIEW_RULES, REVIEW_SCOPE, SEARCH_RULES, SPEC_EXTRACT_RULES, SPEC_SEARCH_RULES, build_external_block, build_system_prompt
+from .prompts import ATTACH_PRODUCT_RULES, ATTACH_RULES, COMPETITOR_RULES, COMPARE_NOTICE, IDENTIFY_RULES, COMPARE_RULES, REPORT_NOTICE, REPORT_RULES, REVIEW_NOTICE, REVIEW_RULES, REVIEW_SCOPE, SEARCH_RULES, SPEC_EXTRACT_RULES, SPEC_SEARCH_RULES, build_external_block, build_system_prompt
 from .web_search import run_search
 from .sample_provider import DISCLAIMER, FIXED_NOTICE, PERSONA_NAME, SCENARIOS
 from .schemas import (
@@ -186,7 +186,7 @@ class OpenAIProvider:
     def answer(self, message: str, scenario_id: Optional[str], history: Optional[list] = None, attachment=None) -> Answer:
         if not self.cap.take():
             raise ProviderError(429, "오늘 허용된 호출 횟수를 모두 사용했습니다. (MAX_CALLS_PER_DAY)")
-        if not self.web_search:
+        if not self.web_search or (attachment is not None and attachment.purpose == "competitor"):
             return self._build_answer(message, self._call_model(message, history, attachment), None)
         # 검색을 먼저 하고, 성공하면 결과를 페르소나에게 '방금 찾아본 정보'로 전달합니다. (순서대로 실행되어 응답이 더 오래 걸립니다)
         # 검색 실패는 failed 상태로만 표시하고, 페르소나는 외부 자료 없이 답합니다.
@@ -206,29 +206,35 @@ class OpenAIProvider:
         if attachment is not None:
             # 첨부 자료: PDF는 파일로, 이미지는 이미지로, 텍스트는 본문으로 넘긴다. 근거 카드로 취급하지 않는다.
             instructions += ATTACH_RULES
+            if attachment.purpose == "competitor":
+                instructions += COMPETITOR_RULES
             parts = [{"type": "input_text", "text": message}]
             data_url = f"data:{attachment.mime};base64,{attachment.data_b64}"
             if attachment.kind == "pdf":
                 parts.append({"type": "input_file", "filename": attachment.name, "file_data": data_url})
             elif attachment.kind == "image":
                 parts.append({"type": "input_image", "image_url": data_url})
-                info = []
-                if attachment.product_name and attachment.product_status == "confirmed":
-                    info.append(f"질문자가 확인한 제품: {attachment.product_name}")
-                elif attachment.product_name and attachment.product_status == "ai_guess":
-                    conf = f", 확신 {attachment.product_confidence}" if attachment.product_confidence else ""
-                    info.append(f"AI가 사진으로 추정한 제품(질문자 미확인{conf}): {attachment.product_name}")
-                if attachment.visible:
-                    info.append("사진에서 보이는 특징: " + ", ".join(attachment.visible))
-                if attachment.specs:
-                    ORIGIN = {"photo": "사진에서 읽음", "web": "웹 검색·원문 확인 전", "manual": "질문자가 입력"}
-                    info.append("제품 사양: " + ", ".join(f"{SPEC_LABELS[s.key]} {s.value}({ORIGIN[s.origin]})" for s in attachment.specs if s.value))
-                if info:
-                    instructions += ATTACH_PRODUCT_RULES
-                    parts.append({"type": "input_text", "text": "[사진 속 제품 정보] " + " / ".join(info)})
             else:
                 text = attachment.raw().decode("utf-8")[:20000]
                 parts.append({"type": "input_text", "text": f"[첨부 텍스트: {attachment.name}]" + chr(10) + text})
+            # PDF·리뷰 텍스트에도 질문자가 수정한 제품명과 사양을 전달한다.
+            info = []
+            if attachment.purpose == "competitor":
+                kinds = {"spec_sheet": "스펙 시트", "product_photo": "제품 사진", "product_page": "제품 페이지", "review": "리뷰·후기", "other": "기타 자료"}
+                info.append("자료 유형: " + kinds[attachment.material_type])
+            if attachment.product_name and attachment.product_status == "confirmed":
+                info.append(f"질문자가 확인한 제품: {attachment.product_name}")
+            elif attachment.product_name and attachment.product_status == "ai_guess":
+                conf = f", 확신 {attachment.product_confidence}" if attachment.product_confidence else ""
+                info.append(f"AI가 사진으로 추정한 제품(질문자 미확인{conf}): {attachment.product_name}")
+            if attachment.visible:
+                info.append("사진에서 보이는 특징: " + ", ".join(attachment.visible))
+            if attachment.specs:
+                origin = {"photo": "사진에서 읽음", "web": "웹 검색·원문 확인 전", "manual": "질문자가 입력"}
+                info.append("제품 사양: " + ", ".join(f"{SPEC_LABELS[s.key]} {s.value}({origin[s.origin]})" for s in attachment.specs if s.value))
+            if info:
+                instructions += ATTACH_PRODUCT_RULES
+                parts.append({"type": "input_text", "text": "[첨부 제품 정보] " + " / ".join(info)})
             msgs.append({"role": "user", "content": parts})
         else:
             msgs.append({"role": "user", "content": message})
