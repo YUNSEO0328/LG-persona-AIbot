@@ -101,8 +101,39 @@ class DailyCallCap:
             return True
 
 
+# 추론 강도(reasoning effort). 모델마다 지원 값이 다르므로(예: gpt-6-luna: none/low/medium/high/xhigh/max)
+# 여기서는 알려진 값만 허용하고, 모델이 거부하면 호출 시 오류 안내가 나옵니다.
+_EFFORT_VALUES = ("none", "minimal", "low", "medium", "high", "xhigh", "max")
+# 환경변수를 지정하지 않았을 때의 기본값. 2026-12-03 측정(웹 검색 포함 default 대비 응답 시간 중앙값 약 -47%)과 T1~T21 점검에 근거해 low 로 둔다.
+DEFAULT_REASONING_EFFORT = "low"
+# 이 값을 쓰면 추론 강도를 보내지 않고 모델 기본값(gpt-6-luna 는 medium)을 그대로 쓴다. (이전 동작)
+_MODEL_DEFAULT_WORDS = ("default", "model")
+
+
+def read_reasoning_effort(name: str = "OPENAI_REASONING_EFFORT", fallback: Optional[str] = DEFAULT_REASONING_EFFORT) -> Optional[str]:
+    """추론 강도 환경변수를 읽습니다.
+
+    - 미설정/빈 값: fallback (기본 low)
+    - default 또는 model: None (추론 강도를 보내지 않음 = 모델 기본값)
+    - none/minimal/low/medium/high/xhigh/max: 그 값
+    """
+    v = os.getenv(name, "").strip().lower()
+    if not v:
+        return fallback
+    if v in _MODEL_DEFAULT_WORDS:
+        return None
+    if v not in _EFFORT_VALUES:
+        raise RuntimeError(
+            f"{name} 값이 올바르지 않습니다: {v!r} (허용: {', '.join(_EFFORT_VALUES)}, 모델 기본값을 쓰려면 default, 비우면 {DEFAULT_REASONING_EFFORT})"
+        )
+    return v
+
+
 class OpenAIProvider:
     name = "openai"
+    # __init__ 을 거치지 않고 만든 객체(테스트 등)도 동작하도록 클래스 기본값을 둔다. 실제 값은 __init__ 에서 환경변수로 정해진다.
+    reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT
+    search_reasoning_effort: Optional[str] = DEFAULT_REASONING_EFFORT
 
     def __init__(self, client: Optional[OpenAI] = None, kb: Optional[KnowledgeBase] = None):
         self.model = os.getenv("OPENAI_MODEL", "").strip()
@@ -118,6 +149,9 @@ class OpenAIProvider:
         self.system_prompt = build_system_prompt(self.kb)
         self.max_output_tokens = int(os.getenv("OPENAI_MAX_OUTPUT_TOKENS", "2000"))
         self.timeout = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "60"))
+        self.reasoning_effort = read_reasoning_effort()
+        # 웹 검색 호출만 따로 지정할 수 있습니다(비우면 위 값과 동일, default 면 검색에는 추론 강도를 보내지 않음). 검색 도구가 일부 추론 강도에서 거부될 경우를 대비한 분리 옵션입니다.
+        self.search_reasoning_effort = read_reasoning_effort("OPENAI_SEARCH_REASONING_EFFORT", fallback=self.reasoning_effort)
         self.cap = DailyCallCap(int(os.getenv("MAX_CALLS_PER_DAY", "200")))
         # 웹 검색(외부 리소스 탐색): 기본 켜짐. ENABLE_WEB_SEARCH=false 로 끌 수 있음. 질문당 검색 횟수는 제한하지 않음.
         self.web_search = os.getenv("ENABLE_WEB_SEARCH", "true").strip().lower() not in ("0", "false", "off", "no")
@@ -191,7 +225,8 @@ class OpenAIProvider:
         # 검색을 먼저 하고, 성공하면 결과를 페르소나에게 '방금 찾아본 정보'로 전달합니다. (순서대로 실행되어 응답이 더 오래 걸립니다)
         # 검색 실패는 failed 상태로만 표시하고, 페르소나는 외부 자료 없이 답합니다.
         external = run_search(
-            self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout
+            self.client, self.model, SEARCH_RULES, message, self.search_max_output_tokens, self.search_timeout,
+            reasoning_effort=self.search_reasoning_effort,
         )
         out = self._call_model(message, history, attachment, external)  # 페르소나 답변 실패는 오류로 전달
         return self._build_answer(message, out, external)
@@ -249,6 +284,9 @@ class OpenAIProvider:
 
     def _parse(self, instructions: str, inp, fmt, max_tokens: int, timeout: Optional[float] = None):
         try:
+            kwargs = {}
+            if self.reasoning_effort:
+                kwargs["reasoning"] = {"effort": self.reasoning_effort}
             resp = self.client.responses.parse(
                 model=self.model,
                 instructions=instructions,
@@ -257,6 +295,7 @@ class OpenAIProvider:
                 max_output_tokens=max_tokens,
                 store=False,
                 timeout=timeout or self.timeout,
+                **kwargs,
             )
         except openai.AuthenticationError:
             raise ProviderError(502, "OpenAI 인증에 실패했습니다. .env의 API 키를 확인해 주세요.")
@@ -264,6 +303,10 @@ class OpenAIProvider:
             raise ProviderError(429, "OpenAI 요청 한도 초과이거나 크레딧이 부족합니다. 잠시 후 다시 시도하거나 결제 상태를 확인해 주세요.")
         except openai.NotFoundError:
             raise ProviderError(502, "OPENAI_MODEL에 적은 모델 이름을 찾을 수 없습니다. .env를 확인해 주세요.")
+        except openai.BadRequestError:
+            if self.reasoning_effort:
+                raise ProviderError(502, f"OpenAI가 요청을 거부했습니다. OPENAI_REASONING_EFFORT={self.reasoning_effort} 값을 이 모델이 지원하지 않을 수 있습니다. .env에서 값을 바꾸거나 OPENAI_REASONING_EFFORT=default 로 두면 모델 기본값을 씁니다.")
+            raise ProviderError(502, "OpenAI가 요청을 거부했습니다.")
         except openai.APITimeoutError:
             raise ProviderError(504, "OpenAI 응답 시간이 초과되었습니다. 다시 시도해 주세요.")
         except openai.APIConnectionError:
@@ -317,7 +360,7 @@ class OpenAIProvider:
         q = f"노트북 '{req.product_name}'의 공식 사양을 찾아 주세요."
         ext = run_search(
             self.client, self.model, SPEC_SEARCH_RULES, q, self.search_max_output_tokens, self.search_timeout,
-            collect_all_snippets=True,
+            collect_all_snippets=True, reasoning_effort=self.search_reasoning_effort,
         )
         if ext.status != "ok" or not ext.sources:
             return SpecResponse(status="failed", product=req.product_name, error=ext.error or "출처가 있는 사양 정보를 찾지 못했습니다.")

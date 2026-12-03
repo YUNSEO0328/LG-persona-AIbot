@@ -117,13 +117,14 @@ def failed(message: str) -> ExternalSearch:
 
 def run_search(
     client: Any, model: str, instructions: str, question: str, max_output_tokens: int, timeout: float,
-    *, collect_all_snippets: bool = False,
+    *, collect_all_snippets: bool = False, reasoning_effort: Optional[str] = None,
 ) -> ExternalSearch:
     """웹 검색 호출. 실패해도 예외를 던지지 않고 failed 상태를 반환합니다(페르소나 답변은 유지).
 
     검색 횟수는 제한하지 않습니다(사용자 결정). 비용 통제는 하루 호출 한도(MAX_CALLS_PER_DAY)로만 합니다.
     """
     try:
+        kwargs = {"reasoning": {"effort": reasoning_effort}} if reasoning_effort else {}
         resp = client.responses.create(
             model=model,
             instructions=instructions,
@@ -132,6 +133,7 @@ def run_search(
             max_output_tokens=max_output_tokens,
             store=False,
             timeout=timeout,
+            **kwargs,
         )
     except openai.AuthenticationError:
         return failed("OpenAI 인증에 실패했습니다.")
@@ -140,6 +142,8 @@ def run_search(
     except openai.NotFoundError:
         return failed("이 모델에서 웹 검색을 사용할 수 없거나 모델 이름을 찾을 수 없습니다.")
     except openai.BadRequestError:
+        if reasoning_effort:
+            return failed(f"요청이 거부됨: 이 모델이 웹 검색 도구 또는 추론 강도 {reasoning_effort} 를 지원하지 않을 수 있습니다. (OPENAI_SEARCH_REASONING_EFFORT=default 로 검색만 모델 기본값으로 둘 수 있습니다)")
         return failed("이 모델은 웹 검색 도구를 지원하지 않을 수 있습니다. (요청이 거부됨)")
     except openai.APITimeoutError:
         return failed("웹 검색 응답 시간이 초과되었습니다.")
