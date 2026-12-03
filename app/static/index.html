@@ -1853,6 +1853,8 @@ function renderSideTags(P) {
 }
 
 function joinInterview() {
+  if (state.joined) return;
+  introVoiceUnlock(); // Resume audio during the connection-button gesture (including iOS).
   state.joined = true; syncOnboarding(); renderStage();
   vidWarm(); vidReset(); vidPlay("hello");
   $("input").focus({ preventScroll: true });
@@ -2113,6 +2115,42 @@ function renderStage() {
    - 클립은 폴더별 랜덤(직전과 같은 클립은 피함), 재생 중인 클립은 항상 끝까지 재생한다.
    - 인사: 대기실에서 연결할 때 1회 / 고민: 답변이 올 때까지 이어서 반복 / 대화: 새 답변이 나올 때 1회.
    - 고민 재생 중 답변이 도착하면 그 클립이 끝난 뒤에 답변을 보여준다(vidGate). */
+// The greeting is a separate audio asset; keep all avatar video clips muted.
+const introVoice = { context: null, buffer: null, loading: null, source: null, epoch: 0 };
+const introVoiceBytes = fetch("/static/assets/audio/mark_intro.mp3")
+  .then((response) => { if (!response.ok) throw new Error(response.status); return response.arrayBuffer(); })
+  .catch((error) => { console.warn("Greeting audio unavailable", error); return null; });
+function introVoiceUnlock() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  try {
+    if (!introVoice.context) introVoice.context = new AudioContext();
+    const resumed = introVoice.context.resume();
+    if (resumed && resumed.catch) resumed.catch(() => {});
+    if (!introVoice.loading) introVoice.loading = introVoiceBytes.then((bytes) =>
+      bytes ? introVoice.context.decodeAudioData(bytes.slice(0)) : null
+    ).then((buffer) => { introVoice.buffer = buffer; return buffer; })
+      .catch((error) => { console.warn("Greeting audio decode failed", error); return null; });
+  } catch (error) { console.warn("Greeting audio initialization failed", error); }
+}
+function introVoiceStop() {
+  introVoice.epoch++;
+  if (introVoice.source) {
+    try { introVoice.source.stop(); } catch (_) {}
+    introVoice.source.disconnect(); introVoice.source = null;
+  }
+}
+async function introVoicePlay() {
+  introVoiceStop();
+  const epoch = introVoice.epoch;
+  const buffer = introVoice.buffer || await introVoice.loading;
+  if (!buffer || epoch !== introVoice.epoch || !state.joined) return;
+  const source = introVoice.context.createBufferSource();
+  source.buffer = buffer; source.connect(introVoice.context.destination);
+  introVoice.source = source;
+  source.onended = () => { source.disconnect(); if (introVoice.source === source) introVoice.source = null; };
+  source.start();
+}
 const CLIPS = { hello: ["hello_1", "hello_2"], think: ["think_1", "think_2", "think_3", "think_4"], talk: ["talk_1", "talk_2", "talk_3", "talk_4"] };
 const avatarVid = { els: {}, cur: null, want: "idle", queue: [], waiters: [], last: {}, wd: null, warmed: false,
   reduce: !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) };
@@ -2123,7 +2161,13 @@ function vidInit() {
     v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = false; v.controls = false;
     v.setAttribute("aria-hidden", "true"); v.setAttribute("tabindex", "-1");
     v.preload = kind === "hello" ? "auto" : "metadata"; v.src = "/static/assets/video/" + n + ".mp4";
-    v.addEventListener("playing", () => { if (v === avatarVid.cur) v.classList.add("on"); });
+    v.addEventListener("playing", () => {
+      if (v !== avatarVid.cur) return;
+      v.classList.add("on");
+      if (kind === "hello" && !v.introVoicePlayed) {
+        v.introVoicePlayed = true; introVoicePlay();
+      }
+    });
     v.addEventListener("ended", () => vidDone(v));
     v.addEventListener("error", () => vidDone(v));
     box.append(v); avatarVid.els[n] = v;
@@ -2140,7 +2184,11 @@ function vidPick(kind) {
 }
 function vidStart(kind) {
   const v = vidPick(kind);
-  if (!v || avatarVid.reduce) { vidNext(); return; }
+  if (!v || avatarVid.reduce) {
+    if (kind === "hello") introVoicePlay();
+    vidNext(); return;
+  }
+  v.introVoicePlayed = false;
   avatarVid.cur = v;
   try { v.currentTime = 0; } catch (_) {}
   const pr = v.play(); if (pr && pr.catch) pr.catch(() => vidDone(v));
@@ -2149,6 +2197,7 @@ function vidStart(kind) {
 function vidDone(v) {
   if (v !== avatarVid.cur) return;
   clearTimeout(avatarVid.wd); v.classList.remove("on"); avatarVid.cur = null;
+  if (v.introVoicePlayed) introVoiceStop();
   const ws = avatarVid.waiters.splice(0);
   vidNext(); ws.forEach((f) => f());
   setTimeout(() => { if (v !== avatarVid.cur) { try { v.pause(); } catch (_) {} } }, 300);
@@ -2162,6 +2211,7 @@ function vidPlay(kind) { avatarVid.queue.push(kind); vidNext(); }
 function vidThink(on) { avatarVid.want = on ? "think" : "idle"; if (on) vidNext(); }
 function vidGate() { return new Promise((res) => { if (!avatarVid.cur) res(); else avatarVid.waiters.push(res); }); }
 function vidReset() {
+  introVoiceStop();
   avatarVid.want = "idle"; avatarVid.queue = []; clearTimeout(avatarVid.wd);
   const v = avatarVid.cur; avatarVid.cur = null;
   if (v) { v.classList.remove("on"); try { v.pause(); } catch (_) {} }
@@ -4236,3 +4286,4 @@ init();
 </script>
 </body>
 </html>
+
